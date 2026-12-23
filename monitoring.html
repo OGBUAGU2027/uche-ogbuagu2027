@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Election Monitoring | Uche Ogbuagu 2027</title>
+
+<style>
+:root {
+  --navy: #071b35;
+  --navy-light: #102e50;
+  --gold: #d5a638;
+  --white: #fff;
+  --light: #f4f6f9;
+  --text: #263548;
+  --muted: #687789;
+  --green: #168c50;
+  --red: #c0392b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 15px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--gold);
+}
+
+.hero {
+  background: linear-gradient(rgba(7,27,53,.93),rgba(7,27,53,.93));
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  max-width: 750px;
+  margin: auto;
+  color: #dce5ef;
+}
+
+.gold-line {
+  width: 75px;
+  height: 4px;
+  background: var(--gold);
+  margin: 20px auto;
+}
+
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+section {
+  padding: 55px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  color: var(--navy);
+  font-size: 28px;
+}
+
+.section-title p {
+  color: var(--muted);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 24px;
+  border-radius: 9px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.05);
+  border-bottom: 4px solid var(--gold);
+}
+
+.dashboard-card h3 {
+  color: var(--navy);
+  font-size: 16px;
+}
+
+.dashboard-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.dashboard-card .number {
+  font-size: 27px;
+  font-weight: bold;
+  color: var(--navy);
+  margin-top: 10px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.panel {
+  background: white;
+  padding: 28px;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(0,0,0,.05);
+}
+
+.panel h2 {
+  color: var(--navy);
+  margin-bottom: 18px;
+}
+
+.instructions {
+  list-style: none;
+}
+
+.instructions li {
+  padding: 13px 0;
+  border-bottom: 1px solid #e7ebf0;
+  font-size: 14px;
+}
+
+.instructions li strong {
+  color: var(--navy);
+}
+
+label {
+  display: block;
+  margin: 13px 0 6px;
+  color: var(--navy);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d6dde6;
+  border-radius: 5px;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+  background: white;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--gold);
+  border-color: var(--gold);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 5px;
+  background: var(--navy);
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: var(--navy-light);
+}
+
+#formMessage {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.notice {
+  background: #fff7e5;
+  border-left: 4px solid var(--gold);
+  padding: 17px;
+  margin-top: 20px;
+  color: #57451d;
+  font-size: 13px;
+}
+
+.info-section {
+  background: var(--navy);
+  color: white;
+}
+
+.info-section h2 {
+  color: white;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 20px;
+}
+
+.info-card {
+  background: var(--navy-light);
+  border-left: 4px solid var(--gold);
+  padding: 22px;
+  border-radius: 6px;
+}
+
+.info-card h3 {
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.info-card p {
+  font-size: 14px;
+  color: #e1e8f0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.links a {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.links a.secondary {
+  background: white;
+}
+
+footer {
+  background: #041326;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  font-size: 14px;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@media(max-width:800px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .panel {
+    padding: 21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UCHE <span>OGBUAGU 2027</span></div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="biography.html">Biography</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="constituency.html">Constituency</a>
+    <a href="news.html">News</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+    <a href="monitoring.html" class="active">Monitoring</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Election Monitoring Centre</h1>
+  <div class="gold-line"></div>
+  <p>
+    A platform for documenting and reporting factual observations
+    about election-day activities across Mbaitoli and Ikeduru.
+  </p>
+</div>
+
+<section>
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Monitoring Overview</h2>
+      <div class="gold-line"></div>
+      <p>Reports and monitoring information will appear here when the system is connected.</p>
+    </div>
+
+    <div class="dashboard-grid">
+
+      <div class="dashboard-card">
+        <h3>Registered Observers</h3>
+        <div class="number">—</div>
+        <p>Waiting for database connection</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Reports Submitted</h3>
+        <div class="number">—</div>
+        <p>No live report data loaded</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Reports Under Review</h3>
+        <div class="number">—</div>
+        <p>Waiting for administrator system</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Verified Reports</h3>
+        <div class="number">—</div>
+        <p>Verification data not yet connected</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section style="background:#fff;">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Submit an Election Observation</h2>
+      <div class="gold-line"></div>
+      <p>Record an observation accurately and provide enough information for review.</p>
+    </div>
+
+    <div class="content-grid">
+
+      <div class="panel">
+        <h2>Observer Guidelines</h2>
+
+        <ul class="instructions">
+          <li><strong>1. Be factual:</strong> Report only what you personally observed or can substantiate.</li>
+
+          <li><strong>2. Identify the location:</strong> Provide the correct local government area, ward and polling unit where known.</li>
+
+          <li><strong>3. Include the time:</strong> Record when the observation occurred.</li>
+
+          <li><strong>4. Avoid speculation:</strong> Clearly distinguish direct observation from information received from others.</li>
+
+          <li><strong>5. Protect privacy:</strong> Do not submit voters' names, phone numbers, identification numbers or private personal information.</li>
+
+          <li><strong>6. Follow the law:</strong> Observe applicable electoral rules and the instructions of authorised election officials.</li>
+        </ul>
+
+        <div class="notice">
+          This platform is not an official INEC reporting channel.
+          For emergencies or official complaints, use the appropriate
+          authorised electoral or security agency channels.
+        </div>
+
+        <div class="links">
+          <a href="observer-register.html">Register as Observer</a>
+          <a href="observer-login.html" class="secondary">Observer Login</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Election Observation Form</h2>
+
+        <form id="reportForm">
+
+          <label for="observer">Observer ID or Registration Code</label>
+          <input
+            type="text"
+            id="observer"
+            name="observer"
+            placeholder="Enter your observer ID"
+            required>
+
+          <label for="lga">Local Government Area</label>
+          <select id="lga" name="lga" required>
+            <option value="">Select LGA</option>
+            <option value="Mbaitoli">Mbaitoli</option>
+            <option value="Ikeduru">Ikeduru</option>
+          </select>
+
+          <label for="ward">Ward</label>
+          <input
+            type="text"
+            id="ward"
+            name="ward"
+            placeholder="Enter ward name or number"
+            required>
+
+          <label for="pollingUnit">Polling Unit</label>
+          <input
+            type="text"
+            id="pollingUnit"
+            name="pollingUnit"
+            placeholder="Enter polling unit name or code"
+            required>
+
+          <label for="reportDate">Date of Observation</label>
+          <input
+            type="date"
+            id="reportDate"
+            name="reportDate"
+            required>
+
+          <label for="reportTime">Time of Observation</label>
+          <input
+            type="time"
+            id="reportTime"
+            name="reportTime"
+            required>
+
+          <label for="category">Observation Category</label>
+          <select id="category" name="category" required>
+            <option value="">Select category</option>
+            <option value="Polling Unit Opening">Polling Unit Opening</option>
+            <option value="Accreditation">Voter Accreditation Process</option>
+            <option value="Voting Process">Voting Process</option>
+            <option value="Accessibility">Accessibility Issues</option>
+            <option value="Election Materials">Election Materials</option>
+            <option value="Queue Management">Queue Management</option>
+            <option value="Counting Process">Counting Process</option>
+            <option value="Collation">Collation Process</option>
+            <option value="Security Concern">Security Concern</option>
+            <option value="Other">Other Observation</option>
+          </select>
+
+          <label for="source">How did you obtain this information?</label>
+          <select id="source" name="source" required>
+            <option value="">Select source</option>
+            <option value="Direct observation">I observed it directly</option>
+            <option value="Reported by another person">Reported by another person</option>
+            <option value="Official announcement">Official announcement</option>
+          </select>
+
+          <label for="description">Detailed Observation</label>
+          <textarea
+            id="description"
+            name="description"
+            placeholder="Describe exactly what happened, including relevant details..."
+            required></textarea>
+
+          <label for="evidence">Evidence Reference (Optional)</label>
+          <input
+            type="text"
+            id="evidence"
+            name="evidence"
+            placeholder="Enter a secure evidence reference or link">
+
+          <button type="submit" class="submit-btn">
+            Submit Observation
+          </button>
+
+          <p id="formMessage" role="status"></p>
+
+        </form>
+
+        <div class="notice">
+          <strong>System status:</strong> This form is not connected to
+          Supabase or another backend yet. Submissions will not be saved
+          or transmitted until the database and authentication system
+          are implemented.
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="info-section">
+  <div class="container">
+
+    <h2>Our Monitoring Principles</h2>
+
+    <div class="info-grid">
+
+      <div class="info-card">
+        <h3>Accuracy</h3>
+        <p>
+          Reports should contain clear, truthful and verifiable information.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h3>Transparency</h3>
+        <p>
+          Reports should be reviewed before being described as verified.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h3>Impartiality</h3>
+        <p>
+          Observations should document electoral processes without
+          altering facts to favour any candidate or political party.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h3>Privacy</h3>
+        <p>
+          Protect the identity and personal information of voters
+          and other individuals.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Uche Ogbuagu 2027</span>. All Rights Reserved.</p>
+  <p>Mbaitoli/Ikeduru Federal Constituency, Imo State, Nigeria.</p>
+</footer>
+
+<script>
+document.getElementById("reportForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const message = document.getElementById("formMessage");
+
+  message.style.color = "#c0392b";
+  message.textContent =
+    "Submission is currently unavailable. The reporting system must be connected to its secure database first.";
+});
+</script>
+
+</body>
+</html>
