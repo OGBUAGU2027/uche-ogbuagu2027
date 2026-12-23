@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo Gallery | Uche Ogbuagu 2027</title>
+
+<style>
+:root {
+  --navy: #071b35;
+  --gold: #d5a638;
+  --light: #f4f6f9;
+  --white: #fff;
+  --text: #263548;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 15px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--gold);
+}
+
+.hero {
+  background: linear-gradient(rgba(7,27,53,.9),rgba(7,27,53,.9));
+  color: white;
+  text-align: center;
+  padding: 85px 20px;
+}
+
+.hero h1 {
+  font-size: 40px;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: 12px auto 0;
+  color: #dce5ef;
+}
+
+.gold-line {
+  width: 75px;
+  height: 4px;
+  background: var(--gold);
+  margin: 20px auto;
+}
+
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+section {
+  padding: 55px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  color: var(--navy);
+  font-size: 29px;
+}
+
+.section-title p {
+  color: #687789;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.filters button {
+  padding: 10px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 25px;
+  background: white;
+  color: var(--navy);
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.filters button.active,
+.filters button:hover {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 20px;
+}
+
+.gallery-item {
+  background: white;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,.07);
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 270px;
+  object-fit: contain;
+  background: #e9edf2;
+  display: block;
+  transition: transform .3s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.03);
+}
+
+.gallery-caption {
+  padding: 15px;
+}
+
+.gallery-caption h3 {
+  color: var(--navy);
+  font-size: 17px;
+}
+
+.gallery-caption p {
+  color: #687789;
+  font-size: 13px;
+}
+
+.empty-image {
+  height: 270px;
+  background: #e9edf2;
+  color: #687789;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background: rgba(0,0,0,.94);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.lightbox .close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 38px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.lightbox .previous,
+.lightbox .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,.2);
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.lightbox .previous {
+  left: 15px;
+}
+
+.lightbox .next {
+  right: 15px;
+}
+
+.notice {
+  background: #fff7e5;
+  border-left: 4px solid var(--gold);
+  padding: 18px;
+  margin-top: 30px;
+  color: #57451d;
+  font-size: 14px;
+}
+
+footer {
+  background: #041326;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .gallery-item img,
+  .empty-image {
+    height: 240px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UCHE <span>OGBUAGU 2027</span></div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="biography.html">Biography</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="constituency.html">Constituency</a>
+    <a href="news.html">News</a>
+    <a href="gallery.html" class="active">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Photo Gallery</h1>
+  <div class="gold-line"></div>
+  <p>
+    Photographs and visual records relating to Uche Ogbuagu,
+    public events and activities across Mbaitoli/Ikeduru.
+  </p>
+</div>
+
+<section>
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Gallery Collection</h2>
+      <div class="gold-line"></div>
+      <p>Select a category to view photographs.</p>
+    </div>
+
+    <div class="filters">
+      <button class="active" data-filter="all">All Photos</button>
+      <button data-filter="candidate">Candidate</button>
+      <button data-filter="events">Events</button>
+      <button data-filter="community">Community</button>
+    </div>
+
+    <div class="gallery">
+
+      <div class="gallery-item" data-category="candidate"
+           onclick="openImage(0)">
+        <img
+          src="https://i.ibb.co/VWzxc1MW/file-00000000d41891f4940e8934822bc58b.png"
+          alt="Uche Ogbuagu candidate photograph">
+        <div class="gallery-caption">
+          <h3>Candidate Photograph</h3>
+          <p>Uche Ogbuagu</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="candidate"
+           onclick="openImage(1)">
+        <img
+          src="https://i.ibb.co/nsmLbZHN/file-00000000b0bc921088d96fb64baaf646.png"
+          alt="Uche Ogbuagu biography photograph">
+        <div class="gallery-caption">
+          <h3>Biography Photograph</h3>
+          <p>Uche Ogbuagu</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="events">
+        <div class="empty-image">Add an event photograph here</div>
+        <div class="gallery-caption">
+          <h3>Public Events</h3>
+          <p>Event photographs will appear here.</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="community">
+        <div class="empty-image">Add a community photograph here</div>
+        <div class="gallery-caption">
+          <h3>Community Engagement</h3>
+          <p>Community activity photographs will appear here.</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="events">
+        <div class="empty-image">Add an official activity photograph here</div>
+        <div class="gallery-caption">
+          <h3>Official Activities</h3>
+          <p>Verified activity photographs will appear here.</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="community">
+        <div class="empty-image">Add a constituency photograph here</div>
+        <div class="gallery-caption">
+          <h3>Constituency Activities</h3>
+          <p>Photographs from constituency activities will appear here.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="notice">
+      <strong>Gallery information:</strong> The two candidate photographs
+      above are supplied images. Other spaces are placeholders. Add only
+      authentic photographs and accurate captions before publication.
+    </div>
+
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" onclick="closeImage()" aria-label="Close">&times;</button>
+  <button class="previous" onclick="changeImage(-1)" aria-label="Previous image">&#10094;</button>
+  <img id="lightboxImage" src="" alt="Gallery photograph">
+  <button class="next" onclick="changeImage(1)" aria-label="Next image">&#10095;</button>
+</div>
+
+<footer>
+  <p>© 2026 <span>Uche Ogbuagu 2027</span>. All Rights Reserved.</p>
+  <p>Mbaitoli/Ikeduru Federal Constituency, Imo State, Nigeria.</p>
+</footer>
+
+<script>
+const galleryImages = [
+  "https://i.ibb.co/VWzxc1MW/file-00000000d41891f4940e8934822bc58b.png",
+  "https://i.ibb.co/nsmLbZHN/file-00000000b0bc921088d96fb64baaf646.png"
+];
+
+let currentImage = 0;
+
+function openImage(index) {
+  currentImage = index;
+  document.getElementById("lightboxImage").src =
+    galleryImages[currentImage];
+
+  document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeImage() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+function changeImage(direction) {
+  currentImage =
+    (currentImage + direction + galleryImages.length) %
+    galleryImages.length;
+
+  document.getElementById("lightboxImage").src =
+    galleryImages[currentImage];
+}
+
+document.querySelectorAll(".filters button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filters button").forEach(item =>
+      item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    const filter = button.dataset.filter;
+
+    document.querySelectorAll(".gallery-item").forEach(item => {
+      item.style.display =
+        filter === "all" || item.dataset.category === filter
+          ? "block"
+          : "none";
+    });
+  });
+});
+
+document.getElementById("lightbox").addEventListener("click", event => {
+  if (event.target.id === "lightbox") {
+    closeImage();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeImage();
+
+  if (event.key === "ArrowRight") changeImage(1);
+
+  if (event.key === "ArrowLeft") changeImage(-1);
+});
+</script>
+
+</body>
+</html>
