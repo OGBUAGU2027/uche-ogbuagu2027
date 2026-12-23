@@ -4,22 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="description" content="Biography and public profile of Hon. Uche Ogbuagu, former Imo State House of Assembly Majority Leader.">
-
-  <title>Biography | Hon. Uche Ogbuagu 2027</title>
+  <meta name="description" content="Biography and public profile of Uche Ogbuagu, associated with Mbaitoli/Ikeduru Federal Constituency, Imo State.">
+  <title>Biography | Uche Ogbuagu 2027</title>
 
   <style>
     :root {
-      --navy: #071d3b;
-      --navy-light: #153b68;
-      --gold: #d5a52a;
+      --navy: #071b3a;
+      --navy-light: #102c55;
+      --gold: #d9a52e;
       --white: #ffffff;
-      --light: #f4f6f9;
-      --text: #263447;
-      --muted: #68778a;
-      --green: #168447;
-      --red: #d71920;
+      --light: #f4f6fa;
+      --text: #253247;
+      --muted: #68758a;
     }
 
     * {
@@ -34,346 +30,443 @@
 
     body {
       font-family: Arial, Helvetica, sans-serif;
+      background: var(--light);
       color: var(--text);
       line-height: 1.7;
-      background: var(--white);
     }
 
     a {
       text-decoration: none;
     }
 
-    .topbar {
+    header {
       background: var(--navy);
       color: white;
-      padding: 9px 15px;
-      text-align: center;
-      font-size: 13px;
-    }
-
-    header {
-      background: white;
-      box-shadow: 0 2px 12px rgba(0,0,0,.08);
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 1000;
+      box-shadow: 0 3px 12px rgba(0,0,0,.18);
     }
 
     .navbar {
-      max-width: 1150px;
+      max-width: 1200px;
       margin: auto;
       padding: 13px 20px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 15px;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--navy);
-      font-size: 18px;
-      font-weight: 800;
+      color: white;
+      font-size: 20px;
+      font-weight: 900;
+      white-space: nowrap;
     }
 
-    .brand-logo {
-      width: 48px;
-      height: 48px;
-    }
-
-    .brand small {
-      display: block;
+    .brand span {
       color: var(--gold);
-      font-size: 11px;
-      letter-spacing: 1px;
     }
 
-    nav {
+    .nav-links {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
       gap: 17px;
     }
 
-    nav a {
-      color: var(--navy);
+    .nav-links a,
+    .dropdown-button {
+      color: white;
       font-size: 13px;
       font-weight: bold;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
     }
 
-    nav a:hover {
+    .nav-links a:hover,
+    .dropdown-button:hover,
+    .nav-links a.active {
       color: var(--gold);
     }
 
-    nav .contact-link {
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 27px;
+      right: 0;
+      min-width: 205px;
+      background: white;
+      box-shadow: 0 5px 18px rgba(0,0,0,.18);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .dropdown-content a {
+      display: block;
+      color: var(--navy);
+      padding: 11px 14px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .dropdown-content a:hover {
+      background: #f4f6fa;
+      color: #9a6b09;
+    }
+
+    .dropdown:hover .dropdown-content,
+    .dropdown:focus-within .dropdown-content {
+      display: block;
+    }
+
+    .menu-toggle {
+      display: none;
+      color: white;
+      background: none;
+      border: none;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    .ticker {
+      display: flex;
+      align-items: center;
+      background: var(--gold);
+      overflow: hidden;
+      min-height: 39px;
+    }
+
+    .ticker-label {
       background: var(--navy);
       color: white;
-      padding: 10px 15px;
+      padding: 8px 15px;
+      font-size: 12px;
+      font-weight: bold;
+      z-index: 2;
+    }
+
+    .ticker-track {
+      overflow: hidden;
+      flex: 1;
+      white-space: nowrap;
+    }
+
+    .ticker-text {
+      display: inline-block;
+      padding-left: 100%;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: bold;
+      animation: moveTicker 28s linear infinite;
+    }
+
+    @keyframes moveTicker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-100%); }
+    }
+
+    .page-hero {
+      background: linear-gradient(120deg, var(--navy), #173e70);
+      color: white;
+      text-align: center;
+      padding: 65px 20px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      margin-bottom: 10px;
+    }
+
+    .page-hero p {
+      color: #e5eaf3;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .gold-line {
+      width: 75px;
+      height: 4px;
+      background: var(--gold);
+      margin: 17px auto;
       border-radius: 5px;
     }
 
-    .page-banner {
-      background: linear-gradient(
-        110deg,
-        rgba(7,29,59,.98),
-        rgba(21,59,104,.92)
-      );
-      color: white;
-      padding: 65px 20px;
-      text-align: center;
-    }
-
-    .page-banner small {
-      color: var(--gold);
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    .page-banner h1 {
-      font-size: clamp(32px, 5vw, 45px);
-      margin: 10px 0;
-    }
-
-    .page-banner p {
-      color: #dce5f0;
-    }
-
     .container {
-      max-width: 1120px;
+      width: min(1100px, 92%);
       margin: auto;
-      padding: 65px 20px;
+    }
+
+    .section {
+      padding: 55px 0;
     }
 
     .profile-grid {
       display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 40px;
+      grid-template-columns: 340px 1fr;
+      gap: 35px;
       align-items: start;
     }
 
-    /* TWO PROFILE PHOTOGRAPHS */
-
-    .profile-photos {
+    .profile-images {
       display: grid;
-      gap: 22px;
+      gap: 20px;
     }
 
     .profile-photo {
       background: white;
-      border: 4px solid var(--gold);
-      border-radius: 10px;
-      padding: 8px;
-      overflow: hidden;
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0,0,0,.08);
     }
 
     .profile-photo img {
-      display: block;
       width: 100%;
       height: auto;
-      max-height: 650px;
+      max-height: 550px;
       object-fit: contain;
-      object-position: center;
+      display: block;
+      border-radius: 7px;
     }
 
-    .profile-details h2 {
-      color: var(--navy);
-      font-size: 31px;
-      line-height: 1.3;
-      margin-bottom: 8px;
-    }
-
-    .party-label {
-      color: var(--green);
-      font-weight: bold;
-      margin-bottom: 22px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .party-label svg {
-      width: 35px;
-      height: 35px;
-    }
-
-    .profile-details p {
+    .profile-photo p {
+      text-align: center;
+      font-size: 12px;
       color: var(--muted);
-      margin-bottom: 17px;
+      padding-top: 9px;
+    }
+
+    .profile-content h2 {
+      color: var(--navy);
+      font-size: 28px;
+      margin-bottom: 13px;
+    }
+
+    .profile-content p {
+      margin-bottom: 15px;
       text-align: justify;
     }
 
-    .facts {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 25px;
+    .profile-content h3 {
+      color: var(--navy);
+      margin: 25px 0 10px;
     }
 
-    .fact {
-      background: var(--light);
-      padding: 16px;
+    .highlight {
+      background: white;
       border-left: 4px solid var(--gold);
+      padding: 17px;
+      margin: 20px 0;
       border-radius: 5px;
     }
 
-    .fact strong {
-      display: block;
+    .highlight strong {
       color: var(--navy);
-      font-size: 13px;
-      margin-bottom: 5px;
-    }
-
-    .fact span {
-      color: var(--muted);
-      font-size: 14px;
     }
 
     .section-title {
       color: var(--navy);
-      font-size: 27px;
-      margin-bottom: 18px;
+      font-size: 29px;
+      text-align: center;
+      margin-bottom: 8px;
     }
 
     .section-intro {
       color: var(--muted);
-      margin-bottom: 25px;
-    }
-
-    .light-section {
-      background: var(--light);
-    }
-
-    .content-section p {
-      color: var(--muted);
-      margin-bottom: 16px;
-      text-align: justify;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 30px;
     }
 
     .timeline {
+      max-width: 800px;
+      margin: auto;
       border-left: 3px solid var(--gold);
-      padding-left: 27px;
-      margin: 30px 0;
+      padding-left: 25px;
     }
 
     .timeline-item {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.05);
       position: relative;
-      margin-bottom: 30px;
     }
 
     .timeline-item::before {
       content: "";
-      position: absolute;
-      left: -35px;
-      top: 7px;
-      height: 15px;
-      width: 15px;
-      background: var(--gold);
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
+      background: var(--gold);
+      position: absolute;
+      left: -33px;
+      top: 25px;
     }
 
     .timeline-item h3 {
       color: var(--navy);
-      font-size: 19px;
+      margin-bottom: 5px;
+    }
+
+    .timeline-item .year {
+      color: #a8750d;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .fact-card {
+      background: white;
+      padding: 23px;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.05);
+    }
+
+    .fact-card h3 {
+      color: var(--navy);
+      font-size: 18px;
       margin-bottom: 7px;
     }
 
-    .timeline-item p {
+    .fact-card p {
       color: var(--muted);
       font-size: 14px;
     }
 
     .notice {
-      background: #fff7e4;
-      border: 1px solid #f0d99d;
-      padding: 18px;
-      border-radius: 7px;
-      color: #6d5519;
-      font-size: 14px;
+      background: #fff8e8;
+      border: 1px solid #ead7a8;
+      padding: 17px;
+      border-radius: 8px;
       margin-top: 25px;
+      color: #60470d;
+      font-size: 13px;
     }
 
-    .public-engagement {
+    .cta {
       background: var(--navy);
       color: white;
       text-align: center;
-      padding: 55px 20px;
+      padding: 45px 20px;
     }
 
-    .public-engagement h2 {
-      font-size: 28px;
-      margin-bottom: 12px;
+    .cta h2 {
+      font-size: 27px;
+      margin-bottom: 10px;
     }
 
-    .public-engagement p {
-      color: #dce5f0;
-      max-width: 700px;
-      margin: auto;
+    .cta p {
+      margin-bottom: 20px;
+      color: #e5eaf3;
     }
 
-    .public-engagement a {
+    .cta a {
       display: inline-block;
-      margin-top: 22px;
       background: var(--gold);
       color: var(--navy);
-      padding: 12px 22px;
+      padding: 11px 23px;
       border-radius: 5px;
       font-weight: bold;
     }
 
     footer {
       background: #041329;
-      color: white;
+      color: #cbd4e2;
+      padding: 25px 15px;
       text-align: center;
-      padding: 28px 15px;
-    }
-
-    footer p {
-      color: #c2ccda;
       font-size: 13px;
-      margin: 5px;
     }
 
-    @media(max-width: 800px) {
+    footer strong {
+      color: var(--gold);
+    }
+
+    @media(max-width: 850px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        padding: 15px 20px 22px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        max-height: 75vh;
+        overflow-y: auto;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .dropdown-content {
+        position: static;
+        margin-top: 10px;
+        display: none;
+        box-shadow: none;
+      }
+
+      .dropdown.open .dropdown-content {
+        display: block;
+      }
+
       .profile-grid {
         grid-template-columns: 1fr;
       }
 
-      .profile-photos {
-        max-width: 390px;
+      .profile-images {
+        max-width: 430px;
         margin: auto;
       }
 
-      .navbar {
-        justify-content: center;
-      }
-
-      nav {
-        justify-content: center;
+      .facts-grid {
+        grid-template-columns: 1fr;
       }
     }
 
-    @media(max-width: 520px) {
-      .container {
-        padding: 45px 17px;
+    @media(max-width: 480px) {
+      .brand {
+        font-size: 16px;
       }
 
-      .facts {
-        grid-template-columns: 1fr;
+      .page-hero {
+        padding: 45px 15px;
       }
 
-      .profile-details h2 {
-        font-size: 26px;
+      .section {
+        padding: 40px 0;
       }
 
-      nav {
-        gap: 12px;
+      .profile-content h2 {
+        font-size: 24px;
       }
+    }
 
-      nav a {
-        font-size: 12px;
+    @media(prefers-reduced-motion: reduce) {
+      .ticker-text {
+        animation: none;
+        padding-left: 10px;
+        white-space: normal;
       }
     }
   </style>
@@ -381,308 +474,242 @@
 
 <body>
 
-  <div class="topbar">
-    UCHE OGBUAGU 2027 | Mbaitoli/Ikeduru Federal Constituency
-  </div>
+<header>
+  <nav class="navbar">
+    <a href="index.html" class="brand">UCHE <span>OGBUAGU</span> 2027</a>
 
-  <header>
-    <div class="navbar">
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation menu" aria-expanded="false">☰</button>
 
-      <a href="index.html" class="brand">
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="biography.html" class="active">Biography</a>
+      <a href="agenda.html">Agenda</a>
+      <a href="constituency.html">Constituency</a>
+      <a href="news.html">News</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
 
-        <svg class="brand-logo" viewBox="0 0 100 100" aria-label="PDP-style umbrella emblem">
-          <path d="M10 43 Q50 -2 90 43 Z" fill="#168447"/>
-          <path d="M30 23 Q50 12 70 23 L70 43 L30 43 Z" fill="#fff"/>
-          <path d="M50 43 V78 Q50 90 62 86"
-                fill="none" stroke="#222" stroke-width="5"
-                stroke-linecap="round"/>
-          <text x="50" y="38" font-size="17"
-                text-anchor="middle" font-weight="bold"
-                fill="#168447">PDP</text>
-          <path d="M50 43 Q70 18 90 43" fill="#d71920"/>
-        </svg>
-
-        <span>
-          UCHE OGBUAGU
-          <small>2027 • PDP</small>
-        </span>
-
-      </a>
-
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="biography.html">Biography</a>
-        <a href="agenda.html">Agenda</a>
-        <a href="constituency.html">Constituency</a>
-        <a href="news.html">News</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="index.html#contact" class="contact-link">Contact</a>
-      </nav>
-
+      <div class="dropdown" id="monitoringDropdown">
+        <button class="dropdown-button" id="monitoringButton"
+          aria-expanded="false">Election Monitoring ▾</button>
+        <div class="dropdown-content">
+          <a href="monitoring.html">Monitoring Centre</a>
+          <a href="observer-register.html">Observer Registration</a>
+          <a href="observer-login.html">Observer Login</a>
+        </div>
+      </div>
     </div>
-  </header>
+  </nav>
+</header>
 
-  <section class="page-banner">
-    <small>ABOUT THE CANDIDATE</small>
-    <h1>Biography</h1>
-    <p>Hon. Uche Ogbuagu | Imo State, Nigeria</p>
+<div class="ticker">
+  <div class="ticker-label">WELCOME</div>
+  <div class="ticker-track">
+    <div class="ticker-text">
+      WELCOME TO THE UCHE OGBUAGU 2027 INFORMATION PLATFORM —
+      MBAITOLI/IKEDURU FEDERAL CONSTITUENCY, IMO STATE.
+    </div>
+  </div>
+</div>
+
+<section class="page-hero">
+  <h1>Biography</h1>
+  <div class="gold-line"></div>
+  <p>Learn about Uche Ogbuagu's public life, political journey and connection with the people of Mbaitoli and Ikeduru.</p>
+</section>
+
+<main>
+  <section class="section">
+    <div class="container profile-grid">
+
+      <div class="profile-images">
+        <div class="profile-photo">
+          <img
+            src="https://i.ibb.co/VWzxc1MW/file-00000000d41891f4940e8934822bc58b.png"
+            alt="Uche Ogbuagu portrait">
+          <p>Uche Ogbuagu</p>
+        </div>
+
+        <div class="profile-photo">
+          <img
+            src="https://i.ibb.co/nsmLbZHN/file-00000000b0bc921088d96fb64baaf646.png"
+            alt="Additional photograph of Uche Ogbuagu">
+          <p>Public profile photograph</p>
+        </div>
+      </div>
+
+      <div class="profile-content">
+        <h2>About Uche Ogbuagu</h2>
+
+        <p>
+          Uche Ogbuagu is a public figure from Imo State who has been
+          involved in public entertainment and political activities.
+          He is associated with Ikeduru Local Government Area and has
+          served in the Imo State House of Assembly.
+        </p>
+
+        <p>
+          His public political journey includes representing Ikeduru
+          State Constituency in the Imo State House of Assembly, where
+          he also served as Majority Leader.
+        </p>
+
+        <p>
+          His experience in public life has included political
+          participation at both state and federal constituency levels.
+          He contested for the Mbaitoli/Ikeduru Federal Constituency
+          seat in the 2023 general election.
+        </p>
+
+        <div class="highlight">
+          <strong>Political background:</strong>
+          Former member of the Imo State House of Assembly representing
+          Ikeduru State Constituency and former Majority Leader.
+        </div>
+
+        <h3>Public and Political Journey</h3>
+
+        <p>
+          Public reports in 2026 identified Uche Ogbuagu as emerging
+          as a PDP flag bearer for the 2027 Mbaitoli/Ikeduru Federal
+          Constituency election. The information platform provides
+          space for public information, policy discussion and
+          constituency engagement.
+        </p>
+
+        <p>
+          This biography is intended to provide an overview of
+          publicly reported information about his career. Further
+          personal details and qualifications should be added only
+          after they have been independently confirmed.
+        </p>
+      </div>
+    </div>
   </section>
 
-  <main>
-
-    <!-- PROFILE AND PHOTOGRAPHS -->
-
-    <section class="container">
-
-      <div class="profile-grid">
-
-        <div class="profile-photos">
-
-          <div class="profile-photo">
-            <img
-              src="https://i.ibb.co/VWzxc1MW/file-00000000d41891f4940e8934822bc58b.png"
-              alt="Hon. Uche Ogbuagu full photograph"
-              loading="eager"
-            >
-          </div>
-
-          <div class="profile-photo">
-            <img
-              src="https://i.ibb.co/nsmLbZHN/file-00000000b0bc921088d96fb64baaf646.png"
-              alt="Hon. Uche Ogbuagu additional photograph"
-              loading="lazy"
-            >
-          </div>
-
-        </div>
-
-        <div class="profile-details">
-
-          <h2>Hon. Uche Ogbuagu</h2>
-
-          <div class="party-label">
-
-            <svg viewBox="0 0 100 100" aria-label="PDP-style umbrella emblem">
-              <path d="M10 43 Q50 -2 90 43 Z" fill="#168447"/>
-              <path d="M30 23 Q50 12 70 23 L70 43 L30 43 Z" fill="#fff"/>
-              <path d="M50 43 V78 Q50 90 62 86"
-                    fill="none" stroke="#222" stroke-width="5"/>
-              <text x="50" y="38" font-size="17"
-                    text-anchor="middle" font-weight="bold"
-                    fill="#168447">PDP</text>
-              <path d="M50 43 Q70 18 90 43" fill="#d71920"/>
-            </svg>
-
-            People's Democratic Party (PDP)
-
-          </div>
-
-          <p>
-            Hon. Uche Ogbuagu is an Imo State politician and former
-            member of the Imo State House of Assembly. He represented
-            Ikeduru State Constituency and served as the Majority
-            Leader of the House.
-          </p>
-
-          <p>
-            Before entering politics, he was known for his work in
-            entertainment as a comedian. His transition into public
-            service brought him into state-level legislative politics.
-          </p>
-
-          <p>
-            He later contested the Mbaitoli/Ikeduru Federal
-            Constituency seat in the 2023 general election under
-            the Labour Party. Media reports in May 2026 announced
-            his emergence as the PDP flag bearer for the constituency
-            ahead of the 2027 election.
-          </p>
-
-          <div class="facts">
-
-            <div class="fact">
-              <strong>Full Name</strong>
-              <span>Uche Ogbuagu</span>
-            </div>
-
-            <div class="fact">
-              <strong>Political Party</strong>
-              <span>People's Democratic Party</span>
-            </div>
-
-            <div class="fact">
-              <strong>Political Background</strong>
-              <span>Former Imo State House of Assembly member</span>
-            </div>
-
-            <div class="fact">
-              <strong>Former Legislative Position</strong>
-              <span>Majority Leader</span>
-            </div>
-
-            <div class="fact">
-              <strong>Former Constituency</strong>
-              <span>Ikeduru State Constituency</span>
-            </div>
-
-            <div class="fact">
-              <strong>Federal Constituency</strong>
-              <span>Mbaitoli/Ikeduru, Imo State</span>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- EARLY LIFE -->
-
-    <section class="light-section">
-      <div class="container content-section">
-
-        <h2 class="section-title">Early Life and Background</h2>
-
-        <p>
-          Public reports have associated Uche Ogbuagu with Akabo
-          in Ikeduru Local Government Area of Imo State.
-          Further verified information about his early life,
-          family background and upbringing can be added to this section.
-        </p>
-
-        <p>
-          His earlier career in entertainment, particularly comedy,
-          is also part of his publicly reported background.
-        </p>
-
-      </div>
-    </section>
-
-    <!-- EDUCATION -->
-
-    <section class="container content-section">
-
-      <h2 class="section-title">Educational Background</h2>
-
-      <p>
-        A publicly available candidate-information listing
-        attributes the following educational institutions to him:
+  <section class="section" style="background:#fff;">
+    <div class="container">
+      <h2 class="section-title">Political Career Timeline</h2>
+      <div class="gold-line"></div>
+      <p class="section-intro">
+        Selected milestones from Uche Ogbuagu's publicly reported
+        political journey.
       </p>
 
       <div class="timeline">
 
         <div class="timeline-item">
-          <h3>Abayi Ariaria Primary School</h3>
-          <p>Listed in the candidate-information source.</p>
+          <span class="year">Public Career</span>
+          <h3>Entertainment and Public Recognition</h3>
+          <p>
+            Before and alongside his political activities, Uche
+            Ogbuagu was publicly associated with comedy and
+            entertainment.
+          </p>
         </div>
 
         <div class="timeline-item">
-          <h3>Okpu-Umuobo Secondary School</h3>
-          <p>Listed in the candidate-information source.</p>
+          <span class="year">24 March 2020</span>
+          <h3>Majority Leader, Imo State House of Assembly</h3>
+          <p>
+            The historical record of the Imo State House of Assembly
+            lists his appointment as Majority Leader on this date.
+          </p>
         </div>
 
         <div class="timeline-item">
-          <h3>Abia State University</h3>
-          <p>Listed in the candidate-information source.</p>
+          <span class="year">2023</span>
+          <h3>Federal Constituency Election</h3>
+          <p>
+            He contested for the Mbaitoli/Ikeduru Federal Constituency
+            seat under the Labour Party.
+          </p>
         </div>
 
+        <div class="timeline-item">
+          <span class="year">2026</span>
+          <h3>Reported PDP Candidacy for 2027</h3>
+          <p>
+            Media reports in May 2026 identified him as the PDP
+            flag bearer for the 2027 Mbaitoli/Ikeduru Federal
+            Constituency election.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Public Profile at a Glance</h2>
+      <div class="gold-line"></div>
+
+      <div class="facts-grid">
+        <div class="fact-card">
+          <h3>Political Office</h3>
+          <p>Former Majority Leader, Imo State House of Assembly.</p>
+        </div>
+
+        <div class="fact-card">
+          <h3>Constituency</h3>
+          <p>Ikeduru State Constituency and Mbaitoli/Ikeduru Federal Constituency.</p>
+        </div>
+
+        <div class="fact-card">
+          <h3>State</h3>
+          <p>Imo State, Nigeria.</p>
+        </div>
       </div>
 
       <div class="notice">
-        <strong>Verification note:</strong>
-        The original academic qualifications and exact dates
-        of attendance have not yet been independently confirmed.
-        They should be checked against the candidate's official
-        documents before publication.
+        <strong>Information note:</strong>
+        This page is a public information profile, not an official
+        biography issued by Uche Ogbuagu. Some personal and
+        educational details have not been independently verified.
+        Political candidacy and party information should be checked
+        against current party and electoral records.
       </div>
+    </div>
+  </section>
 
-    </section>
+  <section class="cta">
+    <h2>Mbaitoli/Ikeduru Federal Constituency</h2>
+    <p>Explore constituency information, public priorities and election monitoring resources.</p>
+    <a href="constituency.html">Explore Constituency</a>
+  </section>
+</main>
 
-    <!-- POLITICAL CAREER -->
+<footer>
+  <p><strong>UCHE OGBUAGU 2027</strong></p>
+  <p>Public Information Platform | Mbaitoli/Ikeduru Federal Constituency, Imo State.</p>
+  <p>© 2026 Uche Ogbuagu 2027. All rights reserved.</p>
+</footer>
 
-    <section class="light-section">
-      <div class="container content-section">
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  const dropdown = document.getElementById("monitoringDropdown");
+  const dropdownButton = document.getElementById("monitoringButton");
 
-        <h2 class="section-title">Political Career and Public Service</h2>
+  menuToggle.addEventListener("click", function () {
+    const isOpen = navLinks.classList.toggle("show");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+  });
 
-        <div class="timeline">
+  dropdownButton.addEventListener("click", function () {
+    const isOpen = dropdown.classList.toggle("open");
+    dropdownButton.setAttribute("aria-expanded", isOpen);
+  });
 
-          <div class="timeline-item">
-            <h3>Representation of Ikeduru State Constituency</h3>
-            <p>
-              Uche Ogbuagu served as a member of the Imo State
-              House of Assembly representing Ikeduru State Constituency.
-            </p>
-          </div>
-
-          <div class="timeline-item">
-            <h3>Majority Leader, Imo State House of Assembly</h3>
-            <p>
-              The Imo State House of Assembly's historical record
-              identifies his appointment as Majority Leader
-              on 24 March 2020.
-            </p>
-          </div>
-
-          <div class="timeline-item">
-            <h3>2023 Federal Constituency Election</h3>
-            <p>
-              He contested the Mbaitoli/Ikeduru Federal Constituency
-              seat in the 2023 general election under the Labour Party.
-            </p>
-          </div>
-
-          <div class="timeline-item">
-            <h3>2026 PDP Primary Reports</h3>
-            <p>
-              Media reports published in May 2026 announced
-              his emergence as the PDP flag bearer for
-              Mbaitoli/Ikeduru Federal Constituency for 2027.
-            </p>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- PUBLIC ENGAGEMENT -->
-
-    <section class="public-engagement">
-      <h2>Mbaitoli/Ikeduru Federal Constituency</h2>
-
-      <p>
-        This website provides public information about the candidate,
-        constituency matters, announcements and election-related updates.
-      </p>
-
-      <a href="index.html#contact">Contact the Website</a>
-    </section>
-
-  </main>
-
-  <footer>
-
-    <p><strong>UCHE OGBUAGU 2027</strong></p>
-
-    <p>
-      Mbaitoli/Ikeduru Federal Constituency,
-      Imo State, Nigeria.
-    </p>
-
-    <p>
-      © <span id="year"></span> Uche Ogbuagu 2027.
-      All rights reserved.
-    </p>
-
-  </footer>
-
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+  document.querySelectorAll(".nav-links a").forEach(function(link) {
+    link.addEventListener("click", function() {
+      navLinks.classList.remove("show");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+</script>
 
 </body>
 </html>
