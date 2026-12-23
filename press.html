@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Press and media centre for Uche Ogbuagu 2027, Mbaitoli/Ikeduru Federal Constituency.">
+<title>Press & Media Centre | Uche Ogbuagu 2027</title>
+
+<style>
+:root {
+  --navy: #071b3a;
+  --navy2: #102c55;
+  --gold: #d9a52e;
+  --white: #fff;
+  --light: #f4f6fa;
+  --text: #263449;
+  --muted: #68758a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--light);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 3px 12px rgba(0,0,0,.18);
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: auto;
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.brand {
+  color: white;
+  font-size: 20px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-links a,
+.dropdown-button {
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.nav-links a:hover,
+.nav-links a.active,
+.dropdown-button:hover {
+  color: var(--gold);
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 27px;
+  right: 0;
+  min-width: 205px;
+  background: white;
+  box-shadow: 0 5px 18px rgba(0,0,0,.18);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.dropdown-content a {
+  display: block;
+  color: var(--navy);
+  padding: 11px 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.dropdown-content a:hover {
+  background: #f4f6fa;
+  color: #9a6b09;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+  display: block;
+}
+
+.menu-toggle {
+  display: none;
+  color: white;
+  background: none;
+  border: none;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.ticker {
+  display: flex;
+  align-items: center;
+  background: var(--gold);
+  overflow: hidden;
+  min-height: 39px;
+}
+
+.ticker-label {
+  background: var(--navy);
+  color: white;
+  padding: 8px 15px;
+  font-size: 12px;
+  font-weight: bold;
+  z-index: 2;
+}
+
+.ticker-track {
+  overflow: hidden;
+  flex: 1;
+  white-space: nowrap;
+}
+
+.ticker-text {
+  display: inline-block;
+  padding-left: 100%;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: bold;
+  animation: moveTicker 28s linear infinite;
+}
+
+@keyframes moveTicker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+.hero {
+  background: linear-gradient(120deg, var(--navy), var(--navy2));
+  color: white;
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  margin-bottom: 10px;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: auto;
+  color: #e5eaf3;
+}
+
+.gold-line {
+  height: 4px;
+  width: 75px;
+  background: var(--gold);
+  border-radius: 5px;
+  margin: 18px auto;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+
+.section {
+  padding: 50px 0;
+}
+
+.section-title {
+  color: var(--navy);
+  text-align: center;
+  font-size: 29px;
+  margin-bottom: 8px;
+}
+
+.section-description {
+  color: var(--muted);
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.intro-card {
+  background: white;
+  padding: 28px;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.05);
+  margin-top: -25px;
+  position: relative;
+}
+
+.intro-card h2 {
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.intro-card p {
+  color: var(--text);
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.media-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 15px rgba(0,0,0,.06);
+  transition: transform .2s;
+}
+
+.media-card:hover {
+  transform: translateY(-4px);
+}
+
+.card-top {
+  background: var(--navy);
+  color: var(--gold);
+  padding: 22px;
+  font-size: 32px;
+  text-align: center;
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.category {
+  color: #a8750d;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.card-content h3 {
+  color: var(--navy);
+  font-size: 18px;
+  margin: 8px 0;
+}
+
+.card-content p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.read-link {
+  color: var(--navy);
+  font-weight: bold;
+  font-size: 13px;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 3px;
+}
+
+.notice {
+  background: #fff8e8;
+  border: 1px solid #ead7a8;
+  color: #60470d;
+  padding: 17px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-top: 25px;
+}
+
+.press-release {
+  background: white;
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 17px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.05);
+  border-left: 4px solid var(--gold);
+}
+
+.press-release h3 {
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.press-release p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.press-release .date {
+  color: #a8750d;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.media-contact {
+  background: var(--navy);
+  color: white;
+  padding: 40px 25px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.media-contact h2 {
+  margin-bottom: 10px;
+}
+
+.media-contact p {
+  color: #e5eaf3;
+  margin-bottom: 20px;
+}
+
+.contact-button {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: bold;
+  padding: 11px 22px;
+  border-radius: 5px;
+}
+
+footer {
+  background: #041329;
+  color: #cbd4e2;
+  padding: 25px 15px;
+  text-align: center;
+  font-size: 13px;
+}
+
+footer strong {
+  color: var(--gold);
+}
+
+@media(max-width: 900px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--navy);
+    padding: 18px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .dropdown-content {
+    position: static;
+    margin-top: 10px;
+    box-shadow: none;
+    display: none;
+  }
+
+  .dropdown.open .dropdown-content {
+    display: block;
+  }
+
+  .media-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 580px) {
+  .brand {
+    font-size: 16px;
+  }
+
+  .media-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 45px 15px;
+  }
+
+  .section {
+    padding: 38px 0;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .ticker-text {
+    animation: none;
+    padding-left: 10px;
+    white-space: normal;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="index.html" class="brand">UCHE <span>OGBUAGU</span> 2027</a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation menu" aria-expanded="false">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="biography.html">Biography</a>
+      <a href="agenda.html">Agenda</a>
+      <a href="constituency.html">Constituency</a>
+      <a href="news.html">News</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="press.html" class="active">Press</a>
+      <a href="contact.html">Contact</a>
+
+      <div class="dropdown" id="monitoringDropdown">
+        <button class="dropdown-button" id="monitoringButton"
+          aria-expanded="false">Election Monitoring ▾</button>
+
+        <div class="dropdown-content">
+          <a href="monitoring.html">Monitoring Centre</a>
+          <a href="observer-register.html">Observer Registration</a>
+          <a href="observer-login.html">Observer Login</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="ticker">
+  <div class="ticker-label">WELCOME</div>
+  <div class="ticker-track">
+    <div class="ticker-text">
+      WELCOME TO THE UCHE OGBUAGU 2027 INFORMATION PLATFORM —
+      MBAITOLI/IKEDURU FEDERAL CONSTITUENCY, IMO STATE.
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <h1>Press & Media Centre</h1>
+  <div class="gold-line"></div>
+  <p>
+    Public announcements, media information, press releases and
+    updates relating to Uche Ogbuagu and Mbaitoli/Ikeduru.
+  </p>
+</section>
+
+<main>
+  <section class="container">
+    <div class="intro-card">
+      <h2>Welcome to the Press Centre</h2>
+      <p>
+        This section provides a central location for media-related
+        information, public statements, announcements and coverage.
+        Journalists and media organisations can use this page to
+        access published information and contact the media desk.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Media Categories</h2>
+      <div class="gold-line"></div>
+      <p class="section-description">
+        Explore the different sections of the media centre.
+      </p>
+
+      <div class="media-grid">
+
+        <div class="media-card">
+          <div class="card-top">📰</div>
+          <div class="card-content">
+            <span class="category">Announcements</span>
+            <h3>Official Announcements</h3>
+            <p>
+              Public notices and announcements intended for the
+              attention of residents, supporters and the media.
+            </p>
+            <a href="#announcements" class="read-link">View Section</a>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <div class="card-top">📄</div>
+          <div class="card-content">
+            <span class="category">Press Releases</span>
+            <h3>Press Statements</h3>
+            <p>
+              Published statements and formal communications
+              available through the media centre.
+            </p>
+            <a href="#releases" class="read-link">View Section</a>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <div class="card-top">🎥</div>
+          <div class="card-content">
+            <span class="category">Media Coverage</span>
+            <h3>Interviews and Coverage</h3>
+            <p>
+              A place to publish verified interviews, reports,
+              video coverage and media appearances.
+            </p>
+            <a href="#coverage" class="read-link">View Section</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="announcements" style="background:#fff;">
+    <div class="container">
+      <h2 class="section-title">Latest Announcements</h2>
+      <div class="gold-line"></div>
+      <p class="section-description">
+        Public information and announcements will appear here.
+      </p>
+
+      <div class="press-release">
+        <div class="date">ANNOUNCEMENT SECTION</div>
+        <h3>Public Announcements</h3>
+        <p>
+          This section is ready for verified announcements,
+          public notices and official updates. No announcement
+          has been published here yet.
+        </p>
+      </div>
+
+      <div class="press-release">
+        <div class="date">MEDIA INFORMATION</div>
+        <h3>Media Updates</h3>
+        <p>
+          Verified media updates and public communications
+          can be added here as they become available.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="releases">
+    <div class="container">
+      <h2 class="section-title">Press Releases</h2>
+      <div class="gold-line"></div>
+      <p class="section-description">
+        Official statements and formal communications.
+      </p>
+
+      <div class="press-release">
+        <div class="date">PRESS RELEASE ARCHIVE</div>
+        <h3>No published press releases yet</h3>
+        <p>
+          New press releases will be displayed in this section
+          when verified statements are available.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="coverage" style="background:#fff;">
+    <div class="container">
+      <h2 class="section-title">Media Coverage</h2>
+      <div class="gold-line"></div>
+      <p class="section-description">
+        Interviews, newspaper reports, radio discussions and
+        verified video appearances.
+      </p>
+
+      <div class="press-release">
+        <div class="date">MEDIA ARCHIVE</div>
+        <h3>Media Coverage Archive</h3>
+        <p>
+          Verified media links, interview recordings and
+          published reports can be added here.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="media-contact">
+        <h2>Media Enquiries</h2>
+        <p>
+          Journalists, broadcasters and media organisations
+          seeking verified information can contact the media desk.
+        </p>
+        <a href="contact.html" class="contact-button">
+          Contact Media Desk
+        </a>
+      </div>
+
+      <div class="notice">
+        <strong>Important information:</strong>
+        This is a media information page. The sample sections above
+        are placeholders, not actual published press releases or
+        confirmed media coverage. Only verified statements and
+        genuine publication links should be added.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>UCHE OGBUAGU 2027</strong></p>
+  <p>Press & Media Centre | Mbaitoli/Ikeduru Federal Constituency, Imo State.</p>
+  <p>© 2026 Uche Ogbuagu 2027. All rights reserved.</p>
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+const dropdown = document.getElementById("monitoringDropdown");
+const dropdownButton = document.getElementById("monitoringButton");
+
+menuToggle.addEventListener("click", function() {
+  const isOpen = navLinks.classList.toggle("show");
+  menuToggle.setAttribute("aria-expanded", isOpen);
+});
+
+dropdownButton.addEventListener("click", function() {
+  const isOpen = dropdown.classList.toggle("open");
+  dropdownButton.setAttribute("aria-expanded", isOpen);
+});
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    navLinks.classList.remove("show");
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+</script>
+
+</body>
+</html>
