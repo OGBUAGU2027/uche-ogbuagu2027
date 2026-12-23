@@ -7,7 +7,7 @@
 
 <title>Uche Ogbuagu 2027 | Mbaitoli/Ikeduru Federal Constituency</title>
 
-<meta name="description" content="Uche Ogbuagu 2027 public profile and information platform for Mbaitoli/Ikeduru Federal Constituency, Imo State.">
+<meta name="description" content="Uche Ogbuagu 2027 public information platform for Mbaitoli/Ikeduru Federal Constituency, Imo State.">
 
 <style>
 * {
@@ -19,7 +19,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 100px;
 }
 
 body {
@@ -28,7 +28,7 @@ body {
   line-height: 1.6;
 }
 
-/* HEADER */
+/* NAVIGATION */
 
 .site-header {
   position: sticky;
@@ -158,6 +158,64 @@ body {
   background: white;
   margin: 5px 0;
   border-radius: 3px;
+}
+
+/* WELCOME MOVING ANNOUNCEMENT */
+
+.welcome-ticker {
+  width: 100%;
+  height: 48px;
+  background: #c99a22;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.ticker-label {
+  background: #071b3b;
+  color: white;
+  font-weight: bold;
+  padding: 0 18px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.ticker-track {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-text {
+  display: inline-block;
+  padding-left: 100%;
+  color: #071b3b;
+  font-weight: bold;
+  font-size: 14px;
+  animation: welcomeMove 28s linear infinite;
+}
+
+@keyframes welcomeMove {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .ticker-text {
+    animation: none;
+    padding-left: 15px;
+  }
 }
 
 /* HERO */
@@ -344,7 +402,7 @@ section.content-section {
   margin: auto;
 }
 
-/* MONITORING PROMOTION */
+/* MONITORING */
 
 .monitoring-section {
   background: #f4f6fa;
@@ -467,9 +525,10 @@ footer p {
   font-size: 13px;
 }
 
-/* MOBILE */
+/* MOBILE RESPONSIVENESS */
 
 @media(max-width: 1000px) {
+
   .nav-container {
     flex-wrap: wrap;
   }
@@ -539,6 +598,7 @@ footer p {
 }
 
 @media(max-width: 600px) {
+
   .brand-name {
     font-size: 16px;
   }
@@ -571,15 +631,30 @@ footer p {
   .monitoring-box {
     padding: 25px 18px;
   }
+
+  .welcome-ticker {
+    height: 42px;
+  }
+
+  .ticker-label {
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .ticker-text {
+    font-size: 12px;
+    animation-duration: 23s;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+<!-- MAIN NAVIGATION -->
 
 <header class="site-header">
+
   <div class="nav-container">
 
     <a href="index.html" class="brand">
@@ -591,9 +666,11 @@ footer p {
       id="menuToggle"
       aria-label="Open navigation menu"
       aria-expanded="false">
+
       <span></span>
       <span></span>
       <span></span>
+
     </button>
 
     <nav class="main-nav" id="mainNav">
@@ -610,8 +687,11 @@ footer p {
 
         <button class="monitor-toggle"
           id="monitorToggle"
-          aria-expanded="false">
+          aria-expanded="false"
+          type="button">
+
           Election Monitoring ▾
+
         </button>
 
         <div class="monitor-menu">
@@ -629,13 +709,44 @@ footer p {
           </a>
 
         </div>
+
       </div>
 
     </nav>
+
   </div>
+
 </header>
 
-<!-- HERO -->
+<!-- MOVING WELCOME NOTE -->
+
+<div class="welcome-ticker">
+
+  <div class="ticker-label">
+    WELCOME
+  </div>
+
+  <div class="ticker-track">
+
+    <div class="ticker-text">
+
+      WELCOME TO THE UCHE OGBUAGU 2027 INFORMATION PLATFORM
+      — MBAITOLI/IKEDURU FEDERAL CONSTITUENCY, IMO STATE.
+
+      &nbsp;&nbsp;&nbsp; ✦ &nbsp;&nbsp;&nbsp;
+
+      WELCOME TO THE UCHE OGBUAGU 2027 INFORMATION PLATFORM
+      — MBAITOLI/IKEDURU FEDERAL CONSTITUENCY, IMO STATE.
+
+      &nbsp;&nbsp;&nbsp; ✦ &nbsp;&nbsp;&nbsp;
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- HERO SECTION -->
 
 <section class="hero" id="home">
 
@@ -654,6 +765,7 @@ footer p {
       </p>
 
       <div class="hero-buttons">
+
         <a href="biography.html" class="btn btn-gold">
           Read Biography
         </a>
@@ -661,22 +773,25 @@ footer p {
         <a href="constituency.html" class="btn btn-white">
           Explore Constituency
         </a>
+
       </div>
 
     </div>
 
     <div class="hero-image">
+
       <img
         src="https://i.ibb.co/VWzxc1MW/file-00000000d41891f4940e8934822bc58b.png"
         alt="Uche Ogbuagu"
       >
+
     </div>
 
   </div>
 
 </section>
 
-<!-- ABOUT -->
+<!-- ABOUT SECTION -->
 
 <section class="content-section">
 
@@ -694,9 +809,10 @@ footer p {
         <h2>About Hon. Uche Ogbuagu</h2>
 
         <p>
-          Hon. Uche Ogbuagu is an Imo State politician and
-          former member of the Imo State House of Assembly,
-          where he represented Ikeduru State Constituency.
+          Hon. Uche Ogbuagu is an Imo State politician
+          and former member of the Imo State House of
+          Assembly, where he represented Ikeduru State
+          Constituency.
         </p>
 
         <p>
@@ -706,9 +822,9 @@ footer p {
         </p>
 
         <p>
-          This website provides public information about his
-          background, political activities, constituency issues
-          and election-related updates.
+          This website provides public information about
+          his background, political activities, constituency
+          issues and election-related updates.
         </p>
 
         <a href="biography.html" class="btn btn-gold">
@@ -723,19 +839,23 @@ footer p {
 
 </section>
 
-<!-- AGENDA -->
+<!-- DEVELOPMENT PRIORITIES -->
 
 <section class="content-section agenda-section">
 
   <div class="container">
 
     <div class="section-heading">
+
       <h2>Development Priorities</h2>
+
       <div class="gold-line"></div>
+
       <p>
         Important issues for public discussion across
         Mbaitoli and Ikeduru.
       </p>
+
     </div>
 
     <div class="cards">
@@ -798,7 +918,7 @@ footer p {
 
 </section>
 
-<!-- CONSTITUENCY -->
+<!-- CONSTITUENCY SECTION -->
 
 <section class="content-section constituency-section">
 
@@ -823,7 +943,7 @@ footer p {
 
 </section>
 
-<!-- ELECTION MONITORING -->
+<!-- ELECTION MONITORING SECTION -->
 
 <section class="content-section monitoring-section">
 
@@ -866,45 +986,63 @@ footer p {
 
 </section>
 
-<!-- NEWS -->
+<!-- NEWS SECTION -->
 
 <section class="content-section">
 
   <div class="container">
 
     <div class="section-heading">
+
       <h2>Latest Updates</h2>
+
       <div class="gold-line"></div>
-      <p>Public affairs and constituency information.</p>
+
+      <p>
+        Public affairs and constituency information.
+      </p>
+
     </div>
 
     <div class="cards">
 
       <div class="news-card">
+
         <h3>Political Updates</h3>
+
         <p>
           Information about political activities
           and relevant public announcements.
         </p>
+
         <a href="news.html">Visit News Page →</a>
+
       </div>
 
       <div class="news-card">
+
         <h3>Constituency Development</h3>
+
         <p>
           Updates and public discussion about
           development issues in the constituency.
         </p>
+
         <a href="news.html">Read Updates →</a>
+
       </div>
 
       <div class="news-card">
+
         <h3>Community Engagement</h3>
+
         <p>
           Community concerns, public information
           and constituency engagement.
         </p>
+
         <a href="news.html">Learn More →</a>
+
       </div>
 
     </div>
@@ -913,16 +1051,22 @@ footer p {
 
 </section>
 
-<!-- GALLERY -->
+<!-- GALLERY SECTION -->
 
 <section class="content-section agenda-section">
 
   <div class="container">
 
     <div class="section-heading">
+
       <h2>Photo Gallery</h2>
+
       <div class="gold-line"></div>
-      <p>Photographs and public event information.</p>
+
+      <p>
+        Photographs and public event information.
+      </p>
+
     </div>
 
     <div class="gallery-grid">
@@ -944,25 +1088,33 @@ footer p {
     </div>
 
     <div style="text-align:center;margin-top:25px">
+
       <a href="gallery.html" class="btn btn-gold">
         View Full Gallery
       </a>
+
     </div>
 
   </div>
 
 </section>
 
-<!-- CONTACT -->
+<!-- CONTACT SECTION -->
 
 <section class="content-section contact-section">
 
   <div class="container">
 
     <div class="section-heading">
+
       <h2>Contact and Enquiries</h2>
+
       <div class="gold-line"></div>
-      <p>For general enquiries and public information.</p>
+
+      <p>
+        For general enquiries and public information.
+      </p>
+
     </div>
 
     <div class="contact-box">
@@ -1026,7 +1178,8 @@ const mainNav = document.getElementById("mainNav");
 const monitorToggle = document.getElementById("monitorToggle");
 const monitorDropdown = document.getElementById("monitorDropdown");
 
-// Mobile menu
+// OPEN AND CLOSE MOBILE MENU
+
 menuToggle.addEventListener("click", function() {
 
   const isOpen = mainNav.classList.toggle("show");
@@ -1040,7 +1193,8 @@ menuToggle.addEventListener("click", function() {
 
 });
 
-// Monitoring dropdown
+// ELECTION MONITORING DROPDOWN
+
 monitorToggle.addEventListener("click", function(event) {
 
   event.stopPropagation();
@@ -1051,7 +1205,8 @@ monitorToggle.addEventListener("click", function(event) {
 
 });
 
-// Close dropdown on outside click
+// CLOSE DROPDOWN WHEN CLICKING OUTSIDE
+
 document.addEventListener("click", function(event) {
 
   if (!monitorDropdown.contains(event.target)) {
@@ -1064,7 +1219,8 @@ document.addEventListener("click", function(event) {
 
 });
 
-// Close menu after selecting a link
+// CLOSE MOBILE MENU AFTER SELECTING A LINK
+
 mainNav.querySelectorAll("a").forEach(function(link) {
 
   link.addEventListener("click", function() {
