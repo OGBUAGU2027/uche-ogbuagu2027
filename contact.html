@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Uche Ogbuagu 2027</title>
+
+<style>
+:root {
+  --navy: #071b35;
+  --gold: #d5a638;
+  --white: #fff;
+  --light: #f4f6f9;
+  --text: #263548;
+  --muted: #687789;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 15px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--gold);
+}
+
+.hero {
+  background: linear-gradient(rgba(7,27,53,.92),rgba(7,27,53,.92));
+  color: white;
+  text-align: center;
+  padding: 85px 20px;
+}
+
+.hero h1 {
+  font-size: 40px;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: 12px auto 0;
+  color: #dce5ef;
+}
+
+.gold-line {
+  width: 75px;
+  height: 4px;
+  background: var(--gold);
+  margin: 20px auto;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+section {
+  padding: 60px 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  gap: 25px;
+}
+
+.contact-info,
+.contact-form {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(0,0,0,.05);
+}
+
+.contact-info h2,
+.contact-form h2 {
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+.contact-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #e6eaf0;
+}
+
+.contact-item h3 {
+  color: var(--navy);
+  font-size: 16px;
+}
+
+.contact-item p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.contact-item a {
+  color: #9a7018;
+  text-decoration: none;
+}
+
+label {
+  display: block;
+  margin: 13px 0 6px;
+  font-weight: bold;
+  color: var(--navy);
+  font-size: 14px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d8dee7;
+  border-radius: 5px;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--gold);
+  border-color: var(--gold);
+}
+
+.submit-btn {
+  width: 100%;
+  background: var(--navy);
+  color: white;
+  border: none;
+  padding: 14px;
+  margin-top: 20px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: #12365e;
+}
+
+.whatsapp {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #168c50;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.notice {
+  background: #fff7e5;
+  border-left: 4px solid var(--gold);
+  padding: 15px;
+  margin-top: 20px;
+  color: #57451d;
+  font-size: 13px;
+}
+
+#formMessage {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #168c50;
+}
+
+footer {
+  background: #041326;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  font-size: 14px;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .contact-info,
+  .contact-form {
+    padding: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UCHE <span>OGBUAGU 2027</span></div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="biography.html">Biography</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="constituency.html">Constituency</a>
+    <a href="news.html">News</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Contact Us</h1>
+  <div class="gold-line"></div>
+  <p>
+    Get in touch to share enquiries, suggestions, community concerns
+    and public-interest information.
+  </p>
+</div>
+
+<section>
+  <div class="container">
+
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <h2>Contact Information</h2>
+
+        <div class="contact-item">
+          <h3>Office / Constituency</h3>
+          <p>Mbaitoli/Ikeduru Federal Constituency</p>
+          <p>Imo State, Nigeria</p>
+        </div>
+
+        <div class="contact-item">
+          <h3>Telephone</h3>
+          <p>Official contact number to be added.</p>
+        </div>
+
+        <div class="contact-item">
+          <h3>Email</h3>
+          <p>Official email address to be added.</p>
+        </div>
+
+        <div class="contact-item">
+          <h3>WhatsApp</h3>
+          <p>Use the WhatsApp link below to make an enquiry.</p>
+        </div>
+
+        <a
+          class="whatsapp"
+          href="https://wa.me/2340000000000?text=Hello%2C%20I%20visited%20the%20Uche%20Ogbuagu%202027%20website."
+          target="_blank"
+          rel="noopener">
+          Chat on WhatsApp
+        </a>
+
+        <div class="notice">
+          Replace the placeholder WhatsApp number and contact details
+          with verified official contact information before publishing.
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h2>Send a Message</h2>
+
+        <form id="contactForm">
+
+          <label for="name">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your full name"
+            required>
+
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required>
+
+          <label for="phone">Phone Number</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="Enter your phone number">
+
+          <label for="subject">Message Category</label>
+          <select id="subject" name="subject" required>
+            <option value="">Select category</option>
+            <option value="General Enquiry">General Enquiry</option>
+            <option value="Community Feedback">Community Feedback</option>
+            <option value="Media Enquiry">Media Enquiry</option>
+            <option value="Public Information">Public Information</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label for="message">Your Message</label>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Write your message here..."
+            required></textarea>
+
+          <button type="submit" class="submit-btn">
+            Send Message
+          </button>
+
+          <p id="formMessage" role="status"></p>
+        </form>
+
+        <div class="notice">
+          This form is currently a demonstration. Messages are not
+          stored or delivered until a backend or email service is connected.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Uche Ogbuagu 2027</span>. All Rights Reserved.</p>
+  <p>Mbaitoli/Ikeduru Federal Constituency, Imo State, Nigeria.</p>
+</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  document.getElementById("formMessage").textContent =
+    "The form is not connected yet. Please use the official contact channel.";
+
+  this.reset();
+});
+</script>
+
+</body>
+</html>
