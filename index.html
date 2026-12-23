@@ -2,999 +2,1086 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Uche Ogbuagu 2027 - Candidate profile and constituency information for Mbaitoli/Ikeduru Federal Constituency, Imo State.">
-  <title>Uche Ogbuagu 2027 | Mbaitoli/Ikeduru</title>
-
-  <style>
-    :root {
-      --navy: #071d3b;
-      --navy-light: #102e55;
-      --gold: #d5a52a;
-      --white: #ffffff;
-      --light: #f4f6f9;
-      --text: #263447;
-      --muted: #68778a;
-      --red: #d71920;
-      --green: #168447;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
-      line-height: 1.6;
-      background: var(--white);
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    img {
-      max-width: 100%;
-    }
-
-    .topbar {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-      padding: 9px 15px;
-      font-size: 13px;
-    }
-
-    header {
-      background: white;
-      box-shadow: 0 2px 12px rgba(0,0,0,.08);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .navbar {
-      max-width: 1200px;
-      margin: auto;
-      min-height: 82px;
-      padding: 12px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 220px;
-    }
-
-    .brand-logo {
-      width: 55px;
-      height: 55px;
-      flex-shrink: 0;
-    }
-
-    .brand-name {
-      color: var(--navy);
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .brand-name small {
-      display: block;
-      color: var(--gold);
-      font-size: 11px;
-      letter-spacing: 1px;
-      margin-top: 5px;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    nav a {
-      color: var(--navy);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    nav a:hover {
-      color: var(--gold);
-    }
-
-    .nav-button {
-      background: var(--navy);
-      color: white;
-      padding: 11px 17px;
-      border-radius: 5px;
-    }
-
-    .hero {
-      background:
-        linear-gradient(110deg, rgba(5,24,51,.97), rgba(9,39,76,.88)),
-        url("https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1600&q=80");
-      background-size: cover;
-      background-position: center;
-      color: white;
-      padding: 65px 22px;
-    }
-
-    .hero-inner {
-      max-width: 1150px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 45px;
-    }
-
-    .hero-text {
-      flex: 1;
-    }
-
-    .party-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255,255,255,.12);
-      border: 1px solid rgba(255,255,255,.25);
-      padding: 8px 13px;
-      border-radius: 30px;
-      margin-bottom: 22px;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    .party-label svg {
-      width: 30px;
-      height: 30px;
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 6vw, 66px);
-      line-height: 1.05;
-      margin-bottom: 17px;
-      letter-spacing: 1px;
-    }
-
-    .hero h1 span {
-      color: var(--gold);
-    }
-
-    .hero-text p {
-      max-width: 600px;
-      color: #e2e9f2;
-      font-size: 17px;
-      margin-bottom: 27px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 13px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 22px;
-      border-radius: 5px;
-      font-size: 14px;
-      font-weight: bold;
-      transition: .2s;
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: var(--navy);
-    }
-
-    .btn-outline {
-      border: 1px solid white;
-      color: white;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    /* FULL BODY PHOTO: contain prevents cropping */
-    .hero-photo {
-      flex: 0 1 390px;
-      width: 100%;
-      max-width: 390px;
-      min-width: 250px;
-      padding: 10px;
-      background: white;
-      border: 3px solid var(--gold);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .hero-photo img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 600px;
-      object-fit: contain;
-      object-position: center top;
-    }
-
-    section {
-      padding: 70px 22px;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: auto;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 38px;
-    }
-
-    .section-heading small {
-      color: var(--gold);
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-
-    .section-heading h2 {
-      color: var(--navy);
-      font-size: 31px;
-      margin-top: 7px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      max-width: 650px;
-      margin: 10px auto 0;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 35px;
-      align-items: center;
-    }
-
-    .about-copy h3 {
-      color: var(--navy);
-      font-size: 25px;
-      margin-bottom: 15px;
-    }
-
-    .about-copy p {
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .info-panel {
-      background: var(--navy);
-      color: white;
-      padding: 28px;
-      border-radius: 10px;
-      border-bottom: 5px solid var(--gold);
-    }
-
-    .info-panel h3 {
-      color: var(--gold);
-      margin-bottom: 18px;
-    }
-
-    .info-row {
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(255,255,255,.15);
-    }
-
-    .info-row:last-child {
-      border-bottom: 0;
-    }
-
-    .info-row strong {
-      display: block;
-      font-size: 12px;
-      color: #c8d4e4;
-      text-transform: uppercase;
-    }
-
-    .info-row span {
-      font-size: 15px;
-    }
-
-    .light-section {
-      background: var(--light);
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .card {
-      background: white;
-      padding: 25px;
-      border-radius: 9px;
-      box-shadow: 0 4px 18px rgba(0,0,0,.06);
-      border-top: 4px solid var(--gold);
-    }
-
-    .card-icon {
-      width: 45px;
-      height: 45px;
-      background: #fff5d9;
-      color: var(--navy);
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      font-size: 21px;
-      margin-bottom: 15px;
-    }
-
-    .card h3 {
-      color: var(--navy);
-      margin-bottom: 9px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .monitoring {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-    }
-
-    .monitoring h2 {
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
-
-    .monitoring p {
-      color: #d6dfeb;
-      max-width: 700px;
-      margin: 0 auto 23px;
-    }
-
-    .monitoring .btn {
-      margin: 5px;
-    }
-
-    .news-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .news-card {
-      border: 1px solid #e6eaf0;
-      border-radius: 8px;
-      overflow: hidden;
-      background: white;
-    }
-
-    .news-image {
-      height: 180px;
-      background: #e9edf3;
-      display: grid;
-      place-items: center;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .news-content {
-      padding: 20px;
-    }
-
-    .news-content small {
-      color: var(--gold);
-      font-weight: bold;
-    }
-
-    .news-content h3 {
-      color: var(--navy);
-      margin: 8px 0;
-      font-size: 18px;
-    }
-
-    .news-content p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-
-    .gallery-placeholder {
-      min-height: 180px;
-      border-radius: 8px;
-      background: #e9edf3;
-      display: grid;
-      place-items: center;
-      color: var(--muted);
-      text-align: center;
-      padding: 15px;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 35px;
-    }
-
-    .contact-info {
-      background: var(--navy);
-      color: white;
-      padding: 30px;
-      border-radius: 9px;
-    }
-
-    .contact-info h3 {
-      color: var(--gold);
-      margin-bottom: 15px;
-    }
-
-    .contact-info p {
-      margin: 12px 0;
-      color: #e0e7f0;
-    }
-
-    .contact-form {
-      display: grid;
-      gap: 13px;
-    }
-
-    .contact-form input,
-    .contact-form textarea {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #dce2e9;
-      border-radius: 5px;
-      font: inherit;
-    }
-
-    .contact-form textarea {
-      min-height: 130px;
-      resize: vertical;
-    }
-
-    .contact-form button {
-      border: 0;
-      cursor: pointer;
-      font: inherit;
-    }
-
-    footer {
-      background: #041329;
-      color: white;
-      text-align: center;
-      padding: 28px 20px;
-    }
-
-    footer p {
-      color: #c2ccda;
-      font-size: 13px;
-      margin: 5px 0;
-    }
-
-    @media (max-width: 850px) {
-      .navbar {
-        flex-direction: column;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 13px;
-      }
-
-      .hero-inner {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .hero-text p {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-actions {
-        justify-content: center;
-      }
-
-      .hero-photo {
-        max-width: 350px;
-        min-width: 0;
-      }
-
-      .about-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .cards,
-      .news-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 560px) {
-      .navbar {
-        padding: 12px;
-      }
-
-      nav {
-        gap: 10px;
-      }
-
-      nav a {
-        font-size: 12px;
-      }
-
-      .hero {
-        padding: 45px 17px;
-      }
-
-      .hero h1 {
-        font-size: 40px;
-      }
-
-      section {
-        padding: 50px 17px;
-      }
-
-      .cards,
-      .news-grid,
-      .gallery-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .section-heading h2 {
-        font-size: 26px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Uche Ogbuagu 2027 | Mbaitoli/Ikeduru Federal Constituency</title>
+
+<meta name="description" content="Uche Ogbuagu 2027 public profile and information platform for Mbaitoli/Ikeduru Federal Constituency, Imo State.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: #ffffff;
+  color: #17233c;
+  line-height: 1.6;
+}
+
+/* HEADER */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  background: #ffffff;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.nav-container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.brand-name {
+  color: #071b3b;
+  font-weight: 800;
+  font-size: 19px;
+}
+
+.brand-year {
+  background: #c99a22;
+  color: #071b3b;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.main-nav > a {
+  color: #071b3b;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.main-nav > a:hover {
+  color: #c99a22;
+}
+
+.monitor-dropdown {
+  position: relative;
+}
+
+.monitor-toggle {
+  border: none;
+  background: #071b3b;
+  color: white;
+  padding: 12px 14px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.monitor-toggle:hover {
+  background: #c99a22;
+  color: #071b3b;
+}
+
+.monitor-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  padding-top: 10px;
+  min-width: 245px;
+  z-index: 10000;
+}
+
+.monitor-menu a {
+  display: flex;
+  gap: 12px;
+  background: #071b3b;
+  color: white;
+  text-decoration: none;
+  padding: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: 13px;
+}
+
+.monitor-menu a:hover {
+  background: #c99a22;
+  color: #071b3b;
+}
+
+.monitor-menu a span {
+  color: #f2c14e;
+  font-weight: bold;
+}
+
+.monitor-dropdown.open .monitor-menu {
+  display: block;
+}
+
+.menu-toggle {
+  display: none;
+  background: #071b3b;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  background: white;
+  margin: 5px 0;
+  border-radius: 3px;
+}
+
+/* HERO */
+
+.hero {
+  background: linear-gradient(120deg,#071b3b,#123c72);
+  color: white;
+  padding: 65px 7%;
+}
+
+.hero-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.hero-text h1 {
+  font-size: 47px;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.hero-text h1 span {
+  color: #f2c14e;
+}
+
+.hero-text p {
+  color: #e1e9f5;
+  margin-bottom: 25px;
+  font-size: 16px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 21px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.btn-gold {
+  background: #c99a22;
+  color: #071b3b;
+}
+
+.btn-white {
+  background: white;
+  color: #071b3b;
+}
+
+.hero-image {
+  text-align: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 440px;
+  max-height: 560px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+  border-radius: 8px;
+}
+
+/* GENERAL SECTIONS */
+
+section.content-section {
+  padding: 65px 7%;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  color: #071b3b;
+  font-size: 31px;
+  margin-bottom: 10px;
+}
+
+.section-heading p {
+  color: #697386;
+}
+
+.gold-line {
+  width: 65px;
+  height: 4px;
+  background: #c99a22;
+  margin: 12px auto;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.about-grid img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #f3f5f9;
+}
+
+.about-text h2 {
+  color: #071b3b;
+  font-size: 29px;
+  margin-bottom: 15px;
+}
+
+.about-text p {
+  color: #606c7c;
+  margin-bottom: 15px;
+}
+
+/* AGENDA */
+
+.agenda-section {
+  background: #f4f6fa;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 9px;
+  border-bottom: 3px solid #c99a22;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.card h3 {
+  color: #071b3b;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #687386;
+  font-size: 14px;
+}
+
+/* CONSTITUENCY */
+
+.constituency-section {
+  background: #071b3b;
+  color: white;
+  text-align: center;
+}
+
+.constituency-section h2 {
+  color: #f2c14e;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.constituency-section p {
+  color: #e0e8f5;
+  max-width: 850px;
+  margin: auto;
+}
+
+/* MONITORING PROMOTION */
+
+.monitoring-section {
+  background: #f4f6fa;
+}
+
+.monitoring-box {
+  background: #071b3b;
+  color: white;
+  padding: 35px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.monitoring-box h2 {
+  color: #f2c14e;
+  margin-bottom: 12px;
+}
+
+.monitoring-box p {
+  color: #e1e9f5;
+  margin-bottom: 22px;
+}
+
+.monitoring-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* NEWS */
+
+.news-card {
+  border: 1px solid #e5e9f0;
+  padding: 23px;
+  border-radius: 8px;
+  background: white;
+}
+
+.news-card h3 {
+  color: #071b3b;
+  margin-bottom: 10px;
+}
+
+.news-card p {
+  color: #687386;
+  font-size: 14px;
+}
+
+.news-card a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #a77c12;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* GALLERY */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+  background: #f3f5f9;
+  border-radius: 8px;
+}
+
+/* CONTACT */
+
+.contact-section {
+  background: #f4f6fa;
+}
+
+.contact-box {
+  background: white;
+  padding: 30px;
+  border-radius: 9px;
+  text-align: center;
+}
+
+.contact-box p {
+  margin: 10px 0;
+  color: #687386;
+}
+
+/* FOOTER */
+
+footer {
+  background: #071b3b;
+  color: white;
+  padding: 35px 7%;
+  text-align: center;
+}
+
+footer h3 {
+  color: #f2c14e;
+  margin-bottom: 10px;
+}
+
+footer p {
+  font-size: 13px;
+  color: #dce5f4;
+  margin: 6px 0;
+}
+
+.footer-links {
+  margin: 18px 0;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  margin: 7px;
+  font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width: 1000px) {
+  .nav-container {
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .main-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-top: 10px;
+  }
+
+  .main-nav.show {
+    display: flex;
+  }
+
+  .main-nav > a {
+    padding: 13px 10px;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .monitor-dropdown {
+    width: 100%;
+  }
+
+  .monitor-toggle {
+    width: 100%;
+    text-align: left;
+    padding: 14px;
+  }
+
+  .monitor-menu {
+    position: static;
+    padding-top: 0;
+    width: 100%;
+  }
+
+  .hero-container,
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-text {
+    text-align: center;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-text h1 {
+    font-size: 36px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .hero {
+    padding: 45px 6%;
+  }
+
+  .hero-text h1 {
+    font-size: 31px;
+  }
+
+  section.content-section {
+    padding: 45px 6%;
+  }
+
+  .cards,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2 {
+    font-size: 26px;
+  }
+
+  .hero-image img {
+    max-height: 450px;
+  }
+
+  .monitoring-box {
+    padding: 25px 18px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <div class="topbar">
-    UCHE OGBUAGU 2027 | Mbaitoli/Ikeduru Federal Constituency, Imo State
+<!-- NAVIGATION -->
+
+<header class="site-header">
+  <div class="nav-container">
+
+    <a href="index.html" class="brand">
+      <span class="brand-name">UCHE OGBUAGU</span>
+      <span class="brand-year">2027</span>
+    </a>
+
+    <button class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+
+      <a href="#home">Home</a>
+      <a href="biography.html">Biography</a>
+      <a href="agenda.html">Agenda</a>
+      <a href="constituency.html">Constituency</a>
+      <a href="news.html">News</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+
+      <div class="monitor-dropdown" id="monitorDropdown">
+
+        <button class="monitor-toggle"
+          id="monitorToggle"
+          aria-expanded="false">
+          Election Monitoring ▾
+        </button>
+
+        <div class="monitor-menu">
+
+          <a href="monitoring.html">
+            <span>01</span> Monitoring Centre
+          </a>
+
+          <a href="observer-register.html">
+            <span>02</span> Observer Registration
+          </a>
+
+          <a href="observer-login.html">
+            <span>03</span> Observer Login
+          </a>
+
+        </div>
+      </div>
+
+    </nav>
   </div>
+</header>
 
-  <header>
-    <div class="navbar">
+<!-- HERO -->
 
-      <a href="#home" class="brand">
-        <!-- PDP-inspired umbrella emblem -->
-        <svg class="brand-logo" viewBox="0 0 100 100" role="img" aria-label="PDP umbrella emblem">
-          <path d="M10 43 Q50 -2 90 43 Z" fill="#168447"/>
-          <path d="M10 43 Q30 18 50 43 Z" fill="#168447"/>
-          <path d="M50 43 Q70 18 90 43 Z" fill="#d71920"/>
-          <path d="M30 23 Q50 12 70 23 L70 43 L30 43 Z" fill="#ffffff"/>
-          <text x="50" y="38" font-size="17" text-anchor="middle" font-weight="bold" fill="#168447">PDP</text>
-          <path d="M50 43 V78 Q50 90 62 86" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round"/>
-        </svg>
+<section class="hero" id="home">
 
-        <span class="brand-name">
-          UCHE OGBUAGU
-          <small>2027 • PDP</small>
-        </span>
-      </a>
+  <div class="hero-container">
 
-      <nav>
-        <a href="#home">Home</a>
-        <a href="#biography">Biography</a>
-        <a href="#agenda">Agenda</a>
-        <a href="#constituency">Constituency</a>
-        <a href="#news">News</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#contact" class="nav-button">Contact</a>
-      </nav>
+    <div class="hero-text">
+
+      <h1>
+        HON. UCHE <span>OGBUAGU</span>
+      </h1>
+
+      <p>
+        Public Profile and Constituency Information Platform
+        for Mbaitoli/Ikeduru Federal Constituency,
+        Imo State, Nigeria.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="biography.html" class="btn btn-gold">
+          Read Biography
+        </a>
+
+        <a href="constituency.html" class="btn btn-white">
+          Explore Constituency
+        </a>
+      </div>
 
     </div>
-  </header>
 
-  <main>
+    <div class="hero-image">
+      <img
+        src="https://i.ibb.co/VWzxc1MW/file-00000000d41891f4940e8934822bc58b.png"
+        alt="Uche Ogbuagu"
+      >
+    </div>
 
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="hero-inner">
+  </div>
 
-        <div class="hero-text">
+</section>
 
-          <div class="party-label">
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <path d="M10 43 Q50 -2 90 43 Z" fill="#168447"/>
-              <path d="M30 23 Q50 12 70 23 L70 43 L30 43 Z" fill="#fff"/>
-              <path d="M50 43 V78 Q50 90 62 86" fill="none" stroke="#fff" stroke-width="5"/>
-              <text x="50" y="38" font-size="17" text-anchor="middle" font-weight="bold" fill="#168447">PDP</text>
-              <path d="M50 43 Q70 18 90 43" fill="#d71920"/>
-            </svg>
-            PEOPLE'S DEMOCRATIC PARTY (PDP)
-          </div>
+<!-- ABOUT -->
 
-          <h1>UCHE <span>OGBUAGU</span></h1>
+<section class="content-section">
 
-          <p>
-            Candidate profile and public information platform for
-            Mbaitoli/Ikeduru Federal Constituency, Imo State.
-          </p>
+  <div class="container">
 
-          <div class="hero-actions">
-            <a href="#biography" class="btn btn-gold">View Profile</a>
-            <a href="#contact" class="btn btn-outline">Contact</a>
-          </div>
+    <div class="about-grid">
 
-        </div>
+      <img
+        src="https://i.ibb.co/nsmLbZHN/file-00000000b0bc921088d96fb64baaf646.png"
+        alt="Uche Ogbuagu portrait"
+      >
 
-        <div class="hero-photo">
-          <img
-            src="https://i.ibb.co/VWzxc1MW/file-00000000d41891f4940e8934822bc58b.png"
-            alt="Uche Ogbuagu full photograph"
-          >
-        </div>
+      <div class="about-text">
 
-      </div>
-    </section>
-
-    <!-- BIOGRAPHY -->
-    <section id="biography">
-      <div class="container">
-
-        <div class="section-heading">
-          <small>About the Candidate</small>
-          <h2>Biography</h2>
-          <p>Learn more about Uche Ogbuagu and his public profile.</p>
-        </div>
-
-        <div class="about-grid">
-
-          <div class="about-copy">
-            <h3>Uche Ogbuagu</h3>
-            <p>
-              Welcome to the Uche Ogbuagu 2027 information platform.
-              This website provides a central place for public updates,
-              candidate information, constituency issues and activities.
-            </p>
-            <p>
-              Information about educational background, professional
-              experience, public service and other achievements can be
-              added here when verified.
-            </p>
-            <p>
-              The platform also provides information about constituency
-              development priorities and public engagement.
-            </p>
-          </div>
-
-          <div class="info-panel">
-            <h3>Candidate Information</h3>
-
-            <div class="info-row">
-              <strong>Name</strong>
-              <span>Uche Ogbuagu</span>
-            </div>
-
-            <div class="info-row">
-              <strong>Political Party</strong>
-              <span>People's Democratic Party (PDP)</span>
-            </div>
-
-            <div class="info-row">
-              <strong>Constituency</strong>
-              <span>Mbaitoli/Ikeduru Federal Constituency</span>
-            </div>
-
-            <div class="info-row">
-              <strong>State</strong>
-              <span>Imo State, Nigeria</span>
-            </div>
-
-            <div class="info-row">
-              <strong>Election Year</strong>
-              <span>2027</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- AGENDA -->
-    <section class="light-section" id="agenda">
-      <div class="container">
-
-        <div class="section-heading">
-          <small>Public Priorities</small>
-          <h2>Development Agenda</h2>
-          <p>
-            Key areas for public discussion and constituency development.
-            Specific commitments should be added after confirmation.
-          </p>
-        </div>
-
-        <div class="cards">
-
-          <div class="card">
-            <div class="card-icon">🎓</div>
-            <h3>Education</h3>
-            <p>
-              Promote access to quality education, learning resources
-              and opportunities for young people.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">🏥</div>
-            <h3>Healthcare</h3>
-            <p>
-              Encourage improved access to healthcare services and
-              better health facilities across the constituency.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">🛣️</div>
-            <h3>Roads and Infrastructure</h3>
-            <p>
-              Highlight road conditions, public infrastructure needs
-              and projects requiring attention.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">💼</div>
-            <h3>Youth Empowerment</h3>
-            <p>
-              Support discussions around skills development,
-              employment and opportunities for young people.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">🌾</div>
-            <h3>Agriculture</h3>
-            <p>
-              Promote agricultural development, rural enterprise
-              and opportunities for farmers.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">🤝</div>
-            <h3>Community Engagement</h3>
-            <p>
-              Encourage public participation, open communication
-              and accountability in constituency affairs.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- CONSTITUENCY -->
-    <section id="constituency">
-      <div class="container">
-
-        <div class="section-heading">
-          <small>Our Constituency</small>
-          <h2>Mbaitoli/Ikeduru</h2>
-          <p>
-            A public information section for constituency matters,
-            community needs and development updates.
-          </p>
-        </div>
-
-        <div class="cards">
-
-          <div class="card">
-            <div class="card-icon">📍</div>
-            <h3>Mbaitoli</h3>
-            <p>
-              Public information and community development updates
-              relating to Mbaitoli Local Government Area.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">📍</div>
-            <h3>Ikeduru</h3>
-            <p>
-              Public information and community development updates
-              relating to Ikeduru Local Government Area.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">📢</div>
-            <h3>Public Feedback</h3>
-            <p>
-              A channel for residents to share community concerns,
-              observations and suggestions.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ELECTION MONITORING -->
-    <section class="monitoring" id="monitoring">
-      <div class="container">
-        <h2>Election Information and Monitoring</h2>
+        <h2>About Hon. Uche Ogbuagu</h2>
 
         <p>
-          This section is intended to support transparent election
-          information, public updates and responsible reporting.
-          Any reported figures should be verified against official
-          INEC announcements.
+          Hon. Uche Ogbuagu is an Imo State politician and
+          former member of the Imo State House of Assembly,
+          where he represented Ikeduru State Constituency.
         </p>
 
+        <p>
+          During his time in the Imo State House of Assembly,
+          he served as Majority Leader. He is also known for
+          his earlier career in entertainment.
+        </p>
+
+        <p>
+          This website provides public information about his
+          background, political activities, constituency issues
+          and election-related updates.
+        </p>
+
+        <a href="biography.html" class="btn btn-gold">
+          Full Biography
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- AGENDA -->
+
+<section class="content-section agenda-section">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Development Priorities</h2>
+      <div class="gold-line"></div>
+      <p>
+        Important issues for public discussion across
+        Mbaitoli and Ikeduru.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Education</h3>
+        <p>
+          School infrastructure, learning facilities
+          and opportunities for young people.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Healthcare</h3>
+        <p>
+          Access to quality healthcare facilities
+          and essential medical services.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Road Infrastructure</h3>
+        <p>
+          Road rehabilitation, rural connectivity
+          and improved transportation.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Youth Development</h3>
+        <p>
+          Skills acquisition, employment opportunities
+          and entrepreneurship.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Agriculture</h3>
+        <p>
+          Agricultural development, food production
+          and support for farmers.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Electricity</h3>
+        <p>
+          Improved energy access for homes,
+          businesses and communities.
+        </p>
+      </div>
+
+    </div>
+
+    <p style="text-align:center;margin-top:25px;color:#687386;font-size:13px">
+      These are constituency discussion priorities, not claims of approved projects or confirmed personal commitments.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- CONSTITUENCY -->
+
+<section class="content-section constituency-section">
+
+  <div class="container">
+
+    <h2>Mbaitoli/Ikeduru Federal Constituency</h2>
+
+    <p>
+      Mbaitoli and Ikeduru are two Local Government Areas
+      in Imo State. This platform provides information
+      about constituency issues, public affairs,
+      development priorities and community concerns.
+    </p>
+
+    <br>
+
+    <a href="constituency.html" class="btn btn-gold">
+      View Constituency Information
+    </a>
+
+  </div>
+
+</section>
+
+<!-- ELECTION MONITORING -->
+
+<section class="content-section monitoring-section">
+
+  <div class="container">
+
+    <div class="monitoring-box">
+
+      <h2>Election Monitoring Centre</h2>
+
+      <p>
+        Access the election monitoring information platform.
+        Registered programme observers can use the available
+        registration and login pages.
+      </p>
+
+      <div class="monitoring-links">
+
         <a href="monitoring.html" class="btn btn-gold">
-          Open Election Monitoring
+          Monitoring Centre
         </a>
 
-        <a href="observer-register.html" class="btn btn-outline">
-          Observer Registration
+        <a href="observer-register.html" class="btn btn-white">
+          Register as Observer
         </a>
-      </div>
-    </section>
 
-    <!-- NEWS -->
-    <section id="news">
-      <div class="container">
-
-        <div class="section-heading">
-          <small>Latest Updates</small>
-          <h2>News and Announcements</h2>
-          <p>Public updates and announcements will appear here.</p>
-        </div>
-
-        <div class="news-grid">
-
-          <article class="news-card">
-            <div class="news-image">News Image</div>
-            <div class="news-content">
-              <small>ANNOUNCEMENT</small>
-              <h3>Official Updates</h3>
-              <p>
-                Important public announcements and verified updates
-                will be published in this section.
-              </p>
-            </div>
-          </article>
-
-          <article class="news-card">
-            <div class="news-image">News Image</div>
-            <div class="news-content">
-              <small>CONSTITUENCY</small>
-              <h3>Community Development</h3>
-              <p>
-                Updates about constituency needs, public concerns
-                and community activities.
-              </p>
-            </div>
-          </article>
-
-          <article class="news-card">
-            <div class="news-image">News Image</div>
-            <div class="news-content">
-              <small>PUBLIC INFORMATION</small>
-              <h3>Election Information</h3>
-              <p>
-                Relevant election information and official notices
-                from appropriate public authorities.
-              </p>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- GALLERY -->
-    <section class="light-section" id="gallery">
-      <div class="container">
-
-        <div class="section-heading">
-          <small>Media</small>
-          <h2>Photo Gallery</h2>
-          <p>Photographs and media updates can be added here.</p>
-        </div>
-
-        <div class="gallery-grid">
-          <div class="gallery-placeholder">Gallery Image 1</div>
-          <div class="gallery-placeholder">Gallery Image 2</div>
-          <div class="gallery-placeholder">Gallery Image 3</div>
-        </div>
+        <a href="observer-login.html" class="btn btn-white">
+          Observer Login
+        </a>
 
       </div>
-    </section>
 
-    <!-- CONTACT -->
-    <section id="contact">
-      <div class="container">
+      <p style="margin-top:20px;font-size:12px">
+        This is a private monitoring platform, not an official INEC website.
+        Participation does not confer INEC accreditation.
+      </p>
 
-        <div class="section-heading">
-          <small>Get in Touch</small>
-          <h2>Contact</h2>
-          <p>Send an enquiry or share a constituency concern.</p>
-        </div>
+    </div>
 
-        <div class="contact-grid">
+  </div>
 
-          <div class="contact-info">
-            <h3>Contact Information</h3>
-            <p><strong>Website:</strong> Uche Ogbuagu 2027</p>
-            <p><strong>Constituency:</strong> Mbaitoli/Ikeduru</p>
-            <p><strong>State:</strong> Imo State, Nigeria</p>
-            <p>
-              Official contact details can be published here
-              when supplied and verified.
-            </p>
-          </div>
+</section>
 
-          <form class="contact-form" id="contactForm">
-            <input type="text" id="name" placeholder="Your full name" required>
-            <input type="email" id="email" placeholder="Your email address" required>
-            <input type="text" id="subject" placeholder="Subject" required>
-            <textarea id="message" placeholder="Write your message..." required></textarea>
-            <button type="submit" class="btn btn-gold">Send Message</button>
-            <p id="formMessage" aria-live="polite"></p>
-          </form>
+<!-- NEWS -->
 
-        </div>
+<section class="content-section">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Latest Updates</h2>
+      <div class="gold-line"></div>
+      <p>Public affairs and constituency information.</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="news-card">
+        <h3>Political Updates</h3>
+        <p>
+          Information about political activities
+          and relevant public announcements.
+        </p>
+        <a href="news.html">Visit News Page →</a>
       </div>
-    </section>
 
-  </main>
+      <div class="news-card">
+        <h3>Constituency Development</h3>
+        <p>
+          Updates and public discussion about
+          development issues in the constituency.
+        </p>
+        <a href="news.html">Read Updates →</a>
+      </div>
 
-  <footer>
-    <p><strong>UCHE OGBUAGU 2027</strong></p>
-    <p>Mbaitoli/Ikeduru Federal Constituency, Imo State, Nigeria.</p>
-    <p>© <span id="year"></span> Uche Ogbuagu 2027. All rights reserved.</p>
-  </footer>
+      <div class="news-card">
+        <h3>Community Engagement</h3>
+        <p>
+          Community concerns, public information
+          and constituency engagement.
+        </p>
+        <a href="news.html">Learn More →</a>
+      </div>
 
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    </div>
 
-    document.getElementById("contactForm").addEventListener("submit", function(event) {
-      event.preventDefault();
+  </div>
 
-      document.getElementById("formMessage").textContent =
-        "Thank you. The form is currently a demo and is not connected to a database.";
+</section>
 
-      this.reset();
-    });
-  </script>
+<!-- GALLERY -->
+
+<section class="content-section agenda-section">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Photo Gallery</h2>
+      <div class="gold-line"></div>
+      <p>Photographs and public event information.</p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <img
+        src="https://i.ibb.co/VWzxc1MW/file-00000000d41891f4940e8934822bc58b.png"
+        alt="Uche Ogbuagu photograph"
+      >
+
+      <img
+        src="https://i.ibb.co/nsmLbZHN/file-00000000b0bc921088d96fb64baaf646.png"
+        alt="Uche Ogbuagu portrait"
+      >
+
+      <div style="background:#e5e9f0;min-height:200px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:#687386">
+        More photographs coming soon
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:25px">
+      <a href="gallery.html" class="btn btn-gold">
+        View Full Gallery
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="content-section contact-section">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Contact and Enquiries</h2>
+      <div class="gold-line"></div>
+      <p>For general enquiries and public information.</p>
+    </div>
+
+    <div class="contact-box">
+
+      <h3>Mbaitoli/Ikeduru Federal Constituency</h3>
+
+      <p>Imo State, Nigeria</p>
+
+      <p>
+        Use the contact page for enquiries and feedback.
+      </p>
+
+      <a href="contact.html" class="btn btn-gold">
+        Contact Us
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <h3>UCHE OGBUAGU 2027</h3>
+
+  <p>
+    Public Profile and Constituency Information Platform
+  </p>
+
+  <div class="footer-links">
+
+    <a href="index.html">Home</a>
+    <a href="biography.html">Biography</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="news.html">News</a>
+    <a href="monitoring.html">Monitoring</a>
+
+  </div>
+
+  <p>
+    Mbaitoli/Ikeduru Federal Constituency,
+    Imo State, Nigeria.
+  </p>
+
+  <p>
+    © 2027 Uche Ogbuagu Information Platform.
+  </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+const monitorToggle = document.getElementById("monitorToggle");
+const monitorDropdown = document.getElementById("monitorDropdown");
+
+// Mobile menu
+menuToggle.addEventListener("click", function() {
+
+  const isOpen = mainNav.classList.toggle("show");
+
+  menuToggle.setAttribute("aria-expanded", isOpen);
+
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation menu" : "Open navigation menu"
+  );
+
+});
+
+// Monitoring dropdown
+monitorToggle.addEventListener("click", function(event) {
+
+  event.stopPropagation();
+
+  const isOpen = monitorDropdown.classList.toggle("open");
+
+  monitorToggle.setAttribute("aria-expanded", isOpen);
+
+});
+
+// Close dropdown on outside click
+document.addEventListener("click", function(event) {
+
+  if (!monitorDropdown.contains(event.target)) {
+
+    monitorDropdown.classList.remove("open");
+
+    monitorToggle.setAttribute("aria-expanded", "false");
+
+  }
+
+});
+
+// Close menu after selecting a link
+mainNav.querySelectorAll("a").forEach(function(link) {
+
+  link.addEventListener("click", function() {
+
+    mainNav.classList.remove("show");
+
+    monitorDropdown.classList.remove("open");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+
+    monitorToggle.setAttribute("aria-expanded", "false");
+
+  });
+
+});
+
+</script>
 
 </body>
 </html>
