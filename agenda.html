@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Public development priorities and policy areas for Mbaitoli/Ikeduru Federal Constituency.">
+  <title>Development Agenda | Uche Ogbuagu 2027</title>
+
+  <style>
+    :root {
+      --navy: #071d3b;
+      --navy-light: #153b68;
+      --gold: #d5a52a;
+      --white: #fff;
+      --light: #f4f6f9;
+      --text: #263447;
+      --muted: #68778a;
+      --green: #168447;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      background: white;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: white;
+      padding: 9px 15px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    header {
+      background: white;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      max-width: 1150px;
+      margin: auto;
+      padding: 13px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .brand {
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 17px;
+    }
+
+    nav a {
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    nav .contact-link {
+      background: var(--navy);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+
+    .banner {
+      background: linear-gradient(110deg, var(--navy), var(--navy-light));
+      color: white;
+      text-align: center;
+      padding: 75px 20px;
+    }
+
+    .banner small {
+      color: var(--gold);
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .banner h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      margin: 10px 0;
+    }
+
+    .banner p {
+      color: #dce5f0;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: auto;
+      padding: 65px 20px;
+    }
+
+    .heading {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .heading small {
+      color: var(--gold);
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .heading h2 {
+      color: var(--navy);
+      font-size: 30px;
+      margin-top: 7px;
+    }
+
+    .heading p {
+      max-width: 700px;
+      color: var(--muted);
+      margin: 10px auto 0;
+    }
+
+    .intro {
+      background: var(--light);
+      border-left: 5px solid var(--gold);
+      padding: 25px;
+      border-radius: 7px;
+      margin-bottom: 40px;
+    }
+
+    .intro h2 {
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .intro p {
+      color: var(--muted);
+    }
+
+    .agenda-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .agenda-card {
+      background: white;
+      padding: 26px;
+      border-radius: 9px;
+      box-shadow: 0 4px 18px rgba(0,0,0,.07);
+      border-top: 4px solid var(--gold);
+      transition: .2s;
+    }
+
+    .agenda-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      background: #fff5d9;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .agenda-card h3 {
+      color: var(--navy);
+      margin-bottom: 10px;
+      font-size: 19px;
+    }
+
+    .agenda-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .agenda-card ul {
+      margin: 15px 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .agenda-card li {
+      margin-bottom: 7px;
+    }
+
+    .priority-section {
+      background: var(--light);
+    }
+
+    .priority-list {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .priority-item {
+      display: flex;
+      gap: 17px;
+      background: white;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-radius: 7px;
+      align-items: flex-start;
+    }
+
+    .priority-number {
+      background: var(--navy);
+      color: var(--gold);
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-weight: bold;
+    }
+
+    .priority-item h3 {
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .priority-item p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .public-feedback {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .public-feedback h2 {
+      font-size: 29px;
+      margin-bottom: 12px;
+    }
+
+    .public-feedback p {
+      max-width: 700px;
+      margin: auto;
+      color: #dce5f0;
+    }
+
+    .feedback-button {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 13px 23px;
+      background: var(--gold);
+      color: var(--navy);
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .notice {
+      max-width: 900px;
+      margin: 35px auto 0;
+      padding: 17px;
+      background: #fff7e4;
+      color: #6d5519;
+      border: 1px solid #f0d99d;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    footer {
+      background: #041329;
+      color: white;
+      text-align: center;
+      padding: 28px 15px;
+    }
+
+    footer p {
+      color: #c2ccda;
+      font-size: 13px;
+      margin: 5px;
+    }
+
+    @media(max-width: 850px) {
+      .agenda-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .navbar {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+    }
+
+    @media(max-width: 560px) {
+      .agenda-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 45px 17px;
+      }
+
+      .banner {
+        padding: 55px 17px;
+      }
+
+      nav {
+        gap: 11px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    UCHE OGBUAGU 2027 | Mbaitoli/Ikeduru Federal Constituency
+  </div>
+
+  <header>
+    <div class="navbar">
+
+      <a href="index.html" class="brand">
+        UCHE OGBUAGU
+        <small>2027 • PDP</small>
+      </a>
+
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="biography.html">Biography</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="constituency.html">Constituency</a>
+        <a href="news.html">News</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="index.html#contact" class="contact-link">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <section class="banner">
+    <small>PUBLIC DEVELOPMENT PRIORITIES</small>
+    <h1>Development Agenda</h1>
+    <p>
+      Exploring key development needs and policy priorities
+      for Mbaitoli and Ikeduru communities.
+    </p>
+  </section>
+
+  <main>
+
+    <section class="container">
+
+      <div class="intro">
+        <h2>Building a Development Framework</h2>
+        <p>
+          This page presents important areas of public policy
+          and constituency development for discussion. It is
+          intended to encourage public engagement and identify
+          community needs across Mbaitoli and Ikeduru.
+        </p>
+      </div>
+
+      <div class="heading">
+        <small>KEY DEVELOPMENT AREAS</small>
+        <h2>Our Policy Priorities</h2>
+        <p>
+          Important sectors that affect residents, families,
+          businesses, young people and communities.
+        </p>
+      </div>
+
+      <div class="agenda-grid">
+
+        <article class="agenda-card">
+          <div class="icon">🎓</div>
+          <h3>Education</h3>
+          <p>
+            Improving access to quality education and creating
+            better learning opportunities.
+          </p>
+          <ul>
+            <li>School infrastructure needs</li>
+            <li>Learning materials</li>
+            <li>Skills and vocational training</li>
+            <li>Educational support programmes</li>
+          </ul>
+        </article>
+
+        <article class="agenda-card">
+          <div class="icon">🏥</div>
+          <h3>Healthcare</h3>
+          <p>
+            Identifying healthcare gaps and promoting accessible
+            health services.
+          </p>
+          <ul>
+            <li>Primary healthcare facilities</li>
+            <li>Medical equipment needs</li>
+            <li>Maternal and child healthcare</li>
+            <li>Community health awareness</li>
+          </ul>
+        </article>
+
+        <article class="agenda-card">
+          <div class="icon">🛣️</div>
+          <h3>Roads and Infrastructure</h3>
+          <p>
+            Highlighting infrastructure challenges affecting
+            transportation and economic activities.
+          </p>
+          <ul>
+            <li>Road rehabilitation priorities</li>
+            <li>Drainage and erosion control</li>
+            <li>Rural connectivity</li>
+            <li>Public infrastructure monitoring</li>
+          </ul>
+        </article>
+
+        <article class="agenda-card">
+          <div class="icon">💼</div>
+          <h3>Youth Development</h3>
+          <p>
+            Supporting opportunities for young people to develop
+            skills and participate in economic activities.
+          </p>
+          <ul>
+            <li>Vocational training</li>
+            <li>Digital skills development</li>
+            <li>Entrepreneurship education</li>
+            <li>Employment opportunities</li>
+          </ul>
+        </article>
+
+        <article class="agenda-card">
+          <div class="icon">🌾</div>
+          <h3>Agriculture</h3>
+          <p>
+            Identifying opportunities to strengthen farming,
+            food production and agricultural businesses.
+          </p>
+          <ul>
+            <li>Farmer support programmes</li>
+            <li>Agricultural processing</li>
+            <li>Market access</li>
+            <li>Modern farming techniques</li>
+          </ul>
+        </article>
+
+        <article class="agenda-card">
+          <div class="icon">🏪</div>
+          <h3>Small Businesses</h3>
+          <p>
+            Promoting an environment where local businesses
+            and entrepreneurs can grow.
+          </p>
+          <ul>
+            <li>Business development support</li>
+            <li>Entrepreneurship training</li>
+            <li>Market infrastructure</li>
+            <li>Access to business information</li>
+          </ul>
+        </article>
+
+        <article class="agenda-card">
+          <div class="icon">⚡</div>
+          <h3>Electricity and Energy</h3>
+          <p>
+            Highlighting electricity and energy challenges
+            affecting households and businesses.
+          </p>
+          <ul>
+            <li>Electricity access</li>
+            <li>Public lighting needs</li>
+            <li>Renewable energy opportunities</li>
+            <li>Community energy infrastructure</li>
+          </ul>
+        </article>
+
+        <article class="agenda-card">
+          <div class="icon">🤝</div>
+          <h3>Community Development</h3>
+          <p>
+            Encouraging participation and cooperation among
+            communities and public institutions.
+          </p>
+          <ul>
+            <li>Community consultations</li>
+            <li>Public feedback</li>
+            <li>Infrastructure needs assessment</li>
+            <li>Accountability and transparency</li>
+          </ul>
+        </article>
+
+        <article class="agenda-card">
+          <div class="icon">🛡️</div>
+          <h3>Security and Public Safety</h3>
+          <p>
+            Supporting lawful cooperation and public safety
+            initiatives in local communities.
+          </p>
+          <ul>
+            <li>Community safety awareness</li>
+            <li>Emergency response coordination</li>
+            <li>Youth engagement</li>
+            <li>Cooperation with relevant authorities</li>
+          </ul>
+        </article>
+
+      </div>
+
+      <div class="notice">
+        <strong>Important:</strong>
+        The areas listed above are development topics for public
+        discussion. They should not be interpreted as confirmed
+        funding commitments, approved projects or guaranteed
+        campaign promises.
+      </div>
+
+    </section>
+
+    <section class="priority-section">
+
+      <div class="container">
+
+        <div class="heading">
+          <small>CONSTITUENCY NEEDS</small>
+          <h2>Areas for Public Attention</h2>
+          <p>
+            Development planning should be informed by community
+            needs, available resources and proper public consultation.
+          </p>
+        </div>
+
+        <div class="priority-list">
+
+          <div class="priority-item">
+            <div class="priority-number">01</div>
+            <div>
+              <h3>Infrastructure Assessment</h3>
+              <p>
+                Documenting road conditions, drainage challenges,
+                public facilities and other infrastructure needs.
+              </p>
+            </div>
+          </div>
+
+          <div class="priority-item">
+            <div class="priority-number">02</div>
+            <div>
+              <h3>Education and Skills</h3>
+              <p>
+                Identifying gaps in schools, vocational centres
+                and access to learning resources.
+              </p>
+            </div>
+          </div>
+
+          <div class="priority-item">
+            <div class="priority-number">03</div>
+            <div>
+              <h3>Healthcare Access</h3>
+              <p>
+                Identifying communities that need improved
+                access to medical facilities and services.
+              </p>
+            </div>
+          </div>
+
+          <div class="priority-item">
+            <div class="priority-number">04</div>
+            <div>
+              <h3>Economic Opportunities</h3>
+              <p>
+                Exploring opportunities for agriculture,
+                local businesses and employment.
+              </p>
+            </div>
+          </div>
+
+          <div class="priority-item">
+            <div class="priority-number">05</div>
+            <div>
+              <h3>Transparency and Accountability</h3>
+              <p>
+                Making public information about projects,
+                budgets and implementation easier to access.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="public-feedback">
+
+      <h2>Community Feedback</h2>
+
+      <p>
+        Residents of Mbaitoli and Ikeduru can share their
+        observations and concerns about development priorities.
+        Community feedback can help identify issues that require
+        further investigation.
+      </p>
+
+      <a href="index.html#contact" class="feedback-button">
+        Share Your Feedback
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>UCHE OGBUAGU 2027</strong></p>
+    <p>Mbaitoli/Ikeduru Federal Constituency, Imo State, Nigeria.</p>
+    <p>© <span id="year"></span> All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
