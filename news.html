@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News & Updates | Uche Ogbuagu 2027</title>
+
+<style>
+:root {
+  --navy: #071b35;
+  --gold: #d5a638;
+  --white: #fff;
+  --light: #f4f6f9;
+  --text: #263548;
+  --muted: #687789;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 15px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--gold);
+}
+
+.hero {
+  background: linear-gradient(rgba(7,27,53,.9),rgba(7,27,53,.9));
+  color: white;
+  text-align: center;
+  padding: 85px 20px;
+}
+
+.hero h1 {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: auto;
+  color: #dce5ef;
+}
+
+.gold-line {
+  width: 75px;
+  height: 4px;
+  background: var(--gold);
+  margin: 20px auto;
+}
+
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+section {
+  padding: 60px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-title h2 {
+  color: var(--navy);
+  font-size: 30px;
+}
+
+.section-title p {
+  color: var(--muted);
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  gap: 25px;
+}
+
+.news-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,.06);
+  transition: .3s;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+}
+
+.news-image {
+  height: 190px;
+  background: var(--navy-light, #102e50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 42px;
+}
+
+.news-content {
+  padding: 23px;
+}
+
+.category {
+  display: inline-block;
+  background: #fff3d5;
+  color: #805b10;
+  padding: 5px 12px;
+  font-size: 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.news-content h3 {
+  color: var(--navy);
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.news-content p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.date {
+  font-size: 12px;
+  color: #8995a3;
+  margin-bottom: 10px;
+}
+
+.read-more {
+  display: inline-block;
+  margin-top: 15px;
+  color: #9a7018;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.announcement {
+  background: var(--navy);
+  color: white;
+  padding: 35px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.announcement h2 {
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.announcement p {
+  color: #e1e8f0;
+}
+
+footer {
+  background: #041326;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  font-size: 14px;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .announcement {
+    padding: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UCHE <span>OGBUAGU 2027</span></div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="biography.html">Biography</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="constituency.html">Constituency</a>
+    <a href="news.html" class="active">News</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>News & Updates</h1>
+  <div class="gold-line"></div>
+  <p>
+    Follow announcements, public statements, political developments
+    and constituency updates relating to Uche Ogbuagu and
+    Mbaitoli/Ikeduru Federal Constituency.
+  </p>
+</div>
+
+<section>
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Latest Updates</h2>
+      <div class="gold-line"></div>
+      <p>Information and announcements published on this platform.</p>
+    </div>
+
+    <div class="news-grid">
+
+      <article class="news-card">
+        <div class="news-image">📰</div>
+        <div class="news-content">
+          <span class="category">Political Update</span>
+          <div class="date">2026</div>
+          <h3>Political Developments in Mbaitoli/Ikeduru</h3>
+          <p>
+            Follow verified reports and developments concerning
+            political activities in the Mbaitoli/Ikeduru Federal Constituency.
+          </p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-image">🏛️</div>
+        <div class="news-content">
+          <span class="category">Public Affairs</span>
+          <div class="date">2026</div>
+          <h3>Constituency Development Updates</h3>
+          <p>
+            Updates and discussions on infrastructure, education,
+            healthcare and other public-interest issues.
+          </p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-image">📢</div>
+        <div class="news-content">
+          <span class="category">Announcement</span>
+          <div class="date">2026</div>
+          <h3>Official Announcements</h3>
+          <p>
+            Important announcements and public information will be
+            published here when officially confirmed.
+          </p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-image">🤝</div>
+        <div class="news-content">
+          <span class="category">Community</span>
+          <div class="date">2026</div>
+          <h3>Community Engagement</h3>
+          <p>
+            Public conversations, community feedback and activities
+            involving residents of the constituency.
+          </p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-image">🎤</div>
+        <div class="news-content">
+          <span class="category">Press Release</span>
+          <div class="date">2026</div>
+          <h3>Statements and Media Releases</h3>
+          <p>
+            Official statements and media releases will be made
+            available on this page.
+          </p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-image">🗳️</div>
+        <div class="news-content">
+          <span class="category">Election Information</span>
+          <div class="date">2027</div>
+          <h3>Election Information and Updates</h3>
+          <p>
+            Public information about election activities, official
+            notices and electoral processes.
+          </p>
+          <a href="monitoring.html" class="read-more">Election Monitoring →</a>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="announcement">
+      <h2>Stay Informed</h2>
+      <p>
+        This platform provides a place for publishing news,
+        announcements and public-interest information concerning
+        the Mbaitoli/Ikeduru Federal Constituency.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Uche Ogbuagu 2027</span>. All Rights Reserved.</p>
+  <p>Mbaitoli/Ikeduru Federal Constituency, Imo State, Nigeria.</p>
+</footer>
+
+</body>
+</html>
