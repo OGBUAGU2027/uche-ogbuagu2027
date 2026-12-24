@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Notifications | Uche Ogbuagu 2027</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f3f5f9;
+  color: #17243a;
+}
+
+header {
+  background: #071a35;
+  color: white;
+  padding: 20px;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+header h2 {
+  color: #e5b94c;
+}
+
+header p {
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+nav {
+  background: #102b50;
+  padding: 12px 15px;
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: #e5b94c;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+.welcome {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #0000000c;
+}
+
+.welcome h1 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.welcome p {
+  color: #667085;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 4px solid #d9a92e;
+  box-shadow: 0 2px 8px #0000000c;
+}
+
+.stat span {
+  color: #667085;
+  font-size: 13px;
+}
+
+.stat h2 {
+  margin-top: 10px;
+  font-size: 28px;
+  color: #071a35;
+}
+
+.section {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 8px #0000000c;
+}
+
+.section h2 {
+  font-size: 19px;
+  margin-bottom: 15px;
+  color: #071a35;
+}
+
+.notification {
+  border: 1px solid #e7eaf0;
+  border-left: 4px solid #d9a92e;
+  padding: 15px;
+  border-radius: 7px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.notification h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.notification p {
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.notification a {
+  color: #0b4c91;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.notification a:hover {
+  text-decoration: underline;
+}
+
+.tag {
+  display: inline-block;
+  background: #fff2cc;
+  color: #805b00;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.tag.red {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.tag.green {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.empty {
+  color: #667085;
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 14px;
+}
+
+.message {
+  padding: 12px;
+  border-radius: 7px;
+  margin-bottom: 15px;
+  font-size: 13px;
+  background: #eef4ff;
+  color: #17447b;
+}
+
+.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+button {
+  border: none;
+  padding: 10px 15px;
+  background: #d9a92e;
+  color: #071a35;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.refresh {
+  margin-bottom: 15px;
+}
+
+footer {
+  background: #071a35;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  margin-top: 40px;
+}
+
+@media(max-width:600px) {
+  .welcome h1 {
+    font-size: 21px;
+  }
+
+  .notification {
+    align-items: flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h2>UCHE OGBUAGU 2027</h2>
+      <p>Administrator Notifications Centre</p>
+    </div>
+    <button onclick="logout()">Sign Out</button>
+  </div>
+</header>
+
+<nav>
+  <a href="admin.html">Dashboard</a>
+  <a href="observer-management.html">Observers</a>
+  <a href="observer-activity.html">Observer Activity</a>
+  <a href="report-verification.html">Report Verification</a>
+  <a href="election-summary.html">Election Summary</a>
+  <a href="admin-settings.html">Settings</a>
+  <a href="index.html">Website Home</a>
+</nav>
+
+<div class="container">
+
+  <div class="welcome">
+    <h1>Notifications Centre</h1>
+    <p>
+      Monitor newly registered observers, pending applications,
+      incoming election reports and reports awaiting verification.
+    </p>
+    <p id="lastUpdated" style="margin-top:8px;"></p>
+  </div>
+
+  <div id="message"></div>
+
+  <button class="refresh" id="refreshBtn" onclick="loadNotifications()">
+    Refresh Notifications
+  </button>
+
+  <div class="stats">
+    <div class="stat">
+      <span>Total Observers</span>
+      <h2 id="totalObservers">—</h2>
+    </div>
+
+    <div class="stat">
+      <span>Pending Applications</span>
+      <h2 id="pendingObservers">—</h2>
+    </div>
+
+    <div class="stat">
+      <span>Total Reports</span>
+      <h2 id="totalReports">—</h2>
+    </div>
+
+    <div class="stat">
+      <span>Reports Awaiting Verification</span>
+      <h2 id="pendingReports">—</h2>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Observer Application Notifications</h2>
+    <div id="observerNotifications">
+      <p class="empty">Loading observer notifications...</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Election Report Notifications</h2>
+    <div id="reportNotifications">
+      <p class="empty">Loading election report notifications...</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Quick Administration Links</h2>
+
+    <div class="notification">
+      <div>
+        <h3>Observer Management</h3>
+        <p>Review, approve or reject observer applications.</p>
+      </div>
+      <a href="observer-management.html">Open Page →</a>
+    </div>
+
+    <div class="notification">
+      <div>
+        <h3>Report Verification</h3>
+        <p>Review incoming reports and update verification status.</p>
+      </div>
+      <a href="report-verification.html">Open Page →</a>
+    </div>
+
+    <div class="notification">
+      <div>
+        <h3>Election Summary</h3>
+        <p>View report statistics and election monitoring information.</p>
+      </div>
+      <a href="election-summary.html">Open Page →</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  UCHE OGBUAGU 2027 INFORMATION PLATFORM<br><br>
+  Administrator Notifications Centre
+</footer>
+
+<script>
+const SUPABASE_URL = "https://fepbrjynpzeidfwbsxwj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_sofjQRQaHBGuNzoiOcc18w_fomj3-6e";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let loading = false;
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function showMessage(message, isError = false) {
+  const box = document.getElementById("message");
+  box.className = isError ? "message error" : "message";
+  box.textContent = message;
+}
+
+function clearMessage() {
+  const box = document.getElementById("message");
+  box.textContent = "";
+  box.className = "";
+}
+
+function formatDate(value) {
+  if (!value) return "Date unavailable";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "Date unavailable";
+
+  return date.toLocaleString();
+}
+
+function renderObservers(rows) {
+  const container = document.getElementById("observerNotifications");
+
+  if (!rows.length) {
+    container.innerHTML =
+      '<p class="empty">No observer applications found.</p>';
+    return;
+  }
+
+  container.innerHTML = rows.map(observer => {
+    const name = escapeHTML(observer.full_name || "Name unavailable");
+    const email = escapeHTML(observer.email || "Email unavailable");
+    const lga = escapeHTML(observer.lga || "LGA unavailable");
+    const status = escapeHTML(observer.application_status || "pending");
+    const date = escapeHTML(formatDate(observer.created_at));
+    const userId = encodeURIComponent(observer.user_id || "");
+
+    return `
+      <div class="notification">
+        <div>
+          <h3>${name}</h3>
+          <p>Email: ${email}</p>
+          <p>LGA: ${lga}</p>
+          <p>Registered: ${date}</p>
+          <span class="tag ${status === "rejected" ? "red" : status === "approved" ? "green" : ""}">
+            ${status.toUpperCase()}
+          </span>
+        </div>
+        <a href="observer-details.html?id=${userId}">
+          View Details →
+        </a>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderReports(rows) {
+  const container = document.getElementById("reportNotifications");
+
+  if (!rows.length) {
+    container.innerHTML =
+      '<p class="empty">No election reports found.</p>';
+    return;
+  }
+
+  container.innerHTML = rows.map(report => {
+    const lga = escapeHTML(report.lga || "LGA unavailable");
+    const pollingUnit = escapeHTML(report.polling_unit || "Not specified");
+    const category = escapeHTML(report.category || "Unspecified");
+    const status = escapeHTML(report.verification_status || "pending");
+    const date = escapeHTML(formatDate(report.created_at));
+
+    return `
+      <div class="notification">
+        <div>
+          <h3>${category}</h3>
+          <p>LGA: ${lga}</p>
+          <p>Polling Unit: ${pollingUnit}</p>
+          <p>Submitted: ${date}</p>
+          <span class="tag ${status === "verified" ? "green" : status === "flagged" ? "red" : ""}">
+            ${status.replace("_", " ").toUpperCase()}
+          </span>
+        </div>
+        <a href="report-verification.html">
+          Review Reports →
+        </a>
+      </div>
+    `;
+  }).join("");
+}
+
+async function loadNotifications() {
+  if (loading) return;
+
+  loading = true;
+  const refreshBtn = document.getElementById("refreshBtn");
+  refreshBtn.disabled = true;
+  refreshBtn.textContent = "Loading...";
+  clearMessage();
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await db.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    const session = sessionData.session;
+
+    if (!session) {
+      window.location.replace("admin.html");
+      return;
+    }
+
+    const userId = session.user.id;
+
+    const { data: admin, error: adminError } = await db
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    if (adminError) throw adminError;
+
+    if (!admin) {
+      await db.auth.signOut();
+      window.location.replace("admin.html");
+      return;
+    }
+
+    const [
+      observersResult,
+      reportsResult,
+      observerCountResult,
+      pendingObserverResult,
+      reportCountResult,
+      pendingReportResult
+    ] = await Promise.all([
+      db.from("observer_profiles")
+        .select("user_id, full_name, email, lga, application_status, created_at")
+        .order("created_at", { ascending: false })
+        .limit(15),
+
+      db.from("election_reports")
+        .select("id, lga, polling_unit, category, verification_status, created_at")
+        .order("created_at", { ascending: false })
+        .limit(15),
+
+      db.from("observer_profiles")
+        .select("*", { count: "exact", head: true }),
+
+      db.from("observer_profiles")
+        .select("*", { count: "exact", head: true })
+        .eq("application_status", "pending"),
+
+      db.from("election_reports")
+        .select("*", { count: "exact", head: true }),
+
+      db.from("election_reports")
+        .select("*", { count: "exact", head: true })
+        .eq("verification_status", "pending")
+    ]);
+
+    const results = [
+      observersResult,
+      reportsResult,
+      observerCountResult,
+      pendingObserverResult,
+      reportCountResult,
+      pendingReportResult
+    ];
+
+    const failed = results.find(result => result.error);
+
+    if (failed) throw failed.error;
+
+    const observers = observersResult.data || [];
+    const reports = reportsResult.data || [];
+
+    document.getElementById("totalObservers").textContent =
+      observerCountResult.count ?? 0;
+
+    document.getElementById("pendingObservers").textContent =
+      pendingObserverResult.count ?? 0;
+
+    document.getElementById("totalReports").textContent =
+      reportCountResult.count ?? 0;
+
+    document.getElementById("pendingReports").textContent =
+      pendingReportResult.count ?? 0;
+
+    renderObservers(observers);
+    renderReports(reports);
+
+    document.getElementById("lastUpdated").textContent =
+      "Last updated: " + new Date().toLocaleString();
+
+  } catch (error) {
+    console.error(error);
+    showMessage(
+      error.message || "Unable to load notifications. Please try again.",
+      true
+    );
+  } finally {
+    loading = false;
+    refreshBtn.disabled = false;
+    refreshBtn.textContent = "Refresh Notifications";
+  }
+}
+
+async function logout() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    showMessage(error.message, true);
+    return;
+  }
+
+  window.location.replace("admin.html");
+}
+
+loadNotifications();
+</script>
+
+</body>
+</html>
