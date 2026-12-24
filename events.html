@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events & Community Engagement | Uche Ogbuagu 2027</title>
+
+<style>
+:root {
+    --navy: #071b36;
+    --navy2: #102c50;
+    --gold: #d9aa38;
+    --white: #fff;
+    --light: #f4f6fa;
+    --text: #263448;
+    --muted: #69778a;
+    --border: #e1e6ed;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 12px rgba(0,0,0,.2);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+    color: var(--gold);
+    white-space: nowrap;
+}
+
+.logo span {
+    display: block;
+    font-size: 10px;
+    color: white;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-links a,
+.dropdown-btn {
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.nav-links a:hover,
+.dropdown-btn:hover {
+    color: var(--gold);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 28px;
+    left: 0;
+    min-width: 190px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.2);
+    overflow: hidden;
+}
+
+.dropdown-content a {
+    display: block;
+    color: var(--navy);
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-content a:hover {
+    background: #f5f5f5;
+    color: var(--navy);
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.welcome-bar {
+    display: flex;
+    overflow: hidden;
+    background: var(--gold);
+    color: var(--navy);
+    align-items: center;
+    min-height: 38px;
+}
+
+.welcome-label {
+    background: var(--navy);
+    color: white;
+    padding: 9px 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.ticker {
+    overflow: hidden;
+    flex: 1;
+    white-space: nowrap;
+}
+
+.ticker span {
+    display: inline-block;
+    padding-left: 100%;
+    font-size: 12px;
+    font-weight: bold;
+    animation: moveTicker 28s linear infinite;
+}
+
+@keyframes moveTicker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+
+.hero {
+    background: linear-gradient(120deg, var(--navy), var(--navy2));
+    color: white;
+    text-align: center;
+    padding: 75px 5%;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    color: #e3e9f2;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 5%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: 27px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.notice {
+    background: #fff7e5;
+    border-left: 5px solid var(--gold);
+    padding: 16px;
+    margin-bottom: 30px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.filters input,
+.filters select {
+    flex: 1;
+    min-width: 190px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.event-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(0,0,0,.05);
+}
+
+.event-banner {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 25px 20px;
+    text-align: center;
+}
+
+.event-banner .event-icon {
+    font-size: 35px;
+}
+
+.event-banner h3 {
+    font-size: 17px;
+    margin-top: 8px;
+}
+
+.event-body {
+    padding: 20px;
+}
+
+.event-type {
+    color: #9a7218;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.event-body h3 {
+    color: var(--navy);
+    margin: 8px 0;
+    font-size: 19px;
+}
+
+.event-body p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.event-details {
+    border-top: 1px solid #eee;
+    margin-top: 15px;
+    padding-top: 13px;
+    font-size: 12px;
+}
+
+.event-details p {
+    margin-bottom: 6px;
+}
+
+.event-status {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-top: 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.announced {
+    background: #fff1cf;
+    color: #8b6200;
+}
+
+.completed {
+    background: #dff5e6;
+    color: #18743b;
+}
+
+.pending {
+    background: #e8edf4;
+    color: #536276;
+}
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 35px;
+    background: white;
+    border-radius: 8px;
+    color: var(--muted);
+}
+
+.engagement {
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+.engagement h2 {
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.engagement p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.contact-btn {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 5px;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.contact-btn:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 30px 5%;
+    margin-top: 40px;
+}
+
+footer strong {
+    color: var(--gold);
+}
+
+footer p {
+    font-size: 12px;
+    margin-top: 7px;
+    color: #d2d9e3;
+}
+
+@media(max-width: 950px) {
+    .event-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding-top: 10px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links > a,
+    .dropdown {
+        width: 100%;
+        padding: 11px 0;
+        border-top: 1px solid rgba(255,255,255,.12);
+    }
+
+    .dropdown-content {
+        position: static;
+        width: 100%;
+        margin-top: 10px;
+        box-shadow: none;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: none;
+    }
+
+    .dropdown.open .dropdown-content {
+        display: block;
+    }
+
+    .hero {
+        padding: 55px 6%;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .event-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 35px 5%;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .ticker span {
+        animation: none;
+        padding-left: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            UCHE OGBUAGU 2027
+            <span>MBAITOLI / IKEDURU</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Open navigation" aria-expanded="false">☰</button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="biography.html">Biography</a>
+            <a href="agenda.html">Agenda</a>
+            <a href="constituency.html">Constituency</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="news.html">News</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="press.html">Press</a>
+            <a href="videos.html">Videos</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+
+            <div class="dropdown" id="monitorDropdown">
+                <button class="dropdown-btn" type="button" aria-expanded="false">
+                    Election Monitoring ▾
+                </button>
+                <div class="dropdown-content">
+                    <a href="monitoring.html">Monitoring Centre</a>
+                    <a href="observer-register.html">Observer Registration</a>
+                    <a href="observer-login.html">Observer Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="welcome-bar">
+    <div class="welcome-label">WELCOME</div>
+    <div class="ticker">
+        <span>
+            WELCOME TO THE UCHE OGBUAGU 2027 INFORMATION PLATFORM —
+            MBAITOLI/IKEDURU FEDERAL CONSTITUENCY, IMO STATE.
+        </span>
+    </div>
+</div>
+
+<section class="hero">
+    <h1>Events & <span>Community Engagement</span></h1>
+    <p>
+        Information about meetings, public engagements, community activities
+        and other events relating to Mbaitoli/Ikeduru Federal Constituency.
+    </p>
+</section>
+
+<main class="container">
+
+    <div class="notice">
+        <strong>Event information:</strong>
+        Official event dates, venues and attendance details will be published
+        when confirmed. This page does not announce an event until its details
+        have been verified.
+    </div>
+
+    <div class="section-heading">
+        <h2>Events & Activities</h2>
+        <p>Explore event announcements and community engagement updates.</p>
+    </div>
+
+    <div class="filters">
+        <input type="search" id="searchInput"
+            placeholder="Search events or locations..."
+            aria-label="Search events">
+
+        <select id="typeFilter" aria-label="Filter event type">
+            <option value="all">All Event Types</option>
+            <option value="townhall">Town Hall Meetings</option>
+            <option value="community">Community Engagement</option>
+            <option value="youth">Youth Engagement</option>
+            <option value="media">Media Activities</option>
+        </select>
+
+        <select id="statusFilter" aria-label="Filter event status">
+            <option value="all">All Event Statuses</option>
+            <option value="upcoming">Upcoming</option>
+            <option value="completed">Completed</option>
+            <option value="announced">To Be Announced</option>
+        </select>
+    </div>
+
+    <div class="event-grid" id="eventGrid">
+
+        <article class="event-card"
+            data-type="townhall" data-status="announced">
+            <div class="event-banner">
+                <div class="event-icon">🏛️</div>
+                <h3>Town Hall Meetings</h3>
+            </div>
+            <div class="event-body">
+                <span class="event-type">Public Engagement</span>
+                <h3>Constituency Town Hall Meeting</h3>
+                <p>
+                    A platform for public discussions on constituency
+                    concerns, community needs and development priorities.
+                </p>
+                <div class="event-details">
+                    <p><strong>Date:</strong> To be announced</p>
+                    <p><strong>Venue:</strong> To be announced</p>
+                    <p><strong>Location:</strong> Mbaitoli / Ikeduru</p>
+                </div>
+                <span class="event-status pending">DETAILS TO BE ANNOUNCED</span>
+            </div>
+        </article>
+
+        <article class="event-card"
+            data-type="community" data-status="announced">
+            <div class="event-banner">
+                <div class="event-icon">🤝</div>
+                <h3>Community Engagement</h3>
+            </div>
+            <div class="event-body">
+                <span class="event-type">Community Activities</span>
+                <h3>Community Interaction Programme</h3>
+                <p>
+                    Community engagement activities focused on listening
+                    to residents and documenting local development concerns.
+                </p>
+                <div class="event-details">
+                    <p><strong>Date:</strong> To be announced</p>
+                    <p><strong>Venue:</strong> To be announced</p>
+                    <p><strong>Location:</strong> Mbaitoli / Ikeduru</p>
+                </div>
+                <span class="event-status pending">DETAILS TO BE ANNOUNCED</span>
+            </div>
+        </article>
+
+        <article class="event-card"
+            data-type="youth" data-status="announced">
+            <div class="event-banner">
+                <div class="event-icon">👥</div>
+                <h3>Youth Engagement</h3>
+            </div>
+            <div class="event-body">
+                <span class="event-type">Youth Activities</span>
+                <h3>Youth Dialogue and Discussion</h3>
+                <p>
+                    A proposed platform for discussions about education,
+                    skills development, employment and youth participation.
+                </p>
+                <div class="event-details">
+                    <p><strong>Date:</strong> To be announced</p>
+                    <p><strong>Venue:</strong> To be announced</p>
+                    <p><strong>Location:</strong> Mbaitoli / Ikeduru</p>
+                </div>
+                <span class="event-status pending">DETAILS TO BE ANNOUNCED</span>
+            </div>
+        </article>
+
+        <article class="event-card"
+            data-type="media" data-status="announced">
+            <div class="event-banner">
+                <div class="event-icon">🎙️</div>
+                <h3>Media Activities</h3>
+            </div>
+            <div class="event-body">
+                <span class="event-type">Media & Communication</span>
+                <h3>Media Briefings and Interviews</h3>
+                <p>
+                    Information about interviews, press briefings and
+                    public communication activities.
+                </p>
+                <div class="event-details">
+                    <p><strong>Date:</strong> To be announced</p>
+                    <p><strong>Venue:</strong> To be announced</p>
+                    <p><strong>Location:</strong> To be confirmed</p>
+                </div>
+                <span class="event-status pending">DETAILS TO BE ANNOUNCED</span>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        <h3>No events found.</h3>
+        <p>Try another search or change your filters.</p>
+    </div>
+
+    <section class="engagement">
+        <h2>Community Engagement</h2>
+        <p>
+            Residents can use the contact page to submit questions,
+            suggestions and issues relating to their communities.
+        </p>
+        <p>
+            Event announcements will include confirmed dates, venues
+            and relevant participation information.
+        </p>
+        <a href="contact.html" class="contact-btn">Contact the Platform</a>
+    </section>
+
+</main>
+
+<footer>
+    <strong>UCHE OGBUAGU 2027</strong>
+    <p>Mbaitoli / Ikeduru Federal Constituency, Imo State, Nigeria.</p>
+    <p>Events & Community Engagement</p>
+    <p>© 2026 Uche Ogbuagu 2027 Information Platform.</p>
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+const monitorDropdown = document.getElementById("monitorDropdown");
+const dropdownButton = monitorDropdown.querySelector(".dropdown-btn");
+
+menuToggle.addEventListener("click", function () {
+    navLinks.classList.toggle("active");
+
+    const expanded = navLinks.classList.contains("active");
+    menuToggle.setAttribute("aria-expanded", expanded);
+    menuToggle.textContent = expanded ? "✕" : "☰";
+});
+
+dropdownButton.addEventListener("click", function () {
+    if (window.innerWidth <= 700) {
+        monitorDropdown.classList.toggle("open");
+
+        dropdownButton.setAttribute(
+            "aria-expanded",
+            monitorDropdown.classList.contains("open")
+        );
+    }
+});
+
+const searchInput = document.getElementById("searchInput");
+const typeFilter = document.getElementById("typeFilter");
+const statusFilter = document.getElementById("statusFilter");
+const eventCards = document.querySelectorAll(".event-card");
+const noResults = document.getElementById("noResults");
+
+function filterEvents() {
+    const search = searchInput.value.toLowerCase().trim();
+    const type = typeFilter.value;
+    const status = statusFilter.value;
+
+    let visible = 0;
+
+    eventCards.forEach(card => {
+        const matchesSearch = card.textContent.toLowerCase().includes(search);
+        const matchesType = type === "all" || card.dataset.type === type;
+        const matchesStatus = status === "all" || card.dataset.status === status;
+
+        const show = matchesSearch && matchesType && matchesStatus;
+
+        card.style.display = show ? "block" : "none";
+
+        if (show) visible++;
+    });
+
+    noResults.style.display = visible === 0 ? "block" : "none";
+}
+
+searchInput.addEventListener("input", filterEvents);
+typeFilter.addEventListener("change", filterEvents);
+statusFilter.addEventListener("change", filterEvents);
+</script>
+
+</body>
+</html>
