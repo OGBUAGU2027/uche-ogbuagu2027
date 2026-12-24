@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Observer Management | Uche Ogbuagu 2027</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f3f5f9;color:#263448}
+header{background:#071b35;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h2{color:#e6bd57;font-size:20px}
+header p{font-size:12px;margin-top:5px;color:#dbe3ed}
+button{border:none;padding:10px 13px;border-radius:6px;cursor:pointer;font-weight:bold}
+.logout{background:#d9ad43;color:#071b35}
+main{max-width:1250px;margin:25px auto;padding:0 16px}
+.heading{margin-bottom:20px}
+.heading h1{color:#071b35;font-size:25px;margin-bottom:7px}
+.heading p{font-size:14px;color:#667085}
+.notice{background:#fff5d9;border-left:4px solid #d9ad43;padding:13px;margin-bottom:20px;font-size:13px;border-radius:5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat{background:white;padding:20px;border-radius:9px;box-shadow:0 2px 8px #0000000b}
+.stat p{font-size:13px;color:#667085;margin-bottom:10px}
+.stat h2{font-size:28px;color:#071b35}
+.stat.pending h2{color:#b7791f}
+.stat.approved h2{color:#16804a}
+.stat.rejected h2{color:#c0392b}
+.panel{background:white;padding:20px;border-radius:10px;box-shadow:0 2px 8px #0000000b;margin-bottom:20px}
+.panel h3{color:#071b35;margin-bottom:17px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+input,select{padding:11px;border:1px solid #d4dbe5;border-radius:6px;min-width:150px;max-width:100%;background:white}
+input[type=search]{flex:1;min-width:200px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{padding:13px 10px;text-align:left;border-bottom:1px solid #edf0f4;font-size:13px}
+th{background:#f5f7fa;color:#344054}
+.status{padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;text-transform:capitalize}
+.status.pending{background:#fff1c2;color:#8a5b00}
+.status.approved{background:#dcfce7;color:#166534}
+.status.rejected{background:#fee2e2;color:#991b1b}
+.view{background:#071b35;color:white;margin-right:4px}
+.approve{background:#16804a;color:white;margin-right:4px}
+.reject{background:#b42318;color:white}
+.message{text-align:center;padding:25px;color:#667085;font-size:14px}
+.pagination{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:15px;font-size:13px}
+.pagination button{background:#071b35;color:white}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
+footer{text-align:center;padding:25px;color:#778195;font-size:12px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.stats{gap:9px}.stat{padding:14px}.stat h2{font-size:24px}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h2>UCHE OGBUAGU 2027</h2>
+    <p>ADMINISTRATION · OBSERVER MANAGEMENT</p>
+  </div>
+  <button class="logout" id="logoutBtn">Sign Out</button>
+</header>
+
+<main>
+
+  <div class="heading">
+    <h1>Observer Management Centre</h1>
+    <p>Manage and review registered election observer applications.</p>
+  </div>
+
+  <div class="notice">
+    This is a restricted administrator page. Observer applications and personal information should be handled confidentially.
+  </div>
+
+  <section class="stats">
+    <div class="stat">
+      <p>Total Observers</p>
+      <h2 id="totalCount">—</h2>
+    </div>
+    <div class="stat pending">
+      <p>Pending Applications</p>
+      <h2 id="pendingCount">—</h2>
+    </div>
+    <div class="stat approved">
+      <p>Approved Observers</p>
+      <h2 id="approvedCount">—</h2>
+    </div>
+    <div class="stat rejected">
+      <p>Rejected Applications</p>
+      <h2 id="rejectedCount">—</h2>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>Registered Observers</h3>
+
+    <div class="filters">
+      <input type="search" id="searchInput"
+        placeholder="Search name, email or phone">
+
+      <select id="lgaFilter">
+        <option value="">All LGAs</option>
+        <option value="Mbaitoli">Mbaitoli</option>
+        <option value="Ikeduru">Ikeduru</option>
+      </select>
+
+      <select id="statusFilter">
+        <option value="">All application statuses</option>
+        <option value="pending">Pending</option>
+        <option value="approved">Approved</option>
+        <option value="rejected">Rejected</option>
+      </select>
+
+      <button class="view" id="refreshBtn">Refresh</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>LGA</th>
+            <th>Ward</th>
+            <th>Status</th>
+            <th>Registration Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="observerTable">
+          <tr><td colspan="8" class="message">Loading observers...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <span id="pageInfo">Page 1</span>
+      <div>
+        <button id="previousBtn" disabled>Previous</button>
+        <button id="nextBtn" disabled>Next</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="message" class="message"></div>
+
+</main>
+
+<footer>
+  Uche Ogbuagu 2027 Election Monitoring Platform
+</footer>
+
+<script>
+const SUPABASE_URL = "https://fepbrjynpzeidfwbsxwj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_sofjQRQaHBGuNzoiOcc18w_fomj3-6e";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let observers = [];
+let filteredObservers = [];
+let currentPage = 1;
+const pageSize = 10;
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+function showMessage(message) {
+  $("message").textContent = message;
+}
+
+async function checkAdmin() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error || !data.session) {
+    window.location.href = "admin.html";
+    return;
+  }
+
+  const user = data.session.user;
+
+  const { data: admin, error: adminError } = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (adminError || !admin) {
+    alert("Access denied. Administrator permission required.");
+    await db.auth.signOut();
+    window.location.href = "admin.html";
+    return;
+  }
+
+  await loadObservers();
+}
+
+async function loadObservers() {
+  $("observerTable").innerHTML =
+    '<tr><td colspan="8" class="message">Loading observers...</td></tr>';
+
+  const { data, error } = await db
+    .from("observer_profiles")
+    .select(`
+      id,
+      user_id,
+      full_name,
+      email,
+      phone,
+      lga,
+      ward,
+      application_status,
+      created_at
+    `)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error(error);
+    $("observerTable").innerHTML =
+      '<tr><td colspan="8" class="message">Unable to load observer records.</td></tr>';
+    showMessage(error.message);
+    return;
+  }
+
+  observers = data || [];
+  updateStatistics();
+  applyFilters();
+  showMessage("Observer records loaded successfully.");
+}
+
+function updateStatistics() {
+  $("totalCount").textContent = observers.length;
+
+  $("pendingCount").textContent =
+    observers.filter(o => o.application_status === "pending").length;
+
+  $("approvedCount").textContent =
+    observers.filter(o => o.application_status === "approved").length;
+
+  $("rejectedCount").textContent =
+    observers.filter(o => o.application_status === "rejected").length;
+}
+
+function applyFilters() {
+  const search = $("searchInput").value.toLowerCase().trim();
+  const lga = $("lgaFilter").value;
+  const status = $("statusFilter").value;
+
+  filteredObservers = observers.filter(observer => {
+    const matchesSearch =
+      (observer.full_name || "").toLowerCase().includes(search) ||
+      (observer.email || "").toLowerCase().includes(search) ||
+      (observer.phone || "").toLowerCase().includes(search);
+
+    const matchesLga = !lga || observer.lga === lga;
+
+    const matchesStatus =
+      !status || observer.application_status === status;
+
+    return matchesSearch && matchesLga && matchesStatus;
+  });
+
+  currentPage = 1;
+  renderObservers();
+}
+
+function renderObservers() {
+  const start = (currentPage - 1) * pageSize;
+  const pageRecords = filteredObservers.slice(start, start + pageSize);
+
+  if (!pageRecords.length) {
+    $("observerTable").innerHTML =
+      '<tr><td colspan="8" class="message">No observer records found.</td></tr>';
+  } else {
+    $("observerTable").innerHTML = pageRecords.map(observer => {
+      const status = observer.application_status || "pending";
+      const date = observer.created_at
+        ? new Date(observer.created_at).toLocaleDateString()
+        : "—";
+
+      return `
+        <tr>
+          <td>${escapeHTML(observer.full_name)}</td>
+          <td>${escapeHTML(observer.email)}</td>
+          <td>${escapeHTML(observer.phone)}</td>
+          <td>${escapeHTML(observer.lga)}</td>
+          <td>${escapeHTML(observer.ward || "—")}</td>
+          <td>
+            <span class="status ${escapeHTML(status)}">
+              ${escapeHTML(status)}
+            </span>
+          </td>
+          <td>${escapeHTML(date)}</td>
+          <td>
+            <button class="view"
+              data-action="view"
+              data-id="${escapeHTML(observer.user_id)}">
+              View
+            </button>
+            <button class="approve"
+              data-action="approve"
+              data-id="${escapeHTML(observer.user_id)}">
+              Approve
+            </button>
+            <button class="reject"
+              data-action="reject"
+              data-id="${escapeHTML(observer.user_id)}">
+              Reject
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredObservers.length / pageSize)
+  );
+
+  $("pageInfo").textContent =
+    `Page ${currentPage} of ${totalPages} · ${filteredObservers.length} records`;
+
+  $("previousBtn").disabled = currentPage <= 1;
+  $("nextBtn").disabled = currentPage >= totalPages;
+}
+
+async function changeStatus(userId, newStatus) {
+  const observer = observers.find(o => o.user_id === userId);
+  if (!observer) return;
+
+  const action = newStatus === "approved" ? "approve" : "reject";
+
+  if (!confirm(`Are you sure you want to ${action} ${observer.full_name}?`)) {
+    return;
+  }
+
+  const { error } = await db
+    .from("observer_profiles")
+    .update({
+      application_status: newStatus,
+      updated_at: new Date().toISOString()
+    })
+    .eq("user_id", userId);
+
+  if (error) {
+    alert("Unable to update application: " + error.message);
+    return;
+  }
+
+  alert("Observer application updated successfully.");
+  await loadObservers();
+}
+
+$("observerTable").addEventListener("click", async event => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+
+  const userId = button.dataset.id;
+  const action = button.dataset.action;
+
+  if (action === "view") {
+    window.location.href =
+      "observer-details.html?id=" + encodeURIComponent(userId);
+  }
+
+  if (action === "approve") {
+    await changeStatus(userId, "approved");
+  }
+
+  if (action === "reject") {
+    await changeStatus(userId, "rejected");
+  }
+});
+
+$("searchInput").addEventListener("input", applyFilters);
+$("lgaFilter").addEventListener("change", applyFilters);
+$("statusFilter").addEventListener("change", applyFilters);
+
+$("refreshBtn").addEventListener("click", loadObservers);
+
+$("previousBtn").addEventListener("click", () => {
+  if (currentPage > 1) {
+    currentPage--;
+    renderObservers();
+  }
+});
+
+$("nextBtn").addEventListener("click", () => {
+  const totalPages = Math.ceil(filteredObservers.length / pageSize);
+
+  if (currentPage < totalPages) {
+    currentPage++;
+    renderObservers();
+  }
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  await db.auth.signOut();
+  window.location.href = "admin.html";
+});
+
+checkAdmin();
+</script>
+
+</body>
+</html>
