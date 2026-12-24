@@ -113,6 +113,7 @@ button:disabled{
   margin-top:12px;
   font-size:13px;
   color:#bd3030;
+  line-height:1.5;
 }
 
 .layout{
@@ -269,7 +270,7 @@ button:disabled{
 table{
   width:100%;
   border-collapse:collapse;
-  min-width:750px;
+  min-width:950px;
 }
 
 th,td{
@@ -345,6 +346,34 @@ td button{
   font-size:12px;
   color:var(--muted);
   padding:20px;
+}
+
+.evidence-link{
+  display:inline-block;
+  background:#e5efff;
+  color:#174b89;
+  text-decoration:none;
+  padding:8px 11px;
+  border-radius:5px;
+  font-size:12px;
+  font-weight:bold;
+  white-space:nowrap;
+}
+
+.evidence-link:hover{
+  background:#d5e5ff;
+}
+
+.no-evidence{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.details-cell{
+  max-width:260px;
+  white-space:normal;
+  line-height:1.5;
+  overflow-wrap:anywhere;
 }
 
 @media(max-width:850px){
@@ -632,13 +661,14 @@ td button{
               <th>Polling Unit</th>
               <th>Category</th>
               <th>Details</th>
+              <th>Evidence</th>
               <th>Status</th>
               <th>Actions</th>
             </tr>
           </thead>
 
           <tbody id="reportTable">
-            <tr><td colspan="8" class="empty">Loading reports...</td></tr>
+            <tr><td colspan="9" class="empty">Loading reports...</td></tr>
           </tbody>
         </table>
       </div>
@@ -703,6 +733,16 @@ const db = window.supabase.createClient(
 );
 
 let currentUser = null;
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
 
 function showSection(sectionId,element){
   document.querySelectorAll(".section").forEach(section=>{
@@ -771,8 +811,10 @@ async function checkAdmin(){
 
   if(error || !data){
     await db.auth.signOut();
+
     document.getElementById("loginMessage").textContent =
       "Access denied. This account is not authorised.";
+
     showLogin();
     return;
   }
@@ -781,7 +823,9 @@ async function checkAdmin(){
 
   document.getElementById("loginPage").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
-  document.getElementById("adminEmailDisplay").textContent = user.email || "Administrator";
+
+  document.getElementById("adminEmailDisplay").textContent =
+    user.email || "Administrator";
 
   await refreshDashboard();
 }
@@ -900,10 +944,17 @@ async function loadObservers(){
       <td>${escapeHTML(item.lga)}</td>
       <td>${escapeHTML(item.ward)}</td>
       <td>${escapeHTML(item.preferred_polling_unit)}</td>
-      <td><span class="badge ${escapeHTML(item.application_status)}">${escapeHTML(item.application_status)}</span></td>
       <td>
-        <button class="success" onclick="updateObserver('${item.id}','approved')">Approve</button>
-        <button class="danger" onclick="updateObserver('${item.id}','rejected')">Reject</button>
+        <span class="badge ${escapeHTML(item.application_status)}">
+          ${escapeHTML(item.application_status)}
+        </span>
+      </td>
+      <td>
+        <button class="success"
+          onclick="updateObserver('${item.id}','approved')">Approve</button>
+
+        <button class="danger"
+          onclick="updateObserver('${item.id}','rejected')">Reject</button>
       </td>
     `;
 
@@ -936,11 +987,12 @@ async function updateObserver(id,status){
 
 async function loadReports(){
   const table = document.getElementById("reportTable");
+
   const search = document.getElementById("reportSearch").value.trim().toLowerCase();
   const filter = document.getElementById("reportFilter").value;
 
   table.innerHTML =
-    '<tr><td colspan="8" class="empty">Loading reports...</td></tr>';
+    '<tr><td colspan="9" class="empty">Loading reports...</td></tr>';
 
   let query = db
     .from("election_reports")
@@ -955,7 +1007,7 @@ async function loadReports(){
 
   if(error){
     table.innerHTML =
-      '<tr><td colspan="8" class="empty">Error: '+escapeHTML(error.message)+'</td></tr>';
+      '<tr><td colspan="9" class="empty">Error: '+escapeHTML(error.message)+'</td></tr>';
     return;
   }
 
@@ -975,7 +1027,7 @@ async function loadReports(){
 
   if(!rows.length){
     table.innerHTML =
-      '<tr><td colspan="8" class="empty">No election reports found.</td></tr>';
+      '<tr><td colspan="9" class="empty">No election reports found.</td></tr>';
     return;
   }
 
@@ -984,18 +1036,59 @@ async function loadReports(){
   rows.forEach(item=>{
     const tr = document.createElement("tr");
 
+    let evidenceHTML =
+      '<span class="no-evidence">No evidence uploaded</span>';
+
+    if(item.evidence_reference){
+      try{
+        const evidenceURL = new URL(item.evidence_reference);
+
+        if(evidenceURL.protocol === "https:" &&
+           evidenceURL.hostname === "fepbrjynpzeidfwbsxwj.supabase.co"){
+
+          evidenceHTML = `
+            <a class="evidence-link"
+               href="${escapeHTML(evidenceURL.href)}"
+               target="_blank"
+               rel="noopener noreferrer">
+               View Evidence
+            </a>
+          `;
+        }else{
+          evidenceHTML =
+            '<span class="no-evidence">Invalid evidence link</span>';
+        }
+
+      }catch(error){
+        evidenceHTML =
+          '<span class="no-evidence">Invalid evidence link</span>';
+      }
+    }
+
+    const reportStatus = item.verification_status || "pending";
+
     tr.innerHTML = `
       <td>${escapeHTML(item.report_date || "")}</td>
       <td>${escapeHTML(item.lga)}</td>
       <td>${escapeHTML(item.ward)}</td>
       <td>${escapeHTML(item.polling_unit)}</td>
       <td>${escapeHTML(item.category)}</td>
-      <td>${escapeHTML(item.details)}</td>
-      <td><span class="badge ${escapeHTML(item.verification_status)}">${escapeHTML(item.verification_status)}</span></td>
+      <td class="details-cell">${escapeHTML(item.details)}</td>
+      <td>${evidenceHTML}</td>
       <td>
-        <button class="secondary" onclick="updateReport('${item.id}','under_review')">Review</button>
-        <button class="success" onclick="updateReport('${item.id}','verified')">Verify</button>
-        <button class="danger" onclick="updateReport('${item.id}','flagged')">Flag</button>
+        <span class="badge ${escapeHTML(reportStatus)}">
+          ${escapeHTML(reportStatus.replaceAll("_"," "))}
+        </span>
+      </td>
+      <td>
+        <button class="secondary"
+          onclick="updateReport('${item.id}','under_review')">Review</button>
+
+        <button class="success"
+          onclick="updateReport('${item.id}','verified')">Verify</button>
+
+        <button class="danger"
+          onclick="updateReport('${item.id}','flagged')">Flag</button>
       </td>
     `;
 
@@ -1061,6 +1154,8 @@ async function loadRecentReports(){
   table.innerHTML = "";
 
   data.forEach(item=>{
+    const reportStatus = item.verification_status || "pending";
+
     const tr = document.createElement("tr");
 
     tr.innerHTML = `
@@ -1068,22 +1163,18 @@ async function loadRecentReports(){
       <td>${escapeHTML(item.lga)}</td>
       <td>${escapeHTML(item.ward)}</td>
       <td>${escapeHTML(item.category)}</td>
-      <td><span class="badge ${escapeHTML(item.verification_status)}">${escapeHTML(item.verification_status)}</span></td>
+      <td>
+        <span class="badge ${escapeHTML(reportStatus)}">
+          ${escapeHTML(reportStatus.replaceAll("_"," "))}
+        </span>
+      </td>
     `;
 
     table.appendChild(tr);
   });
 }
 
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
+// ADMIN SESSION
 
 db.auth.onAuthStateChange((event,session)=>{
   if(event==="SIGNED_IN" && session){
