@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Settings | Uche Ogbuagu 2027</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f3f5f9;color:#263448}
+header{background:#071b35;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h2{color:#e6bd57;font-size:20px}
+header p{font-size:12px;color:#dbe3ed;margin-top:5px}
+button{border:0;padding:11px 15px;border-radius:6px;cursor:pointer;font-weight:bold}
+.logout{background:#d9ad43;color:#071b35}
+main{max-width:1050px;margin:28px auto;padding:0 16px}
+.heading{margin-bottom:22px}
+.heading h1{font-size:26px;color:#071b35;margin-bottom:7px}
+.heading p{font-size:14px;color:#667085}
+.notice{background:#fff5d9;border-left:4px solid #d9ad43;padding:13px;margin-bottom:20px;border-radius:5px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:white;border-radius:10px;padding:22px;box-shadow:0 2px 9px #0000000b;margin-bottom:20px}
+.panel h3{font-size:17px;color:#071b35;margin-bottom:18px}
+.account-row{padding:14px 0;border-bottom:1px solid #edf0f4}
+.account-row:last-child{border-bottom:0}
+.account-row small{display:block;color:#778195;margin-bottom:6px}
+.account-row strong{font-size:14px;word-break:break-word}
+label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
+input{width:100%;padding:12px;border:1px solid #d4dbe5;border-radius:6px;outline:none}
+input:focus{border-color:#c49a35}
+.primary{background:#071b35;color:white;margin-top:18px;width:100%}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#edf1f6;color:#071b35}
+.danger{background:#fee2e2;color:#991b1b;width:100%;margin-top:12px}
+.message{font-size:13px;margin-top:13px;line-height:1.5;word-break:break-word}
+.success{color:#16804a}
+.error{color:#b42318}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.links a{background:#f3f5f9;padding:14px;text-decoration:none;color:#071b35;border-radius:6px;font-size:13px;font-weight:bold}
+.links a:hover{background:#e7edf5}
+.security{font-size:13px;color:#667085;line-height:1.8}
+footer{text-align:center;padding:25px;color:#778195;font-size:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+@media(max-width:430px){.links{grid-template-columns:1fr}.panel{padding:17px}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h2>UCHE OGBUAGU 2027</h2>
+    <p>ADMINISTRATION · ACCOUNT SETTINGS</p>
+  </div>
+  <button class="logout" id="logoutBtn">Sign Out</button>
+</header>
+
+<main>
+
+  <div class="heading">
+    <h1>Administrator Settings</h1>
+    <p>Manage your administrator account and security preferences.</p>
+  </div>
+
+  <div class="notice">
+    This page is restricted to authorised administrators. Never share your password or authentication codes with anyone.
+  </div>
+
+  <section class="grid">
+
+    <div class="panel">
+      <h3>Administrator Account</h3>
+
+      <div class="account-row">
+        <small>Account Email</small>
+        <strong id="accountEmail">Loading...</strong>
+      </div>
+
+      <div class="account-row">
+        <small>Administrator User ID</small>
+        <strong id="accountId">Loading...</strong>
+      </div>
+
+      <div class="account-row">
+        <small>Account Created</small>
+        <strong id="createdAt">Loading...</strong>
+      </div>
+
+      <div class="account-row">
+        <small>Last Sign In</small>
+        <strong id="lastSignIn">Loading...</strong>
+      </div>
+
+      <div class="account-row">
+        <small>Administrator Access</small>
+        <strong style="color:#16804a">Authorised</strong>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Change Password</h3>
+
+      <form id="passwordForm">
+        <label for="newPassword">New Password</label>
+        <input type="password" id="newPassword"
+          minlength="8" autocomplete="new-password"
+          placeholder="Enter new password" required>
+
+        <label for="confirmPassword">Confirm New Password</label>
+        <input type="password" id="confirmPassword"
+          minlength="8" autocomplete="new-password"
+          placeholder="Confirm new password" required>
+
+        <button type="submit" class="primary" id="changeBtn">
+          Update Password
+        </button>
+      </form>
+
+      <div id="passwordMessage" class="message"></div>
+    </div>
+
+  </section>
+
+  <section class="panel">
+    <h3>Administration Navigation</h3>
+
+    <div class="links">
+      <a href="admin.html">Admin Dashboard</a>
+      <a href="observer-management.html">Observer Management</a>
+      <a href="observer-activity.html">Observer Activity</a>
+      <a href="observer-details.html">Observer Details</a>
+      <a href="report-verification.html">Report Verification</a>
+      <a href="election-summary.html">Election Summary</a>
+      <a href="monitoring.html">Monitoring Centre</a>
+      <a href="index.html">Visit Website</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>Account Security</h3>
+
+    <div class="security">
+      <p>• Use a strong password that you do not use on other websites.</p>
+      <p>• Do not share your administrator login details.</p>
+      <p>• Always sign out when using a shared device.</p>
+      <p>• Only authorised administrator accounts should have dashboard access.</p>
+      <p>• Keep your Supabase secret keys private. Never put service-role keys in website HTML.</p>
+    </div>
+
+    <button class="danger" id="signOutAllBtn">
+      Sign Out of This Account
+    </button>
+
+    <div id="sessionMessage" class="message"></div>
+  </section>
+
+</main>
+
+<footer>
+  Uche Ogbuagu 2027 Election Monitoring Platform
+</footer>
+
+<script>
+const SUPABASE_URL = "https://fepbrjynpzeidfwbsxwj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_sofjQRQaHBGuNzoiOcc18w_fomj3-6e";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+
+function showMessage(element, message, type) {
+  element.textContent = message;
+  element.className = "message " + (type || "");
+}
+
+async function checkAdmin() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error || !data.session) {
+    window.location.href = "admin.html";
+    return;
+  }
+
+  currentUser = data.session.user;
+
+  const { data: admin, error: adminError } = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (adminError || !admin) {
+    alert("Access denied. Administrator permission required.");
+    await db.auth.signOut();
+    window.location.href = "admin.html";
+    return;
+  }
+
+  displayAccount();
+}
+
+function displayAccount() {
+  $("accountEmail").textContent =
+    currentUser.email || "Not available";
+
+  $("accountId").textContent =
+    currentUser.id || "Not available";
+
+  $("createdAt").textContent =
+    currentUser.created_at
+      ? new Date(currentUser.created_at).toLocaleString()
+      : "Not available";
+
+  $("lastSignIn").textContent =
+    currentUser.last_sign_in_at
+      ? new Date(currentUser.last_sign_in_at).toLocaleString()
+      : "Not available";
+}
+
+$("passwordForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const newPassword = $("newPassword").value;
+  const confirmPassword = $("confirmPassword").value;
+
+  if (newPassword.length < 8) {
+    showMessage(
+      $("passwordMessage"),
+      "Your password must contain at least 8 characters.",
+      "error"
+    );
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    showMessage(
+      $("passwordMessage"),
+      "The passwords do not match.",
+      "error"
+    );
+    return;
+  }
+
+  if (!confirm("Are you sure you want to change your password?")) {
+    return;
+  }
+
+  $("changeBtn").disabled = true;
+  $("changeBtn").textContent = "Updating...";
+
+  const { error } = await db.auth.updateUser({
+    password: newPassword
+  });
+
+  $("changeBtn").disabled = false;
+  $("changeBtn").textContent = "Update Password";
+
+  if (error) {
+    showMessage(
+      $("passwordMessage"),
+      "Password update failed: " + error.message,
+      "error"
+    );
+    return;
+  }
+
+  $("passwordForm").reset();
+
+  showMessage(
+    $("passwordMessage"),
+    "Your password has been updated successfully.",
+    "success"
+  );
+});
+
+async function signOut() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    showMessage(
+      $("sessionMessage"),
+      "Unable to sign out: " + error.message,
+      "error"
+    );
+    return;
+  }
+
+  window.location.href = "admin.html";
+}
+
+$("logoutBtn").addEventListener("click", signOut);
+
+$("signOutAllBtn").addEventListener("click", async () => {
+  if (!confirm("Sign out this account from all active sessions?")) {
+    return;
+  }
+
+  const { error } = await db.auth.signOut({
+    scope: "global"
+  });
+
+  if (error) {
+    showMessage(
+      $("sessionMessage"),
+      "Sign-out failed: " + error.message,
+      "error"
+    );
+    return;
+  }
+
+  window.location.href = "admin.html";
+});
+
+checkAdmin();
+</script>
+
+</body>
+</html>
