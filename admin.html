@@ -75,7 +75,8 @@ header a {
   margin: 10px 12px 25px;
 }
 
-.sidebar button {
+.sidebar button,
+.sidebar .sidebar-link {
   display: block;
   width: 100%;
   text-align: left;
@@ -87,12 +88,18 @@ header a {
   cursor: pointer;
   border-radius: 6px;
   font-size: 14px;
+  text-decoration: none;
 }
 
 .sidebar button:hover,
-.sidebar button.active {
+.sidebar button.active,
+.sidebar .sidebar-link:hover {
   background: #c99a22;
   color: #071b3b;
+}
+
+.sidebar .sidebar-link {
+  box-sizing: border-box;
 }
 
 main {
@@ -389,7 +396,8 @@ footer {
     width: 100%;
   }
 
-  .sidebar button {
+  .sidebar button,
+  .sidebar .sidebar-link {
     width: auto;
     flex: 1 1 40%;
   }
@@ -472,6 +480,12 @@ footer {
   <button class="active" data-panel="dashboard">Dashboard</button>
   <button data-panel="observers">Observer Applications</button>
   <button data-panel="reports">Election Reports</button>
+
+  <!-- NEW NEWS ADMINISTRATION LINK -->
+  <a class="sidebar-link" href="admin-news.html">
+    News Administration
+  </a>
+
   <button data-panel="settings">Settings</button>
 </aside>
 
@@ -771,9 +785,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
     return;
   }
 
-  const verified = await verifyAdministrator(data.user);
-
-  if (!verified) return;
+  await verifyAdministrator(data.user);
 });
 
 /* LOGOUT */
