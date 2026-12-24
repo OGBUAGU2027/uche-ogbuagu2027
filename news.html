@@ -4,228 +4,392 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>News & Updates | Uche Ogbuagu 2027</title>
+<title>Latest News | Uche Ogbuagu 2027</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-  --navy: #071b35;
-  --gold: #d5a638;
-  --white: #fff;
-  --light: #f4f6f9;
-  --text: #263548;
-  --muted: #687789;
-}
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: var(--light);
-  color: var(--text);
-  line-height: 1.7;
+  background: #f4f6fa;
+  color: #17243a;
 }
 
 header {
-  background: var(--navy);
+  background: #071a35;
   color: white;
-  padding: 15px 6%;
+  padding: 17px 5%;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: auto;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 12px;
 }
 
-.brand {
-  font-size: 20px;
-  font-weight: bold;
+.logo h2 {
+  color: #e5b94c;
+  font-size: 21px;
 }
 
-.brand span {
-  color: var(--gold);
+.logo p {
+  font-size: 12px;
+  margin-top: 5px;
 }
 
 nav {
+  background: #102b50;
+  padding: 14px 5%;
   display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
+  gap: 20px;
+  overflow-x: auto;
+  white-space: nowrap;
 }
 
 nav a {
   color: white;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13px;
 }
 
-nav a:hover,
-nav a.active {
-  color: var(--gold);
+nav a:hover {
+  color: #e5b94c;
+}
+
+.ticker {
+  background: #e5b94c;
+  color: #071a35;
+  padding: 11px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.ticker span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: moveText 25s linear infinite;
+}
+
+@keyframes moveText {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
 }
 
 .hero {
-  background: linear-gradient(rgba(7,27,53,.9),rgba(7,27,53,.9));
+  background: linear-gradient(120deg, #071a35, #173c69);
   color: white;
   text-align: center;
-  padding: 85px 20px;
+  padding: 55px 20px;
 }
 
 .hero h1 {
-  font-size: 40px;
+  font-size: 32px;
   margin-bottom: 12px;
 }
 
 .hero p {
-  max-width: 700px;
+  max-width: 680px;
   margin: auto;
-  color: #dce5ef;
-}
-
-.gold-line {
-  width: 75px;
-  height: 4px;
-  background: var(--gold);
-  margin: 20px auto;
+  line-height: 1.7;
+  color: #e0e7f1;
+  font-size: 14px;
 }
 
 .container {
-  width: 90%;
   max-width: 1150px;
-  margin: auto;
+  margin: 30px auto;
+  padding: 0 15px;
 }
 
-section {
-  padding: 60px 0;
+.intro {
+  background: white;
+  padding: 22px;
+  border-radius: 9px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px #0000000c;
 }
 
-.section-title {
-  text-align: center;
-  margin-bottom: 35px;
+.intro h2 {
+  color: #071a35;
+  margin-bottom: 9px;
 }
 
-.section-title h2 {
-  color: var(--navy);
-  font-size: 30px;
+.intro p {
+  color: #667085;
+  font-size: 14px;
+  line-height: 1.7;
 }
 
-.section-title p {
-  color: var(--muted);
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 23px;
+}
+
+.controls input,
+.controls select {
+  padding: 13px;
+  border: 1px solid #d5dce6;
+  border-radius: 6px;
+  background: white;
+  font-size: 14px;
+}
+
+.controls input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.controls select {
+  min-width: 190px;
 }
 
 .news-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
-  gap: 25px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 21px;
 }
 
 .news-card {
   background: white;
-  border-radius: 10px;
+  border-radius: 9px;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0,0,0,.06);
-  transition: .3s;
-}
-
-.news-card:hover {
-  transform: translateY(-5px);
+  box-shadow: 0 2px 10px #0000000c;
+  display: flex;
+  flex-direction: column;
 }
 
 .news-image {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  background: #e8edf4;
+  display: block;
+}
+
+.image-placeholder {
   height: 190px;
-  background: var(--navy-light, #102e50);
+  background: linear-gradient(120deg, #102b50, #d9a92e);
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   color: white;
-  font-size: 42px;
+  font-weight: bold;
+  font-size: 20px;
 }
 
 .news-content {
-  padding: 23px;
+  padding: 19px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .category {
-  display: inline-block;
-  background: #fff3d5;
-  color: #805b10;
-  padding: 5px 12px;
-  font-size: 12px;
+  align-self: flex-start;
+  background: #fff2cc;
+  color: #805b00;
+  padding: 6px 10px;
   border-radius: 20px;
+  font-size: 11px;
   margin-bottom: 12px;
 }
 
 .news-content h3 {
-  color: var(--navy);
+  font-size: 18px;
+  line-height: 1.4;
+  color: #071a35;
   margin-bottom: 10px;
-  font-size: 20px;
-}
-
-.news-content p {
-  color: var(--muted);
-  font-size: 14px;
 }
 
 .date {
   font-size: 12px;
-  color: #8995a3;
-  margin-bottom: 10px;
-}
-
-.read-more {
-  display: inline-block;
-  margin-top: 15px;
-  color: #9a7018;
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.announcement {
-  background: var(--navy);
-  color: white;
-  padding: 35px;
-  border-radius: 10px;
-  text-align: center;
-}
-
-.announcement h2 {
-  color: var(--gold);
+  color: #8a94a5;
   margin-bottom: 12px;
 }
 
-.announcement p {
-  color: #e1e8f0;
+.excerpt {
+  color: #667085;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.read-btn {
+  align-self: flex-start;
+  border: none;
+  background: #071a35;
+  color: white;
+  padding: 11px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.read-btn:hover {
+  background: #d9a92e;
+  color: #071a35;
+}
+
+.message {
+  background: white;
+  border-radius: 8px;
+  padding: 35px 20px;
+  text-align: center;
+  color: #667085;
+  line-height: 1.7;
+  grid-column: 1 / -1;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
+
+.pagination button {
+  padding: 10px 17px;
+  border: 1px solid #d5dce6;
+  background: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-size: 13px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  z-index: 1000;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.modal.show {
+  display: block;
+}
+
+.modal-content {
+  max-width: 800px;
+  background: white;
+  margin: 30px auto;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.modal-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  display: none;
+}
+
+.modal-inner {
+  padding: 25px;
+}
+
+.close {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  background: white;
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.modal-inner h2 {
+  color: #071a35;
+  font-size: 25px;
+  line-height: 1.4;
+  margin: 12px 0;
+}
+
+.modal-date {
+  color: #8a94a5;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.full-content {
+  color: #475467;
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 footer {
-  background: #041326;
+  background: #071a35;
   color: white;
   text-align: center;
-  padding: 28px 15px;
-  font-size: 14px;
+  padding: 25px 15px;
+  margin-top: 50px;
+  font-size: 12px;
+  line-height: 1.8;
 }
 
-footer span {
-  color: var(--gold);
+footer a {
+  color: #e5b94c;
+  text-decoration: none;
 }
 
 @media(max-width:600px) {
-  header {
-    justify-content: center;
-  }
-
-  nav {
-    justify-content: center;
-  }
-
   .hero h1 {
-    font-size: 30px;
+    font-size: 25px;
   }
 
-  .announcement {
-    padding: 25px;
+  .controls {
+    flex-direction: column;
+  }
+
+  .controls input,
+  .controls select {
+    width: 100%;
+  }
+
+  .news-image {
+    height: 200px;
+  }
+
+  .modal-inner {
+    padding: 20px;
+  }
+
+  .modal-inner h2 {
+    font-size: 21px;
   }
 }
 </style>
@@ -234,146 +398,381 @@ footer span {
 <body>
 
 <header>
-  <div class="brand">UCHE <span>OGBUAGU 2027</span></div>
-
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="biography.html">Biography</a>
-    <a href="agenda.html">Agenda</a>
-    <a href="constituency.html">Constituency</a>
-    <a href="news.html" class="active">News</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="contact.html">Contact</a>
-  </nav>
+  <div class="header-inner">
+    <div class="logo">
+      <h2>UCHE OGBUAGU 2027</h2>
+      <p>Mbaitoli/Ikeduru Federal Constituency, Imo State</p>
+    </div>
+  </div>
 </header>
 
-<div class="hero">
-  <h1>News & Updates</h1>
-  <div class="gold-line"></div>
-  <p>
-    Follow announcements, public statements, political developments
-    and constituency updates relating to Uche Ogbuagu and
-    Mbaitoli/Ikeduru Federal Constituency.
-  </p>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="biography.html">Biography</a>
+  <a href="agenda.html">Agenda</a>
+  <a href="constituency.html">Constituency</a>
+  <a href="news.html">News</a>
+  <a href="announcements.html">Announcements</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+  <a href="monitoring.html">Election Monitoring</a>
+</nav>
+
+<div class="ticker">
+  <span>
+    WELCOME TO THE UCHE OGBUAGU 2027 INFORMATION PLATFORM —
+    MBAITOLI/IKEDURU FEDERAL CONSTITUENCY, IMO STATE.
+  </span>
 </div>
 
-<section>
-  <div class="container">
+<section class="hero">
+  <h1>Latest News and Updates</h1>
+  <p>
+    Follow news articles, political updates, constituency
+    information and public affairs from the Uche Ogbuagu
+    2027 Information Platform.
+  </p>
+</section>
 
-    <div class="section-title">
-      <h2>Latest Updates</h2>
-      <div class="gold-line"></div>
-      <p>Information and announcements published on this platform.</p>
-    </div>
+<main class="container">
 
-    <div class="news-grid">
+  <section class="intro">
+    <h2>News and Media Centre</h2>
+    <p>
+      Read the latest articles published on this platform.
+      Only articles approved for publication by the administrator
+      are displayed here.
+    </p>
+  </section>
 
-      <article class="news-card">
-        <div class="news-image">📰</div>
-        <div class="news-content">
-          <span class="category">Political Update</span>
-          <div class="date">2026</div>
-          <h3>Political Developments in Mbaitoli/Ikeduru</h3>
-          <p>
-            Follow verified reports and developments concerning
-            political activities in the Mbaitoli/Ikeduru Federal Constituency.
-          </p>
-          <a href="#" class="read-more">Read More →</a>
-        </div>
-      </article>
+  <div class="controls">
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Search news articles..."
+    >
 
-      <article class="news-card">
-        <div class="news-image">🏛️</div>
-        <div class="news-content">
-          <span class="category">Public Affairs</span>
-          <div class="date">2026</div>
-          <h3>Constituency Development Updates</h3>
-          <p>
-            Updates and discussions on infrastructure, education,
-            healthcare and other public-interest issues.
-          </p>
-          <a href="#" class="read-more">Read More →</a>
-        </div>
-      </article>
+    <select id="categoryFilter">
+      <option value="all">All Categories</option>
+      <option value="General">General</option>
+      <option value="Political Update">Political Update</option>
+      <option value="Constituency News">Constituency News</option>
+      <option value="Community Development">Community Development</option>
+      <option value="Press Release">Press Release</option>
+      <option value="Public Affairs">Public Affairs</option>
+      <option value="Election Information">Election Information</option>
+    </select>
+  </div>
 
-      <article class="news-card">
-        <div class="news-image">📢</div>
-        <div class="news-content">
-          <span class="category">Announcement</span>
-          <div class="date">2026</div>
-          <h3>Official Announcements</h3>
-          <p>
-            Important announcements and public information will be
-            published here when officially confirmed.
-          </p>
-          <a href="#" class="read-more">Read More →</a>
-        </div>
-      </article>
+  <section class="news-grid" id="newsGrid">
+    <div class="message">Loading news articles...</div>
+  </section>
 
-      <article class="news-card">
-        <div class="news-image">🤝</div>
-        <div class="news-content">
-          <span class="category">Community</span>
-          <div class="date">2026</div>
-          <h3>Community Engagement</h3>
-          <p>
-            Public conversations, community feedback and activities
-            involving residents of the constituency.
-          </p>
-          <a href="#" class="read-more">Read More →</a>
-        </div>
-      </article>
+  <div class="pagination" id="pagination"></div>
 
-      <article class="news-card">
-        <div class="news-image">🎤</div>
-        <div class="news-content">
-          <span class="category">Press Release</span>
-          <div class="date">2026</div>
-          <h3>Statements and Media Releases</h3>
-          <p>
-            Official statements and media releases will be made
-            available on this page.
-          </p>
-          <a href="#" class="read-more">Read More →</a>
-        </div>
-      </article>
+</main>
 
-      <article class="news-card">
-        <div class="news-image">🗳️</div>
-        <div class="news-content">
-          <span class="category">Election Information</span>
-          <div class="date">2027</div>
-          <h3>Election Information and Updates</h3>
-          <p>
-            Public information about election activities, official
-            notices and electoral processes.
-          </p>
-          <a href="monitoring.html" class="read-more">Election Monitoring →</a>
-        </div>
-      </article>
+<div class="modal" id="articleModal">
+  <div class="modal-content">
 
+    <button class="close" onclick="closeArticle()" aria-label="Close">
+      &times;
+    </button>
+
+    <img class="modal-image" id="modalImage" alt="News article image">
+
+    <div class="modal-inner">
+      <span class="category" id="modalCategory"></span>
+      <h2 id="modalTitle"></h2>
+      <p class="modal-date" id="modalDate"></p>
+      <div class="full-content" id="modalContent"></div>
     </div>
 
   </div>
-</section>
-
-<section>
-  <div class="container">
-    <div class="announcement">
-      <h2>Stay Informed</h2>
-      <p>
-        This platform provides a place for publishing news,
-        announcements and public-interest information concerning
-        the Mbaitoli/Ikeduru Federal Constituency.
-      </p>
-    </div>
-  </div>
-</section>
+</div>
 
 <footer>
-  <p>© 2026 <span>Uche Ogbuagu 2027</span>. All Rights Reserved.</p>
-  <p>Mbaitoli/Ikeduru Federal Constituency, Imo State, Nigeria.</p>
+  UCHE OGBUAGU 2027 INFORMATION PLATFORM<br>
+  Mbaitoli/Ikeduru Federal Constituency, Imo State<br><br>
+  <a href="index.html">Return to Homepage</a>
 </footer>
+
+<script>
+const SUPABASE_URL =
+  "https://fepbrjynpzeidfwbsxwj.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_sofjQRQaHBGuNzoiOcc18w_fomj3-6e";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let articles = [];
+let currentPage = 1;
+const perPage = 9;
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function safeImageUrl(value) {
+  try {
+    const url = new URL(value);
+    return ["https:", "http:"].includes(url.protocol)
+      ? url.href
+      : "";
+  } catch {
+    return "";
+  }
+}
+
+function formatDate(value) {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Date unavailable";
+  }
+
+  return date.toLocaleDateString("en-NG", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+}
+
+async function loadNews() {
+  const grid = document.getElementById("newsGrid");
+
+  grid.innerHTML =
+    '<div class="message">Loading news articles...</div>';
+
+  try {
+    const { data, error } = await db
+      .from("news_articles")
+      .select("id, title, category, excerpt, content, image_url, created_at")
+      .eq("status", "published")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    articles = data || [];
+    currentPage = 1;
+
+    renderNews();
+
+  } catch (error) {
+    console.error(error);
+
+    grid.innerHTML = `
+      <div class="message">
+        Unable to load news articles at this time.
+        Please refresh the page.
+      </div>
+    `;
+  }
+}
+
+function getFilteredNews() {
+  const search = document.getElementById("searchInput")
+    .value.trim().toLowerCase();
+
+  const category = document.getElementById("categoryFilter").value;
+
+  return articles.filter(article => {
+    const matchesSearch =
+      (article.title || "").toLowerCase().includes(search) ||
+      (article.excerpt || "").toLowerCase().includes(search) ||
+      (article.content || "").toLowerCase().includes(search) ||
+      (article.category || "").toLowerCase().includes(search);
+
+    const matchesCategory =
+      category === "all" || article.category === category;
+
+    return matchesSearch && matchesCategory;
+  });
+}
+
+function renderNews() {
+  const grid = document.getElementById("newsGrid");
+  const pagination = document.getElementById("pagination");
+
+  const filtered = getFilteredNews();
+  const totalPages = Math.ceil(filtered.length / perPage) || 1;
+
+  if (currentPage > totalPages) currentPage = totalPages;
+
+  const start = (currentPage - 1) * perPage;
+  const visible = filtered.slice(start, start + perPage);
+
+  if (!visible.length) {
+    grid.innerHTML = `
+      <div class="message">
+        ${articles.length
+          ? "No articles match your search."
+          : "There are currently no published news articles."}
+      </div>
+    `;
+
+    pagination.innerHTML = "";
+    return;
+  }
+
+  grid.innerHTML = visible.map(article => {
+    const image = safeImageUrl(article.image_url);
+
+    return `
+      <article class="news-card">
+
+        ${image
+          ? `<img
+              class="news-image"
+              src="${escapeHTML(image)}"
+              alt="${escapeHTML(article.title)}"
+              loading="lazy"
+            >`
+          : `<div class="image-placeholder">UCHE OGBUAGU 2027</div>`
+        }
+
+        <div class="news-content">
+
+          <span class="category">
+            ${escapeHTML(article.category || "General")}
+          </span>
+
+          <h3>${escapeHTML(article.title)}</h3>
+
+          <p class="date">
+            Published: ${escapeHTML(formatDate(article.created_at))}
+          </p>
+
+          <p class="excerpt">
+            ${escapeHTML(
+              article.excerpt ||
+              (article.content || "").slice(0, 180)
+            )}
+          </p>
+
+          <button
+            class="read-btn"
+            data-article-id="${escapeHTML(article.id)}"
+          >
+            Read Full Article →
+          </button>
+
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  grid.querySelectorAll("[data-article-id]").forEach(button => {
+    button.addEventListener("click", () => {
+      openArticle(button.dataset.articleId);
+    });
+  });
+
+  pagination.innerHTML = `
+    <button id="previousPage" ${currentPage === 1 ? "disabled" : ""}>
+      Previous
+    </button>
+
+    <span>Page ${currentPage} of ${totalPages}</span>
+
+    <button id="nextPage" ${currentPage === totalPages ? "disabled" : ""}>
+      Next
+    </button>
+  `;
+
+  document.getElementById("previousPage").onclick = () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderNews();
+      scrollToNews();
+    }
+  };
+
+  document.getElementById("nextPage").onclick = () => {
+    if (currentPage < totalPages) {
+      currentPage++;
+      renderNews();
+      scrollToNews();
+    }
+  };
+}
+
+function scrollToNews() {
+  document.querySelector(".intro").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function openArticle(id) {
+  const article = articles.find(item => item.id === id);
+
+  if (!article) return;
+
+  document.getElementById("modalCategory").textContent =
+    article.category || "General";
+
+  document.getElementById("modalTitle").textContent =
+    article.title || "";
+
+  document.getElementById("modalDate").textContent =
+    "Published: " + formatDate(article.created_at);
+
+  document.getElementById("modalContent").textContent =
+    article.content || "";
+
+  const image = document.getElementById("modalImage");
+  const imageUrl = safeImageUrl(article.image_url);
+
+  if (imageUrl) {
+    image.src = imageUrl;
+    image.style.display = "block";
+  } else {
+    image.removeAttribute("src");
+    image.style.display = "none";
+  }
+
+  document.getElementById("articleModal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeArticle() {
+  document.getElementById("articleModal").classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("searchInput").addEventListener("input", () => {
+  currentPage = 1;
+  renderNews();
+});
+
+document.getElementById("categoryFilter").addEventListener("change", () => {
+  currentPage = 1;
+  renderNews();
+});
+
+document.getElementById("articleModal").addEventListener("click", event => {
+  if (event.target.id === "articleModal") {
+    closeArticle();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeArticle();
+});
+
+loadNews();
+</script>
 
 </body>
 </html>
