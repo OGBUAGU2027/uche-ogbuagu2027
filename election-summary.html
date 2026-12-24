@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Election Summary | Uche Ogbuagu 2027</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f3f5f9;color:#202b3c}
+header{background:#071b35;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h2{color:#e6bd57;font-size:20px}
+header p{font-size:12px;margin-top:5px;color:#d8e0ea}
+button{border:0;border-radius:6px;padding:11px 15px;cursor:pointer;font-weight:bold}
+.logout{background:#d9ad43;color:#071b35}
+main{max-width:1200px;margin:25px auto;padding:0 16px}
+.heading{margin-bottom:20px}
+.heading h1{font-size:25px;color:#071b35;margin-bottom:7px}
+.heading p{color:#667085;font-size:14px}
+.notice{background:#fff5d9;border-left:4px solid #d9ad43;padding:12px;margin-bottom:20px;border-radius:5px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}
+.card{background:white;padding:20px;border-radius:10px;box-shadow:0 2px 9px #0000000b}
+.card p{font-size:13px;color:#697586;margin-bottom:12px}
+.card h2{font-size:29px;color:#071b35}
+.card.pending h2{color:#b7791f}
+.card.verified h2{color:#16804a}
+.card.flagged h2{color:#c0392b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+.panel{background:white;padding:20px;border-radius:10px;box-shadow:0 2px 9px #0000000b}
+.panel h3{color:#071b35;font-size:17px;margin-bottom:18px}
+.bar-row{margin-bottom:17px}
+.bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}
+.bar-bg{height:11px;background:#e8edf3;border-radius:20px;overflow:hidden}
+.bar-fill{height:100%;background:#c49a35;border-radius:20px;width:0}
+.status-list{display:grid;gap:13px}
+.status-item{display:flex;justify-content:space-between;padding:12px;background:#f5f7fa;border-radius:6px;font-size:14px}
+.status-item strong{color:#071b35}
+.table-panel{background:white;padding:20px;border-radius:10px;box-shadow:0 2px 9px #0000000b;overflow:hidden}
+.table-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.table-top h3{color:#071b35}
+input,select{padding:11px;border:1px solid #d4dbe5;border-radius:6px;background:white;max-width:100%}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #edf0f4;font-size:13px}
+th{background:#f5f7fa;color:#344054}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;text-transform:capitalize}
+.status.verified{background:#dcfce7;color:#166534}
+.status.pending{background:#fff1c2;color:#8a5b00}
+.status.under_review{background:#dbeafe;color:#1d4ed8}
+.status.flagged{background:#fee2e2;color:#991b1b}
+.message{text-align:center;padding:25px;color:#667085;font-size:14px}
+footer{text-align:center;padding:25px;color:#778195;font-size:12px}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:420px){.cards{grid-template-columns:1fr 1fr}.card{padding:14px}.card h2{font-size:24px}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h2>UCHE OGBUAGU 2027</h2>
+    <p>ADMINISTRATION · ELECTION MONITORING</p>
+  </div>
+  <button class="logout" id="logoutBtn">Sign Out</button>
+</header>
+
+<main>
+
+  <div class="heading">
+    <h1>Election Monitoring Summary</h1>
+    <p>Overview of reports submitted by registered election observers.</p>
+  </div>
+
+  <div class="notice">
+    This dashboard is restricted to authorised administrators. Report figures are based on records available in the database.
+  </div>
+
+  <section class="cards">
+    <div class="card">
+      <p>Total Reports</p>
+      <h2 id="totalReports">—</h2>
+    </div>
+    <div class="card pending">
+      <p>Pending Reports</p>
+      <h2 id="pendingReports">—</h2>
+    </div>
+    <div class="card verified">
+      <p>Verified Reports</p>
+      <h2 id="verifiedReports">—</h2>
+    </div>
+    <div class="card flagged">
+      <p>Flagged Reports</p>
+      <h2 id="flaggedReports">—</h2>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <h3>Reports by Local Government</h3>
+      <div id="lgaChart"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Verification Overview</h3>
+      <div class="status-list">
+        <div class="status-item">
+          <span>Pending</span><strong id="statusPending">—</strong>
+        </div>
+        <div class="status-item">
+          <span>Under Review</span><strong id="statusReview">—</strong>
+        </div>
+        <div class="status-item">
+          <span>Verified</span><strong id="statusVerified">—</strong>
+        </div>
+        <div class="status-item">
+          <span>Flagged</span><strong id="statusFlagged">—</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-bottom:20px">
+    <h3>Reports by Category</h3>
+    <div id="categoryChart"></div>
+  </section>
+
+  <section class="table-panel">
+    <div class="table-top">
+      <h3>Recent Election Reports</h3>
+      <div class="filters">
+        <input type="search" id="searchInput" placeholder="Search polling unit...">
+        <select id="statusFilter">
+          <option value="">All statuses</option>
+          <option value="pending">Pending</option>
+          <option value="under_review">Under Review</option>
+          <option value="verified">Verified</option>
+          <option value="flagged">Flagged</option>
+        </select>
+        <select id="lgaFilter">
+          <option value="">All LGAs</option>
+          <option value="Mbaitoli">Mbaitoli</option>
+          <option value="Ikeduru">Ikeduru</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>LGA</th>
+            <th>Polling Unit</th>
+            <th>Category</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="reportsTable">
+          <tr><td colspan="5" class="message">Loading reports...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div id="pageMessage" class="message"></div>
+
+</main>
+
+<footer>
+  Uche Ogbuagu 2027 Election Monitoring Platform
+</footer>
+
+<script>
+const SUPABASE_URL = "https://fepbrjynpzeidfwbsxwj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_sofjQRQaHBGuNzoiOcc18w_fomj3-6e";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let allReports = [];
+
+const $ = id => document.getElementById(id);
+
+function showMessage(message) {
+  $("pageMessage").textContent = message;
+}
+
+function getStatus(report) {
+  return report.verification_status || "pending";
+}
+
+function makeBar(label, count, maximum) {
+  const percentage = maximum > 0 ? (count / maximum) * 100 : 0;
+
+  return `
+    <div class="bar-row">
+      <div class="bar-label">
+        <span>${escapeHTML(label)}</span>
+        <strong>${count}</strong>
+      </div>
+      <div class="bar-bg">
+        <div class="bar-fill" style="width:${percentage}%"></div>
+      </div>
+    </div>
+  `;
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+function updateSummary() {
+  const total = allReports.length;
+
+  const counts = {
+    pending: 0,
+    under_review: 0,
+    verified: 0,
+    flagged: 0
+  };
+
+  allReports.forEach(report => {
+    const status = getStatus(report);
+    if (Object.prototype.hasOwnProperty.call(counts, status)) {
+      counts[status]++;
+    } else {
+      counts.pending++;
+    }
+  });
+
+  $("totalReports").textContent = total;
+  $("pendingReports").textContent = counts.pending;
+  $("verifiedReports").textContent = counts.verified;
+  $("flaggedReports").textContent = counts.flagged;
+
+  $("statusPending").textContent = counts.pending;
+  $("statusReview").textContent = counts.under_review;
+  $("statusVerified").textContent = counts.verified;
+  $("statusFlagged").textContent = counts.flagged;
+
+  const lgaCounts = {
+    Mbaitoli: 0,
+    Ikeduru: 0
+  };
+
+  allReports.forEach(report => {
+    if (Object.prototype.hasOwnProperty.call(lgaCounts, report.lga)) {
+      lgaCounts[report.lga]++;
+    }
+  });
+
+  const maxLga = Math.max(1, ...Object.values(lgaCounts));
+
+  $("lgaChart").innerHTML =
+    makeBar("Mbaitoli", lgaCounts.Mbaitoli, maxLga) +
+    makeBar("Ikeduru", lgaCounts.Ikeduru, maxLga);
+
+  const categoryCounts = {};
+
+  allReports.forEach(report => {
+    const category = report.category || "Unspecified";
+    categoryCounts[category] = (categoryCounts[category] || 0) + 1;
+  });
+
+  const categoryEntries = Object.entries(categoryCounts)
+    .sort((a, b) => b[1] - a[1]);
+
+  const maxCategory = Math.max(
+    1,
+    ...categoryEntries.map(item => item[1])
+  );
+
+  $("categoryChart").innerHTML = categoryEntries.length
+    ? categoryEntries.map(([category, count]) =>
+        makeBar(category, count, maxCategory)
+      ).join("")
+    : '<p class="message">No category records available.</p>';
+}
+
+function renderReports() {
+  const search = $("searchInput").value.toLowerCase().trim();
+  const statusFilter = $("statusFilter").value;
+  const lgaFilter = $("lgaFilter").value;
+
+  const filtered = allReports.filter(report => {
+    const pollingUnit = (report.polling_unit || "").toLowerCase();
+    const category = (report.category || "").toLowerCase();
+
+    const matchesSearch =
+      pollingUnit.includes(search) || category.includes(search);
+
+    const matchesStatus =
+      !statusFilter || getStatus(report) === statusFilter;
+
+    const matchesLga =
+      !lgaFilter || report.lga === lgaFilter;
+
+    return matchesSearch && matchesStatus && matchesLga;
+  });
+
+  if (!filtered.length) {
+    $("reportsTable").innerHTML =
+      '<tr><td colspan="5" class="message">No matching reports found.</td></tr>';
+    return;
+  }
+
+  $("reportsTable").innerHTML = filtered.slice(0, 100).map(report => {
+    const status = getStatus(report);
+
+    return `
+      <tr>
+        <td>${escapeHTML(report.report_date || "—")}</td>
+        <td>${escapeHTML(report.lga || "—")}</td>
+        <td>${escapeHTML(report.polling_unit || "—")}</td>
+        <td>${escapeHTML(report.category || "—")}</td>
+        <td>
+          <span class="status ${escapeHTML(status)}">
+            ${escapeHTML(status.replace("_", " "))}
+          </span>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+async function loadReports() {
+  showMessage("Loading election reports...");
+
+  const { data, error } = await supabaseClient
+    .from("election_reports")
+    .select(`
+      id,
+      lga,
+      polling_unit,
+      report_date,
+      category,
+      verification_status
+    `)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error(error);
+    showMessage("Unable to load reports: " + error.message);
+    return;
+  }
+
+  allReports = data || [];
+
+  updateSummary();
+  renderReports();
+  showMessage("Last updated: " + new Date().toLocaleString());
+}
+
+async function checkAdmin() {
+  const { data: sessionData, error: sessionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionError || !sessionData.session) {
+    window.location.href = "admin.html";
+    return;
+  }
+
+  const user = sessionData.session.user;
+
+  const { data: adminRecord, error: adminError } =
+    await supabaseClient
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+  if (adminError || !adminRecord) {
+    alert("Access denied. Administrator permission is required.");
+    await supabaseClient.auth.signOut();
+    window.location.href = "admin.html";
+    return;
+  }
+
+  await loadReports();
+}
+
+$("searchInput").addEventListener("input", renderReports);
+$("statusFilter").addEventListener("change", renderReports);
+$("lgaFilter").addEventListener("change", renderReports);
+
+$("logoutBtn").addEventListener("click", async () => {
+  await supabaseClient.auth.signOut();
+  window.location.href = "admin.html";
+});
+
+checkAdmin();
+</script>
+
+</body>
+</html>
