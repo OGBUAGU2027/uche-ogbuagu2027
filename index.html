@@ -87,6 +87,22 @@ body {
   color: #c99a22;
 }
 
+/* ADMIN LOGIN LINK */
+
+.admin-link {
+  background: #c99a22;
+  color: #071b3b !important;
+  padding: 10px 13px;
+  border-radius: 5px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.admin-link:hover {
+  background: #071b3b;
+  color: white !important;
+}
+
 .monitor-dropdown {
   position: relative;
 }
@@ -202,13 +218,8 @@ body {
 }
 
 @keyframes welcomeMove {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-100%);
-  }
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -525,6 +536,10 @@ footer p {
   font-size: 13px;
 }
 
+.footer-links a:hover {
+  color: #f2c14e;
+}
+
 /* MOBILE RESPONSIVENESS */
 
 @media(max-width: 1000px) {
@@ -553,6 +568,11 @@ footer p {
   .main-nav > a {
     padding: 13px 10px;
     border-bottom: 1px solid #eeeeee;
+  }
+
+  .main-nav > .admin-link {
+    margin: 10px 0;
+    text-align: center;
   }
 
   .monitor-dropdown {
@@ -711,6 +731,12 @@ footer p {
         </div>
 
       </div>
+
+      <!-- ADMIN LOGIN -->
+
+      <a href="admin.html" class="admin-link">
+        Admin Login
+      </a>
 
     </nav>
 
@@ -1154,6 +1180,7 @@ footer p {
     <a href="agenda.html">Agenda</a>
     <a href="news.html">News</a>
     <a href="monitoring.html">Monitoring</a>
+    <a href="admin.html">Admin Login</a>
 
   </div>
 
