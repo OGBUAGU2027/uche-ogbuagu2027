@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Announcements | Uche Ogbuagu 2027</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f6fa;
+  color: #17243a;
+}
+
+header {
+  background: #071a35;
+  color: white;
+  padding: 16px 5%;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.logo h2 {
+  color: #e5b94c;
+  font-size: 21px;
+}
+
+.logo p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+nav {
+  background: #102b50;
+  padding: 14px 5%;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: #e5b94c;
+}
+
+.ticker {
+  background: #e5b94c;
+  color: #071a35;
+  overflow: hidden;
+  padding: 11px 0;
+  white-space: nowrap;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.ticker span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: moveText 25s linear infinite;
+}
+
+@keyframes moveText {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+.hero {
+  background: linear-gradient(120deg, #071a35, #173c69);
+  color: white;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.7;
+  font-size: 14px;
+  color: #e0e7f1;
+}
+
+.container {
+  max-width: 1150px;
+  margin: 30px auto;
+  padding: 0 15px;
+}
+
+.intro {
+  background: white;
+  padding: 22px;
+  border-radius: 9px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px #0000000c;
+}
+
+.intro h2 {
+  color: #071a35;
+  margin-bottom: 9px;
+}
+
+.intro p {
+  color: #667085;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.controls input,
+.controls select {
+  padding: 12px;
+  border: 1px solid #d5dce6;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+}
+
+.controls input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.controls select {
+  min-width: 180px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px #0000000c;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-top {
+  height: 6px;
+  background: #d9a92e;
+}
+
+.card-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.category {
+  display: inline-block;
+  align-self: flex-start;
+  background: #fff2cc;
+  color: #805b00;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  color: #071a35;
+  font-size: 18px;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.card .date {
+  color: #8a94a5;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.card .preview {
+  color: #667085;
+  font-size: 14px;
+  line-height: 1.7;
+  flex: 1;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.read-btn {
+  margin-top: 18px;
+  padding: 11px 15px;
+  border: none;
+  border-radius: 5px;
+  background: #071a35;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.read-btn:hover {
+  background: #d9a92e;
+  color: #071a35;
+}
+
+.empty {
+  text-align: center;
+  padding: 45px 20px;
+  background: white;
+  border-radius: 9px;
+  color: #667085;
+  grid-column: 1 / -1;
+  line-height: 1.7;
+}
+
+.status-message {
+  background: white;
+  padding: 20px;
+  text-align: center;
+  color: #667085;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+.pagination button {
+  padding: 10px 16px;
+  border: 1px solid #d5dce6;
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  padding: 10px;
+  font-size: 13px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0009;
+  z-index: 1000;
+  padding: 20px;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 750px;
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  position: relative;
+  margin: auto;
+}
+
+.close {
+  position: absolute;
+  right: 17px;
+  top: 12px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #667085;
+}
+
+.modal-content h2 {
+  color: #071a35;
+  margin: 15px 35px 12px 0;
+  line-height: 1.4;
+}
+
+.modal-date {
+  font-size: 12px;
+  color: #8a94a5;
+  margin-bottom: 20px;
+}
+
+.modal-body {
+  color: #475467;
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  background: #071a35;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 50px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+footer a {
+  color: #e5b94c;
+  text-decoration: none;
+}
+
+@media(max-width:600px) {
+  .hero h1 {
+    font-size: 25px;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .controls input,
+  .controls select {
+    width: 100%;
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <h2>UCHE OGBUAGU 2027</h2>
+      <p>Mbaitoli/Ikeduru Federal Constituency, Imo State</p>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="biography.html">Biography</a>
+  <a href="agenda.html">Agenda</a>
+  <a href="constituency.html">Constituency</a>
+  <a href="news.html">News</a>
+  <a href="announcements.html">Announcements</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+  <a href="monitoring.html">Election Monitoring</a>
+</nav>
+
+<div class="ticker">
+  <span>
+    WELCOME TO THE UCHE OGBUAGU 2027 INFORMATION PLATFORM —
+    MBAITOLI/IKEDURU FEDERAL CONSTITUENCY, IMO STATE.
+  </span>
+</div>
+
+<section class="hero">
+  <h1>Official Announcements</h1>
+  <p>
+    Stay informed with announcements, public notices,
+    political updates and important information published
+    on the Uche Ogbuagu 2027 Information Platform.
+  </p>
+</section>
+
+<main class="container">
+
+  <section class="intro">
+    <h2>Latest Announcements</h2>
+    <p>
+      This page displays announcements published by the
+      platform administrators. Information is displayed
+      according to its publication status in the database.
+    </p>
+  </section>
+
+  <div class="controls">
+    <input
+      type="search"
+      id="search"
+      placeholder="Search announcements..."
+    >
+
+    <select id="categoryFilter">
+      <option value="all">All Categories</option>
+      <option value="General">General</option>
+      <option value="Political Update">Political Update</option>
+      <option value="Community News">Community News</option>
+      <option value="Press Release">Press Release</option>
+      <option value="Public Notice">Public Notice</option>
+      <option value="Event">Event</option>
+      <option value="Election Information">Election Information</option>
+    </select>
+  </div>
+
+  <div id="statusMessage" class="status-message">
+    Loading announcements...
+  </div>
+
+  <section class="grid" id="announcementGrid"></section>
+
+  <div class="pagination" id="pagination"></div>
+
+</main>
+
+<div class="modal" id="announcementModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeAnnouncement()" aria-label="Close">
+      &times;
+    </button>
+
+    <span class="category" id="modalCategory"></span>
+    <h2 id="modalTitle"></h2>
+    <p class="modal-date" id="modalDate"></p>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<footer>
+  UCHE OGBUAGU 2027 INFORMATION PLATFORM<br>
+  Mbaitoli/Ikeduru Federal Constituency, Imo State<br><br>
+  <a href="index.html">Return to Homepage</a>
+</footer>
+
+<script>
+const SUPABASE_URL =
+  "https://fepbrjynpzeidfwbsxwj.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_sofjQRQaHBGuNzoiOcc18w_fomj3-6e";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let allAnnouncements = [];
+let currentPage = 1;
+const perPage = 9;
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function formatDate(value) {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Date unavailable";
+  }
+
+  return date.toLocaleDateString("en-NG", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+}
+
+async function loadAnnouncements() {
+  const status = document.getElementById("statusMessage");
+  const grid = document.getElementById("announcementGrid");
+
+  status.style.display = "block";
+  status.textContent = "Loading announcements...";
+  grid.innerHTML = "";
+  document.getElementById("pagination").innerHTML = "";
+
+  try {
+    const { data, error } = await db
+      .from("announcements")
+      .select("id, title, category, content, created_at")
+      .eq("status", "published")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    allAnnouncements = data || [];
+    currentPage = 1;
+
+    status.style.display = "none";
+    renderAnnouncements();
+
+  } catch (error) {
+    console.error(error);
+    status.textContent =
+      "Unable to load announcements at this time. Please refresh the page.";
+  }
+}
+
+function getFilteredAnnouncements() {
+  const search = document.getElementById("search")
+    .value.trim().toLowerCase();
+
+  const category = document.getElementById("categoryFilter").value;
+
+  return allAnnouncements.filter(item => {
+    const matchesSearch =
+      (item.title || "").toLowerCase().includes(search) ||
+      (item.content || "").toLowerCase().includes(search) ||
+      (item.category || "").toLowerCase().includes(search);
+
+    const matchesCategory =
+      category === "all" || item.category === category;
+
+    return matchesSearch && matchesCategory;
+  });
+}
+
+function renderAnnouncements() {
+  const grid = document.getElementById("announcementGrid");
+  const status = document.getElementById("statusMessage");
+  const pagination = document.getElementById("pagination");
+
+  const filtered = getFilteredAnnouncements();
+
+  const totalPages = Math.ceil(filtered.length / perPage) || 1;
+
+  if (currentPage > totalPages) currentPage = totalPages;
+
+  const start = (currentPage - 1) * perPage;
+  const visible = filtered.slice(start, start + perPage);
+
+  if (!visible.length) {
+    grid.innerHTML = "";
+    status.style.display = "block";
+    status.textContent = allAnnouncements.length
+      ? "No announcements match your search."
+      : "There are currently no published announcements.";
+    pagination.innerHTML = "";
+    return;
+  }
+
+  status.style.display = "none";
+
+  grid.innerHTML = visible.map(item => `
+    <article class="card">
+      <div class="card-top"></div>
+
+      <div class="card-content">
+        <span class="category">
+          ${escapeHTML(item.category)}
+        </span>
+
+        <h3>${escapeHTML(item.title)}</h3>
+
+        <p class="date">
+          Published: ${escapeHTML(formatDate(item.created_at))}
+        </p>
+
+        <p class="preview">
+          ${escapeHTML(item.content.length > 180
+            ? item.content.slice(0, 180) + "..."
+            : item.content)}
+        </p>
+
+        <button
+          class="read-btn"
+          data-announcement-id="${escapeHTML(item.id)}"
+        >
+          Read Full Announcement →
+        </button>
+      </div>
+    </article>
+  `).join("");
+
+  grid.querySelectorAll("[data-announcement-id]").forEach(button => {
+    button.addEventListener("click", () => {
+      openAnnouncement(button.dataset.announcementId);
+    });
+  });
+
+  pagination.innerHTML = `
+    <button id="previousPage" ${currentPage === 1 ? "disabled" : ""}>
+      Previous
+    </button>
+    <span>Page ${currentPage} of ${totalPages}</span>
+    <button id="nextPage" ${currentPage === totalPages ? "disabled" : ""}>
+      Next
+    </button>
+  `;
+
+  document.getElementById("previousPage").onclick = () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderAnnouncements();
+      scrollToAnnouncements();
+    }
+  };
+
+  document.getElementById("nextPage").onclick = () => {
+    if (currentPage < totalPages) {
+      currentPage++;
+      renderAnnouncements();
+      scrollToAnnouncements();
+    }
+  };
+}
+
+function scrollToAnnouncements() {
+  document.querySelector(".intro").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function openAnnouncement(id) {
+  const item = allAnnouncements.find(a => a.id === id);
+
+  if (!item) return;
+
+  document.getElementById("modalCategory").textContent =
+    item.category || "General";
+
+  document.getElementById("modalTitle").textContent =
+    item.title || "";
+
+  document.getElementById("modalDate").textContent =
+    "Published: " + formatDate(item.created_at);
+
+  document.getElementById("modalBody").textContent =
+    item.content || "";
+
+  document.getElementById("announcementModal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeAnnouncement() {
+  document.getElementById("announcementModal").classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("search").addEventListener("input", () => {
+  currentPage = 1;
+  renderAnnouncements();
+});
+
+document.getElementById("categoryFilter").addEventListener("change", () => {
+  currentPage = 1;
+  renderAnnouncements();
+});
+
+document.getElementById("announcementModal").addEventListener("click", event => {
+  if (event.target.id === "announcementModal") {
+    closeAnnouncement();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeAnnouncement();
+});
+
+loadAnnouncements();
+</script>
+
+</body>
+</html>
