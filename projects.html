@@ -1,0 +1,840 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects & Development Tracker | Uche Ogbuagu 2027</title>
+
+<style>
+:root {
+    --navy: #071b36;
+    --navy2: #102c50;
+    --gold: #d9aa38;
+    --white: #ffffff;
+    --light: #f4f6fa;
+    --text: #263448;
+    --muted: #69778a;
+    --border: #e1e6ed;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 12px rgba(0,0,0,.2);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+    color: var(--gold);
+    white-space: nowrap;
+}
+
+.logo span {
+    display: block;
+    font-size: 10px;
+    color: white;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.nav-links a,
+.dropdown-btn {
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.nav-links a:hover,
+.dropdown-btn:hover {
+    color: var(--gold);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 28px;
+    left: 0;
+    min-width: 190px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.2);
+    overflow: hidden;
+}
+
+.dropdown-content a {
+    display: block;
+    color: var(--navy);
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-content a:hover {
+    background: #f5f5f5;
+    color: var(--navy);
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.welcome-bar {
+    display: flex;
+    overflow: hidden;
+    background: var(--gold);
+    color: var(--navy);
+    align-items: center;
+    min-height: 38px;
+}
+
+.welcome-label {
+    background: var(--navy);
+    color: white;
+    padding: 9px 15px;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 2;
+}
+
+.ticker {
+    overflow: hidden;
+    flex: 1;
+    white-space: nowrap;
+}
+
+.ticker span {
+    display: inline-block;
+    padding-left: 100%;
+    font-size: 12px;
+    font-weight: bold;
+    animation: moveTicker 28s linear infinite;
+}
+
+@keyframes moveTicker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+
+.hero {
+    background: linear-gradient(120deg, var(--navy), var(--navy2));
+    color: white;
+    padding: 75px 5%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    color: #e3e9f2;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 5%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: 27px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.notice {
+    background: #fff7e5;
+    border-left: 5px solid var(--gold);
+    padding: 16px;
+    margin-bottom: 30px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px 15px;
+    text-align: center;
+    border-radius: 9px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.05);
+}
+
+.stat-card h3 {
+    font-size: 27px;
+    color: var(--navy);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.controls input,
+.controls select {
+    flex: 1;
+    min-width: 200px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+    outline: none;
+}
+
+.controls input:focus,
+.controls select:focus {
+    border-color: var(--gold);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,.06);
+    border: 1px solid var(--border);
+}
+
+.project-top {
+    height: 8px;
+    background: var(--gold);
+}
+
+.project-body {
+    padding: 21px;
+}
+
+.project-category {
+    color: #9a7218;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.project-body h3 {
+    color: var(--navy);
+    font-size: 19px;
+    margin: 9px 0;
+}
+
+.project-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+.project-info {
+    border-top: 1px solid #eee;
+    padding-top: 13px;
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+.project-info p {
+    margin-bottom: 6px;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.proposed {
+    background: #fff1cf;
+    color: #8b6200;
+}
+
+.ongoing {
+    background: #dcecff;
+    color: #14559a;
+}
+
+.completed {
+    background: #dff5e6;
+    color: #18743b;
+}
+
+.sample-label {
+    display: block;
+    margin-top: 12px;
+    font-size: 10px;
+    color: #a33b32;
+    font-weight: bold;
+}
+
+.no-results {
+    display: none;
+    background: white;
+    padding: 35px;
+    text-align: center;
+    border-radius: 8px;
+    color: var(--muted);
+}
+
+.how-section {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-top: 40px;
+}
+
+.how-section h2 {
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.how-section p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 30px 5%;
+    margin-top: 40px;
+}
+
+footer strong {
+    color: var(--gold);
+}
+
+footer p {
+    font-size: 12px;
+    margin-top: 7px;
+    color: #d2d9e3;
+}
+
+@media(max-width: 950px) {
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a,
+    .dropdown-btn {
+        font-size: 11px;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding-top: 10px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links > a,
+    .dropdown {
+        width: 100%;
+        padding: 11px 0;
+        border-top: 1px solid rgba(255,255,255,.12);
+    }
+
+    .dropdown-content {
+        position: static;
+        width: 100%;
+        margin-top: 10px;
+        box-shadow: none;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: none;
+    }
+
+    .dropdown.open .dropdown-content {
+        display: block;
+    }
+
+    .hero {
+        padding: 55px 6%;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 35px 5%;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .ticker span {
+        animation: none;
+        padding-left: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            UCHE OGBUAGU 2027
+            <span>MBAITOLI / IKEDURU</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="biography.html">Biography</a>
+            <a href="agenda.html">Agenda</a>
+            <a href="constituency.html">Constituency</a>
+            <a href="projects.html">Projects</a>
+            <a href="news.html">News</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="press.html">Press</a>
+            <a href="videos.html">Videos</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+
+            <div class="dropdown" id="monitorDropdown">
+                <button class="dropdown-btn" type="button" aria-expanded="false">
+                    Election Monitoring ▾
+                </button>
+                <div class="dropdown-content">
+                    <a href="monitoring.html">Monitoring Centre</a>
+                    <a href="observer-register.html">Observer Registration</a>
+                    <a href="observer-login.html">Observer Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="welcome-bar">
+    <div class="welcome-label">WELCOME</div>
+    <div class="ticker">
+        <span>
+            WELCOME TO THE UCHE OGBUAGU 2027 INFORMATION PLATFORM —
+            MBAITOLI/IKEDURU FEDERAL CONSTITUENCY, IMO STATE.
+        </span>
+    </div>
+</div>
+
+<section class="hero">
+    <h1>Projects & <span>Development Tracker</span></h1>
+    <p>
+        Follow publicly documented constituency development proposals,
+        project updates and verified information for Mbaitoli/Ikeduru
+        Federal Constituency.
+    </p>
+</section>
+
+<main class="container">
+
+    <div class="notice">
+        <strong>Transparency notice:</strong>
+        The entries currently displayed on this page are sample records
+        for demonstrating the website. They are not evidence of approved,
+        funded, ongoing or completed projects. Replace them with verified
+        information and supporting documentation before publication.
+    </div>
+
+    <div class="section-heading">
+        <h2>Development Project Tracker</h2>
+        <p>Search and filter project records by name, location, category or status.</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3 id="totalCount">3</h3>
+            <p>Sample Records</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>2</h3>
+            <p>LGAs Covered</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>0</h3>
+            <p>Verified Updates</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>—</h3>
+            <p>Last Verification</p>
+        </div>
+    </div>
+
+    <div class="controls">
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search project or location..."
+            aria-label="Search projects"
+        >
+
+        <select id="statusFilter" aria-label="Filter by status">
+            <option value="all">All Statuses</option>
+            <option value="proposed">Proposed</option>
+            <option value="ongoing">Ongoing</option>
+            <option value="completed">Completed</option>
+        </select>
+
+        <select id="categoryFilter" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+            <option value="roads">Roads & Infrastructure</option>
+            <option value="education">Education</option>
+            <option value="health">Healthcare</option>
+            <option value="water">Water Supply</option>
+        </select>
+
+        <select id="lgaFilter" aria-label="Filter by LGA">
+            <option value="all">Both LGAs</option>
+            <option value="mbaitoli">Mbaitoli</option>
+            <option value="ikeduru">Ikeduru</option>
+        </select>
+    </div>
+
+    <div class="project-grid" id="projectGrid">
+
+        <!-- SAMPLE PROJECT 1 -->
+        <article class="project-card"
+            data-status="proposed"
+            data-category="roads"
+            data-lga="mbaitoli">
+
+            <div class="project-top"></div>
+
+            <div class="project-body">
+                <span class="project-category">Roads & Infrastructure</span>
+
+                <h3>Community Road Improvement</h3>
+
+                <p class="project-description">
+                    Sample record for a proposed road improvement project.
+                    Add the actual road name, location, budget and supporting
+                    documents when verified.
+                </p>
+
+                <span class="status proposed">PROPOSED</span>
+
+                <div class="project-info">
+                    <p><strong>LGA:</strong> Mbaitoli</p>
+                    <p><strong>Community:</strong> To be confirmed</p>
+                    <p><strong>Budget:</strong> Not supplied</p>
+                    <p><strong>Update:</strong> No verified update</p>
+                </div>
+
+                <span class="sample-label">SAMPLE RECORD — NOT VERIFIED</span>
+            </div>
+        </article>
+
+        <!-- SAMPLE PROJECT 2 -->
+        <article class="project-card"
+            data-status="ongoing"
+            data-category="education"
+            data-lga="ikeduru">
+
+            <div class="project-top"></div>
+
+            <div class="project-body">
+                <span class="project-category">Education</span>
+
+                <h3>School Facilities Improvement</h3>
+
+                <p class="project-description">
+                    Sample record for a school facilities improvement
+                    proposal. Replace this entry with verified project
+                    details before publishing.
+                </p>
+
+                <span class="status ongoing">ONGOING — SAMPLE ONLY</span>
+
+                <div class="project-info">
+                    <p><strong>LGA:</strong> Ikeduru</p>
+                    <p><strong>School:</strong> To be confirmed</p>
+                    <p><strong>Budget:</strong> Not supplied</p>
+                    <p><strong>Update:</strong> No verified update</p>
+                </div>
+
+                <span class="sample-label">SAMPLE RECORD — NOT VERIFIED</span>
+            </div>
+        </article>
+
+        <!-- SAMPLE PROJECT 3 -->
+        <article class="project-card"
+            data-status="completed"
+            data-category="health"
+            data-lga="mbaitoli">
+
+            <div class="project-top"></div>
+
+            <div class="project-body">
+                <span class="project-category">Healthcare</span>
+
+                <h3>Primary Healthcare Support</h3>
+
+                <p class="project-description">
+                    Sample record for a healthcare support project.
+                    No facility or completion information has been
+                    verified for this example.
+                </p>
+
+                <span class="status completed">COMPLETED — SAMPLE ONLY</span>
+
+                <div class="project-info">
+                    <p><strong>LGA:</strong> Mbaitoli</p>
+                    <p><strong>Facility:</strong> To be confirmed</p>
+                    <p><strong>Budget:</strong> Not supplied</p>
+                    <p><strong>Update:</strong> No verified update</p>
+                </div>
+
+                <span class="sample-label">SAMPLE RECORD — NOT VERIFIED</span>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        <h3>No matching projects found.</h3>
+        <p>Try another search term or change your filters.</p>
+    </div>
+
+    <section class="how-section">
+        <h2>How Project Information Is Verified</h2>
+
+        <p>
+            Project records should be supported by reliable evidence,
+            such as official government announcements, budget documents,
+            procurement records, site inspection reports or other
+            verifiable public records.
+        </p>
+
+        <br>
+
+        <p>
+            Each published record should identify the project location,
+            responsible agency, funding information where available,
+            implementation status, update date and supporting evidence.
+        </p>
+
+        <br>
+
+        <p>
+            This website is an independent information platform and is
+            not an official government project database or INEC website.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <strong>UCHE OGBUAGU 2027</strong>
+    <p>Mbaitoli / Ikeduru Federal Constituency, Imo State, Nigeria.</p>
+    <p>Projects & Development Tracker</p>
+    <p>© 2026 Uche Ogbuagu 2027 Information Platform.</p>
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+const monitorDropdown = document.getElementById("monitorDropdown");
+const dropdownButton = monitorDropdown.querySelector(".dropdown-btn");
+
+menuToggle.addEventListener("click", function () {
+    navLinks.classList.toggle("active");
+
+    const expanded = navLinks.classList.contains("active");
+    menuToggle.setAttribute("aria-expanded", expanded);
+    menuToggle.textContent = expanded ? "✕" : "☰";
+});
+
+dropdownButton.addEventListener("click", function () {
+    if (window.innerWidth <= 700) {
+        monitorDropdown.classList.toggle("open");
+
+        dropdownButton.setAttribute(
+            "aria-expanded",
+            monitorDropdown.classList.contains("open")
+        );
+    }
+});
+
+const searchInput = document.getElementById("searchInput");
+const statusFilter = document.getElementById("statusFilter");
+const categoryFilter = document.getElementById("categoryFilter");
+const lgaFilter = document.getElementById("lgaFilter");
+const projectCards = document.querySelectorAll(".project-card");
+const noResults = document.getElementById("noResults");
+
+function filterProjects() {
+    const searchText = searchInput.value.toLowerCase().trim();
+    const selectedStatus = statusFilter.value;
+    const selectedCategory = categoryFilter.value;
+    const selectedLga = lgaFilter.value;
+
+    let visibleCount = 0;
+
+    projectCards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+
+        const matchesSearch = text.includes(searchText);
+        const matchesStatus =
+            selectedStatus === "all" ||
+            card.dataset.status === selectedStatus;
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            card.dataset.category === selectedCategory;
+
+        const matchesLga =
+            selectedLga === "all" ||
+            card.dataset.lga === selectedLga;
+
+        const visible =
+            matchesSearch &&
+            matchesStatus &&
+            matchesCategory &&
+            matchesLga;
+
+        card.style.display = visible ? "block" : "none";
+
+        if (visible) visibleCount++;
+    });
+
+    noResults.style.display =
+        visibleCount === 0 ? "block" : "none";
+}
+
+searchInput.addEventListener("input", filterProjects);
+statusFilter.addEventListener("change", filterProjects);
+categoryFilter.addEventListener("change", filterProjects);
+lgaFilter.addEventListener("change", filterProjects);
+</script>
+
+</body>
+</html>
