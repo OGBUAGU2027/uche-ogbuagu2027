@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Observer Details | Uche Ogbuagu 2027</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --navy:#071b35;
+  --gold:#d6aa43;
+  --light:#f3f5f8;
+  --text:#263449;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:var(--text);
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:18px 5%;
+  border-bottom:4px solid var(--gold);
+}
+.header-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+header h2 {margin:0;color:var(--gold)}
+header p {margin:7px 0 0;font-size:13px}
+nav {background:#102b4b;padding:12px 5%}
+nav a {color:white;text-decoration:none;margin-right:18px;font-size:14px}
+.ticker {
+  background:var(--gold);
+  color:var(--navy);
+  overflow:hidden;
+  white-space:nowrap;
+  padding:10px;
+  font-weight:bold;
+}
+.ticker span {
+  display:inline-block;
+  padding-left:100%;
+  animation:move 25s linear infinite;
+}
+@keyframes move {to {transform:translateX(-100%)}}
+.container {max-width:1100px;margin:30px auto;padding:0 16px}
+.card {
+  background:white;
+  padding:22px;
+  border-radius:9px;
+  box-shadow:0 3px 12px #0000000d;
+  margin-bottom:20px;
+}
+h1,h2 {color:var(--navy)}
+.header-actions {display:flex;gap:9px;flex-wrap:wrap}
+button {
+  padding:12px 17px;
+  border:0;
+  border-radius:5px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.primary {background:var(--navy);color:white}
+.approve {background:#187844;color:white}
+.reject {background:#b33a3a;color:white}
+.gold {background:var(--gold);color:var(--navy)}
+button:disabled {opacity:.55;cursor:not-allowed}
+.profile-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.item {
+  border-bottom:1px solid #e5e8ed;
+  padding:12px 0;
+  overflow-wrap:anywhere;
+}
+.item strong {
+  display:block;
+  font-size:12px;
+  color:#68778a;
+  margin-bottom:6px;
+}
+.item span {font-size:15px}
+.status {
+  display:inline-block;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+.pending {background:#fff0c8;color:#805800}
+.approved {background:#e3f5e9;color:#176534}
+.rejected {background:#fde8e8;color:#a22222}
+textarea {
+  width:100%;
+  min-height:100px;
+  padding:12px;
+  border:1px solid #ccd3dc;
+  border-radius:6px;
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  resize:vertical;
+}
+.table-wrap {overflow-x:auto}
+table {width:100%;border-collapse:collapse;min-width:650px}
+th,td {
+  padding:12px;
+  border-bottom:1px solid #e6e9ef;
+  text-align:left;
+  vertical-align:top;
+  font-size:13px;
+}
+th {background:#f0f3f7;color:var(--navy)}
+.message {
+  display:none;
+  padding:13px;
+  margin:14px 0;
+  border-radius:6px;
+  line-height:1.5;
+}
+.message.error {display:block;background:#fde8e8;color:#a22222}
+.message.success {display:block;background:#e3f5e9;color:#176534}
+.empty {text-align:center;color:#68778a;padding:25px}
+.muted {color:#68778a;font-size:13px}
+#content {display:none}
+footer {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:22px;
+  margin-top:40px;
+  font-size:13px;
+}
+@media(max-width:650px) {
+  .profile-grid {grid-template-columns:1fr}
+  .header-row {align-items:flex-start}
+  .card {padding:16px}
+  nav a {display:inline-block;margin:5px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-row">
+    <div>
+      <h2>UCHE OGBUAGU 2027</h2>
+      <p>Administrator — Observer Profile Review</p>
+    </div>
+    <button class="reject" id="logoutBtn">LOGOUT</button>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="admin.html">Admin Dashboard</a>
+  <a href="monitoring.html">Monitoring Centre</a>
+</nav>
+
+<div class="ticker">
+<span>WELCOME TO THE UCHE OGBUAGU 2027 INFORMATION PLATFORM — MBAITOLI/IKEDURU FEDERAL CONSTITUENCY, IMO STATE.</span>
+</div>
+
+<div class="container">
+
+  <div id="loading" class="card">
+    Checking administrator access...
+  </div>
+
+  <div id="content">
+
+    <div class="card">
+      <h1>Observer Details</h1>
+      <p class="muted">Review the observer's registration information and submitted reports.</p>
+      <div id="mainMessage" class="message"></div>
+
+      <div class="header-actions">
+        <button class="primary" onclick="location.href='admin.html'">
+          BACK TO ADMIN DASHBOARD
+        </button>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Personal Information</h2>
+
+      <div class="profile-grid">
+        <div class="item"><strong>Full Name</strong><span id="fullName">—</span></div>
+        <div class="item"><strong>Email Address</strong><span id="email">—</span></div>
+        <div class="item"><strong>Phone Number</strong><span id="phone">—</span></div>
+        <div class="item"><strong>Date of Birth</strong><span id="dob">—</span></div>
+        <div class="item"><strong>Local Government Area</strong><span id="lga">—</span></div>
+        <div class="item"><strong>Ward</strong><span id="ward">—</span></div>
+        <div class="item"><strong>Community</strong><span id="community">—</span></div>
+        <div class="item"><strong>Preferred Polling Unit</strong><span id="pollingUnit">—</span></div>
+        <div class="item"><strong>Registration Date</strong><span id="createdAt">—</span></div>
+        <div class="item"><strong>Application Status</strong><span id="status">—</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Previous Experience</h2>
+      <p id="experience">Not provided</p>
+
+      <h2>Reason for Applying</h2>
+      <p id="reason">Not provided</p>
+    </section>
+
+    <section class="card">
+      <h2>Administrator Review</h2>
+
+      <label for="adminNotes"><strong>Administrator Notes</strong></label>
+      <textarea id="adminNotes" maxlength="3000"
+      placeholder="Enter review notes or feedback about this application"></textarea>
+
+      <div class="header-actions" style="margin-top:15px">
+        <button class="approve" id="approveBtn">APPROVE APPLICATION</button>
+        <button class="reject" id="rejectBtn">REJECT APPLICATION</button>
+        <button class="gold" id="pendingBtn">SET AS PENDING</button>
+      </div>
+
+      <p class="muted">
+        Changes are saved to the observer's Supabase profile.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Observer Election Reports</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Time</th>
+              <th>LGA</th>
+              <th>Polling Unit</th>
+              <th>Category</th>
+              <th>Details</th>
+              <th>Evidence Reference</th>
+            </tr>
+          </thead>
+          <tbody id="reportsTable">
+            <tr><td colspan="7" class="empty">Loading reports...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<footer>
+  &copy; 2027 Uche Ogbuagu Information Platform. All Rights Reserved.
+</footer>
+
+<script>
+const SUPABASE_URL = "https://fepbrjynpzeidfwbsxwj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_sofjQRQaHBGuNzoiOcc18w_fomj3-6e";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const loading = document.getElementById("loading");
+const content = document.getElementById("content");
+const mainMessage = document.getElementById("mainMessage");
+
+let observer = null;
+let userId = null;
+let busy = false;
+
+function showMessage(text, type) {
+  mainMessage.textContent = text;
+  mainMessage.className = "message " + type;
+}
+
+function setText(id, value) {
+  document.getElementById(id).textContent =
+    value === null || value === undefined || value === ""
+      ? "Not provided"
+      : value;
+}
+
+function setButtonsDisabled(value) {
+  ["approveBtn", "rejectBtn", "pendingBtn"].forEach(id => {
+    document.getElementById(id).disabled = value;
+  });
+}
+
+async function logout() {
+  const {error} = await db.auth.signOut();
+
+  if (error) {
+    showMessage(error.message, "error");
+    return;
+  }
+
+  window.location.replace("admin.html");
+}
+
+document.getElementById("logoutBtn").addEventListener("click", logout);
+
+async function loadObserver() {
+  const params = new URLSearchParams(window.location.search);
+  userId = params.get("id");
+
+  if (!userId) {
+    throw new Error("No observer ID was provided. Return to the administrator dashboard.");
+  }
+
+  const {data, error} = await db
+    .from("observer_profiles")
+    .select("*")
+    .eq("user_id", userId)
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!data) throw new Error("Observer profile not found.");
+
+  observer = data;
+
+  setText("fullName", observer.full_name);
+  setText("email", observer.email);
+  setText("phone", observer.phone);
+  setText("dob", observer.date_of_birth);
+  setText("lga", observer.lga);
+  setText("ward", observer.ward);
+  setText("community", observer.community);
+  setText("pollingUnit", observer.preferred_polling_unit);
+  setText("experience", observer.previous_experience);
+  setText("reason", observer.reason);
+  setText("createdAt", observer.created_at
+    ? new Date(observer.created_at).toLocaleString()
+    : "Not provided");
+
+  const status = document.getElementById("status");
+  status.textContent = (observer.application_status || "pending").toUpperCase();
+  status.className = "status " + observer.application_status;
+
+  document.getElementById("adminNotes").value = observer.admin_notes || "";
+
+  await loadReports();
+}
+
+async function loadReports() {
+  const tbody = document.getElementById("reportsTable");
+
+  const {data, error} = await db
+    .from("election_reports")
+    .select("*")
+    .eq("user_id", userId)
+    .order("created_at", {ascending:false});
+
+  if (error) throw error;
+
+  tbody.replaceChildren();
+
+  if (!data || data.length === 0) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 7;
+    td.className = "empty";
+    td.textContent = "This observer has not submitted any reports.";
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    return;
+  }
+
+  data.forEach(report => {
+    const tr = document.createElement("tr");
+
+    const values = [
+      report.report_date,
+      report.report_time,
+      report.lga,
+      report.polling_unit,
+      report.category,
+      report.details,
+      report.evidence_reference
+    ];
+
+    values.forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = value || "—";
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+
+async function updateApplication(newStatus) {
+  if (busy || !observer) return;
+
+  const confirmed = confirm(
+    "Change " + observer.full_name +
+    "'s application status to " + newStatus.toUpperCase() + "?"
+  );
+
+  if (!confirmed) return;
+
+  busy = true;
+  setButtonsDisabled(true);
+  showMessage("Saving administrator decision...", "success");
+
+  try {
+    const notes = document.getElementById("adminNotes").value.trim();
+
+    const {data, error} = await db
+      .from("observer_profiles")
+      .update({
+        application_status: newStatus,
+        admin_notes: notes,
+        updated_at: new Date().toISOString()
+      })
+      .eq("user_id", userId)
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    observer = data;
+
+    const status = document.getElementById("status");
+    status.textContent = newStatus.toUpperCase();
+    status.className = "status " + newStatus;
+
+    showMessage(
+      "Application successfully updated to " + newStatus.toUpperCase() + ".",
+      "success"
+    );
+
+  } catch (error) {
+    showMessage("Update failed: " + error.message, "error");
+  } finally {
+    busy = false;
+    setButtonsDisabled(false);
+  }
+}
+
+document.getElementById("approveBtn").addEventListener("click", () => {
+  updateApplication("approved");
+});
+
+document.getElementById("rejectBtn").addEventListener("click", () => {
+  updateApplication("rejected");
+});
+
+document.getElementById("pendingBtn").addEventListener("click", () => {
+  updateApplication("pending");
+});
+
+async function initialize() {
+  try {
+    const {data, error} = await db.auth.getSession();
+    if (error) throw error;
+
+    if (!data.session) {
+      window.location.replace("admin.html");
+      return;
+    }
+
+    const user = data.session.user;
+
+    const {data: admin, error: adminError} = await db
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (adminError) throw adminError;
+
+    if (!admin) {
+      await db.auth.signOut();
+      window.location.replace("admin.html");
+      return;
+    }
+
+    await loadObserver();
+
+    loading.style.display = "none";
+    content.style.display = "block";
+
+  } catch (error) {
+    loading.textContent = error.message;
+  }
+}
+
+initialize();
+</script>
+
+</body>
+</html>
