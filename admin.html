@@ -9,424 +9,369 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
 }
 
-body {
-  background: #f3f5f9;
-  color: #17233c;
+:root{
+  --navy:#071b35;
+  --gold:#d5a638;
+  --light:#f3f5f9;
+  --white:#fff;
+  --text:#263548;
+  --muted:#738094;
 }
 
-header {
-  background: #071b3b;
-  color: white;
-  padding: 18px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+body{
+  background:var(--light);
+  color:var(--text);
 }
 
-.logo {
-  color: #f2c14e;
-  font-size: 20px;
-  font-weight: bold;
+.hidden{display:none!important}
+
+.login-page{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
 }
 
-header a {
-  color: white;
-  text-decoration: none;
-  margin-left: 15px;
-  font-size: 14px;
+.login-box{
+  width:100%;
+  max-width:420px;
+  background:white;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 5px 25px #00000012;
 }
 
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+.login-box h2{
+  color:var(--navy);
+  margin-bottom:8px;
 }
 
-#adminEmail {
-  font-size: 12px;
-  color: #f2c14e;
+.login-box p{
+  color:var(--muted);
+  margin-bottom:20px;
+  font-size:14px;
 }
 
-.layout {
-  display: flex;
-  min-height: calc(100vh - 65px);
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #d7dce5;
+  border-radius:7px;
+  margin:7px 0 15px;
+  font-size:14px;
 }
 
-.sidebar {
-  width: 240px;
-  background: #0b2853;
-  color: white;
-  padding: 25px 15px;
-  flex-shrink: 0;
+button{
+  border:none;
+  padding:11px 15px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
 }
 
-.sidebar h3 {
-  color: #f2c14e;
-  margin: 10px 12px 25px;
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
 }
 
-.sidebar button,
-.sidebar .sidebar-link {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 14px;
-  margin-bottom: 8px;
-  border: none;
-  background: transparent;
-  color: white;
-  cursor: pointer;
-  border-radius: 6px;
-  font-size: 14px;
-  text-decoration: none;
+.primary{
+  background:var(--navy);
+  color:white;
 }
 
-.sidebar button:hover,
-.sidebar button.active,
-.sidebar .sidebar-link:hover {
-  background: #c99a22;
-  color: #071b3b;
+.gold{
+  background:var(--gold);
+  color:var(--navy);
 }
 
-.sidebar .sidebar-link {
-  box-sizing: border-box;
+.success{
+  background:#16834b;
+  color:white;
 }
 
-main {
-  flex: 1;
-  padding: 30px;
-  min-width: 0;
+.danger{
+  background:#bd3030;
+  color:white;
 }
 
-.page-heading {
-  margin-bottom: 25px;
+.secondary{
+  background:#e9edf3;
+  color:var(--navy);
 }
 
-.page-heading h1 {
-  color: #071b3b;
-  margin-bottom: 8px;
+.login-box button{width:100%}
+
+#loginMessage{
+  margin-top:12px;
+  font-size:13px;
+  color:#bd3030;
 }
 
-.page-heading p {
-  color: #697386;
-  font-size: 14px;
+.layout{
+  display:flex;
+  min-height:100vh;
 }
 
-.connection {
-  background: #e8f5e9;
-  color: #176534;
-  border-left: 5px solid #198754;
-  padding: 13px 15px;
-  margin-bottom: 25px;
-  font-size: 13px;
-  line-height: 1.6;
+.sidebar{
+  width:255px;
+  background:var(--navy);
+  color:white;
+  padding:22px 15px;
+  position:fixed;
+  height:100vh;
+  overflow-y:auto;
+  z-index:100;
 }
 
-.connection.error {
-  background: #f8d7da;
-  color: #721c24;
-  border-color: #dc3545;
+.logo{
+  padding:10px;
+  margin-bottom:25px;
+  border-bottom:1px solid #ffffff25;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  margin-bottom: 30px;
+.logo h2{
+  color:white;
+  font-size:19px;
 }
 
-.stat-card {
-  background: white;
-  padding: 22px;
-  border-radius: 9px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+.logo span{color:var(--gold)}
+
+.logo p{
+  font-size:11px;
+  color:#c5d0df;
+  margin-top:6px;
 }
 
-.stat-card p {
-  color: #697386;
-  font-size: 13px;
-  margin-bottom: 12px;
+.sidebar-link{
+  display:block;
+  color:#dce5ef;
+  text-decoration:none;
+  padding:13px 12px;
+  border-radius:7px;
+  margin-bottom:6px;
+  font-size:14px;
+  cursor:pointer;
 }
 
-.stat-card h2 {
-  color: #071b3b;
-  font-size: 28px;
+.sidebar-link:hover,
+.sidebar-link.active{
+  background:var(--gold);
+  color:var(--navy);
 }
 
-.panel {
-  display: none;
-  background: white;
-  padding: 22px;
-  border-radius: 9px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
-  margin-bottom: 25px;
+.sidebar-label{
+  color:#8fa1b8;
+  font-size:11px;
+  text-transform:uppercase;
+  margin:20px 10px 8px;
+  letter-spacing:1px;
 }
 
-.panel.active {
-  display: block;
+.main{
+  margin-left:255px;
+  width:calc(100% - 255px);
+  padding:25px;
 }
 
-.panel h2 {
-  color: #071b3b;
-  margin-bottom: 18px;
+.topbar{
+  background:white;
+  padding:18px 22px;
+  border-radius:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:25px;
+  box-shadow:0 2px 10px #00000008;
 }
 
-.toolbar {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
+.topbar h2{
+  color:var(--navy);
+  font-size:21px;
 }
 
-.toolbar input,
-.toolbar select {
-  padding: 11px;
-  border: 1px solid #d4dbe5;
-  border-radius: 5px;
-  min-width: 180px;
+.topbar p{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:4px;
 }
 
-.table-wrapper {
-  overflow-x: auto;
+.top-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 700px;
+.status{
+  font-size:12px;
+  padding:7px 10px;
+  background:#e5f7ec;
+  color:#16834b;
+  border-radius:20px;
 }
 
-th, td {
-  padding: 14px 12px;
-  text-align: left;
-  border-bottom: 1px solid #e7ebf1;
-  font-size: 13px;
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:16px;
+  margin-bottom:25px;
 }
 
-th {
-  background: #f1f4f9;
-  color: #071b3b;
+.stat-card{
+  background:white;
+  padding:22px;
+  border-radius:10px;
+  box-shadow:0 2px 10px #00000008;
+  border-left:4px solid var(--gold);
 }
 
-.status {
-  display: inline-block;
-  padding: 6px 9px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: bold;
-  text-transform: capitalize;
+.stat-card p{
+  color:var(--muted);
+  font-size:13px;
 }
 
-.pending {
-  background: #fff3cd;
-  color: #856404;
+.stat-card h2{
+  color:var(--navy);
+  font-size:28px;
+  margin-top:10px;
 }
 
-.approved, .verified {
-  background: #d4edda;
-  color: #155724;
+.panel{
+  background:white;
+  padding:22px;
+  border-radius:10px;
+  margin-bottom:22px;
+  box-shadow:0 2px 10px #00000008;
 }
 
-.rejected, .flagged {
-  background: #f8d7da;
-  color: #721c24;
+.panel h3{
+  color:var(--navy);
+  margin-bottom:17px;
 }
 
-.under_review {
-  background: #dbeafe;
-  color: #174b83;
+.section{display:none}
+.section.active{display:block}
+
+.table-wrap{
+  overflow-x:auto;
+  width:100%;
 }
 
-.btn {
-  padding: 8px 11px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 12px;
-  margin: 2px;
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:750px;
 }
 
-.btn:disabled {
-  opacity: .5;
-  cursor: not-allowed;
+th,td{
+  padding:13px 12px;
+  text-align:left;
+  border-bottom:1px solid #e8ebf0;
+  font-size:13px;
+  vertical-align:top;
 }
 
-.btn-approve {
-  background: #198754;
-  color: white;
+th{
+  background:#f6f8fb;
+  color:var(--navy);
 }
 
-.btn-reject {
-  background: #dc3545;
-  color: white;
+td button{
+  margin:3px;
+  font-size:11px;
+  padding:8px 10px;
 }
 
-.btn-view {
-  background: #0b4a91;
-  color: white;
+.badge{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:15px;
+  font-size:11px;
+  font-weight:bold;
 }
 
-.btn-review {
-  background: #c99a22;
-  color: #071b3b;
+.pending{background:#fff3d7;color:#9a6b00}
+.approved,.verified{background:#dcf6e7;color:#13753e}
+.rejected,.flagged{background:#fde4e4;color:#a52222}
+.under_review{background:#e3edff;color:#2455a0}
+
+.filters{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
 }
 
-.empty {
-  text-align: center;
-  color: #7b8493;
-  padding: 35px;
+.filters input,.filters select{
+  width:auto;
+  min-width:160px;
+  margin:0;
 }
 
-.info-box {
-  background: #f7f9fc;
-  border: 1px solid #e7ebf1;
-  border-radius: 7px;
-  padding: 18px;
-  line-height: 1.9;
-  color: #526078;
-  font-size: 14px;
+.empty{
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
 }
 
-footer {
-  background: #071b3b;
-  color: white;
-  text-align: center;
-  padding: 20px;
-  font-size: 13px;
+.message{
+  font-size:13px;
+  margin-top:10px;
 }
 
-/* Login */
-
-.login-screen {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  background: #f3f5f9;
+.settings-row{
+  margin-bottom:18px;
+  line-height:1.8;
 }
 
-.login-card {
-  background: white;
-  width: 100%;
-  max-width: 420px;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 5px 25px rgba(0,0,0,.08);
+.menu-toggle{
+  display:none;
+  background:var(--navy);
+  color:white;
+  font-size:20px;
 }
 
-.login-card h2 {
-  color: #071b3b;
-  margin-bottom: 10px;
+.footer-note{
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+  padding:20px;
 }
 
-.login-card p {
-  color: #697386;
-  font-size: 13px;
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-.login-card label {
-  display: block;
-  margin: 14px 0 7px;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.login-card input {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #d4dbe5;
-  border-radius: 6px;
-}
-
-.primary-btn {
-  width: 100%;
-  padding: 13px;
-  margin-top: 20px;
-  background: #071b3b;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.message {
-  margin-top: 15px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #b42318;
-}
-
-.hidden {
-  display: none !important;
-}
-
-@media(max-width: 950px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media(max-width: 650px) {
-  .layout {
-    display: block;
+@media(max-width:850px){
+  .sidebar{
+    transform:translateX(-100%);
+    transition:transform .3s;
   }
 
-  .sidebar {
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
+  .sidebar.open{
+    transform:translateX(0);
   }
 
-  .sidebar h3 {
-    width: 100%;
+  .main{
+    margin-left:0;
+    width:100%;
+    padding:15px;
   }
 
-  .sidebar button,
-  .sidebar .sidebar-link {
-    width: auto;
-    flex: 1 1 40%;
-  }
+  .menu-toggle{display:block}
+}
 
-  main {
-    padding: 18px;
-  }
-
-  .stats {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .stat-card {
-    padding: 15px;
-  }
-
-  .stat-card h2 {
-    font-size: 23px;
-  }
-
-  header {
-    padding: 15px;
-  }
-
-  header a {
-    margin-left: 0;
-    margin-right: 10px;
-  }
+@media(max-width:500px){
+  .topbar h2{font-size:17px}
+  .panel{padding:15px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat-card{padding:15px}
+  .stat-card h2{font-size:23px}
 }
 </style>
 </head>
@@ -434,754 +379,719 @@ footer {
 <body>
 
 <!-- ADMIN LOGIN -->
-<section id="loginScreen" class="login-screen">
-  <div class="login-card">
-    <h2>Administrator Login</h2>
-    <p>
-      Sign in with your authorized administrator account
-      to access the Uche Ogbuagu 2027 dashboard.
-    </p>
 
-    <form id="loginForm">
-      <label>Email Address</label>
-      <input type="email" id="loginEmail" required autocomplete="username">
+<div class="login-page" id="loginPage">
+  <div class="login-box">
+    <h2>UCHE OGBUAGU 2027</h2>
+    <p>Administrator Dashboard Login</p>
 
-      <label>Password</label>
-      <input type="password" id="loginPassword" required autocomplete="current-password">
+    <label>Email Address</label>
+    <input type="email" id="loginEmail" placeholder="Enter admin email">
 
-      <button class="primary-btn" id="loginButton" type="submit">
-        Sign In
-      </button>
-    </form>
+    <label>Password</label>
+    <input type="password" id="loginPassword" placeholder="Enter password">
 
-    <div id="loginMessage" class="message"></div>
+    <button class="primary" id="loginButton" onclick="login()">
+      Sign In
+    </button>
+
+    <div id="loginMessage"></div>
   </div>
-</section>
+</div>
 
-<!-- ADMIN DASHBOARD -->
-<div id="adminApp" class="hidden">
+<!-- MAIN DASHBOARD -->
 
-<header>
-  <div class="logo">UCHE OGBUAGU 2027</div>
+<div class="layout hidden" id="dashboard">
 
-  <div class="header-right">
-    <span id="adminEmail"></span>
-    <a href="index.html">Website</a>
-    <a href="monitoring.html">Monitoring Centre</a>
-    <button class="btn btn-reject" id="logoutButton">Logout</button>
+<aside class="sidebar" id="sidebar">
+
+  <div class="logo">
+    <h2>UCHE <span>OGBUAGU 2027</span></h2>
+    <p>ADMINISTRATION PANEL</p>
   </div>
-</header>
 
-<div class="layout">
+  <div class="sidebar-label">Main Menu</div>
 
-<aside class="sidebar">
-  <h3>ADMINISTRATION</h3>
+  <a class="sidebar-link active" onclick="showSection('dashboardSection',this)">
+    Dashboard
+  </a>
 
-  <button class="active" data-panel="dashboard">Dashboard</button>
-  <button data-panel="observers">Observer Applications</button>
-  <button data-panel="reports">Election Reports</button>
+  <a class="sidebar-link" onclick="showSection('observersSection',this)">
+    Observer Applications
+  </a>
 
-  <!-- NEW NEWS ADMINISTRATION LINK -->
+  <a class="sidebar-link" onclick="showSection('reportsSection',this)">
+    Election Reports
+  </a>
+
+  <div class="sidebar-label">Website Management</div>
+
   <a class="sidebar-link" href="admin-news.html">
     News Administration
   </a>
 
-  <button data-panel="settings">Settings</button>
+  <a class="sidebar-link" href="admin-gallery.html">
+    Gallery Administration
+  </a>
+
+  <div class="sidebar-label">Other</div>
+
+  <a class="sidebar-link" onclick="showSection('settingsSection',this)">
+    Settings
+  </a>
+
+  <a class="sidebar-link" href="index.html">
+    View Website
+  </a>
+
+  <a class="sidebar-link" href="monitoring.html">
+    Monitoring Centre
+  </a>
+
+  <a class="sidebar-link" href="observer-login.html">
+    Observer Login
+  </a>
+
+  <a class="sidebar-link" onclick="logout()">
+    Sign Out
+  </a>
+
 </aside>
 
-<main>
+<main class="main">
 
-<div class="page-heading">
-  <h1>Administrator Dashboard</h1>
-  <p>Election Monitoring Management Centre</p>
-</div>
-
-<div id="connectionStatus" class="connection">
-  Connecting to Supabase...
-</div>
-
-<section class="panel active" id="dashboard">
-
-  <h2>Overview</h2>
-
-  <div class="stats">
-
-    <div class="stat-card">
-      <p>Total Observers</p>
-      <h2 id="totalObservers">0</h2>
+  <div class="topbar">
+    <div>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <h2>Administration Dashboard</h2>
+      <p>Uche Ogbuagu 2027 | Mbaitoli/Ikeduru Federal Constituency</p>
     </div>
 
-    <div class="stat-card">
-      <p>Pending Applications</p>
-      <h2 id="pendingObservers">0</h2>
+    <div class="top-actions">
+      <span class="status" id="connectionStatus">Connected</span>
+      <button class="secondary" onclick="refreshDashboard()">Refresh</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SECTION -->
+
+  <section class="section active" id="dashboardSection">
+
+    <div class="stats">
+
+      <div class="stat-card">
+        <p>Total Observers</p>
+        <h2 id="totalObservers">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Pending Applications</p>
+        <h2 id="pendingObservers">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Approved Observers</p>
+        <h2 id="approvedObservers">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Total Election Reports</p>
+        <h2 id="totalReports">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Pending Reports</p>
+        <h2 id="pendingReports">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Verified Reports</p>
+        <h2 id="verifiedReports">0</h2>
+      </div>
+
     </div>
 
-    <div class="stat-card">
-      <p>Approved Observers</p>
-      <h2 id="approvedObservers">0</h2>
+    <div class="panel">
+      <h3>Welcome to the Administration Dashboard</h3>
+      <p>
+        Manage observer applications, election reports, website news
+        and gallery pictures from this dashboard.
+      </p>
     </div>
 
-    <div class="stat-card">
-      <p>Election Reports</p>
-      <h2 id="totalReports">0</h2>
+    <div class="panel">
+      <h3>Quick Administration Links</h3>
+
+      <p style="margin-bottom:12px">
+        <a href="admin-news.html">Open News Administration</a>
+      </p>
+
+      <p>
+        <a href="admin-gallery.html">Open Gallery Administration</a>
+      </p>
     </div>
 
+    <div class="panel">
+      <h3>Recent Election Reports</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>LGA</th>
+              <th>Ward</th>
+              <th>Category</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recentReports">
+            <tr><td colspan="5" class="empty">Loading reports...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- OBSERVER APPLICATIONS -->
+
+  <section class="section" id="observersSection">
+
+    <div class="panel">
+      <h3>Observer Applications</h3>
+
+      <div class="filters">
+        <input type="search" id="observerSearch"
+          placeholder="Search name, email, ward..."
+          oninput="loadObservers()">
+
+        <select id="observerFilter" onchange="loadObservers()">
+          <option value="">All Applications</option>
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>LGA</th>
+              <th>Ward</th>
+              <th>Polling Unit</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="observerTable">
+            <tr><td colspan="8" class="empty">Loading applications...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="message" id="observerMessage"></p>
+    </div>
+
+  </section>
+
+  <!-- ELECTION REPORTS -->
+
+  <section class="section" id="reportsSection">
+
+    <div class="panel">
+      <h3>Election Reports Management</h3>
+
+      <div class="filters">
+
+        <input type="search" id="reportSearch"
+          placeholder="Search LGA, ward, polling unit..."
+          oninput="loadReports()">
+
+        <select id="reportFilter" onchange="loadReports()">
+          <option value="">All Reports</option>
+          <option value="pending">Pending</option>
+          <option value="under_review">Under Review</option>
+          <option value="verified">Verified</option>
+          <option value="flagged">Flagged</option>
+        </select>
+
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>LGA</th>
+              <th>Ward</th>
+              <th>Polling Unit</th>
+              <th>Category</th>
+              <th>Details</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="reportTable">
+            <tr><td colspan="8" class="empty">Loading reports...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="message" id="reportMessage"></p>
+    </div>
+
+  </section>
+
+  <!-- SETTINGS -->
+
+  <section class="section" id="settingsSection">
+
+    <div class="panel">
+      <h3>Dashboard Settings</h3>
+
+      <div class="settings-row">
+        <strong>Website:</strong><br>
+        Uche Ogbuagu 2027
+      </div>
+
+      <div class="settings-row">
+        <strong>Constituency:</strong><br>
+        Mbaitoli/Ikeduru Federal Constituency, Imo State.
+      </div>
+
+      <div class="settings-row">
+        <strong>Database:</strong><br>
+        Supabase
+      </div>
+
+      <div class="settings-row">
+        <strong>Administrator Account:</strong><br>
+        <span id="adminEmailDisplay">Loading...</span>
+      </div>
+
+      <div class="settings-row">
+        <strong>Website Administration:</strong><br>
+        <a href="admin-news.html">News Administration</a><br>
+        <a href="admin-gallery.html">Gallery Administration</a>
+      </div>
+
+      <button class="danger" onclick="logout()">Sign Out</button>
+    </div>
+
+  </section>
+
+  <div class="footer-note">
+    © 2026 Uche Ogbuagu 2027 Administration Panel.
   </div>
-
-  <div class="info-box">
-    <h3 style="color:#071b3b;margin-bottom:10px">
-      System Information
-    </h3>
-    <p>
-      Welcome to the Election Monitoring Administration Centre.
-      This dashboard retrieves observer applications and election
-      reports from your connected Supabase database.
-    </p>
-    <p style="margin-top:10px">
-      <strong>Administrator access:</strong>
-      <span id="adminAccessText">Checking...</span>
-    </p>
-    <p>
-      <strong>Last refreshed:</strong>
-      <span id="lastRefresh">Not yet refreshed</span>
-    </p>
-    <button class="btn btn-view" onclick="refreshDashboard()">
-      Refresh Dashboard
-    </button>
-  </div>
-
-</section>
-
-<section class="panel" id="observers">
-
-  <h2>Observer Applications</h2>
-
-  <div class="toolbar">
-    <input type="search" id="observerSearch"
-      placeholder="Search observer...">
-
-    <select id="observerFilter">
-      <option value="all">All Applications</option>
-      <option value="pending">Pending</option>
-      <option value="approved">Approved</option>
-      <option value="rejected">Rejected</option>
-    </select>
-  </div>
-
-  <div class="table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th>Full Name</th>
-          <th>Email</th>
-          <th>LGA</th>
-          <th>Ward</th>
-          <th>Status</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-
-      <tbody id="observerTable">
-        <tr>
-          <td colspan="6" class="empty">Loading applications...</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-</section>
-
-<section class="panel" id="reports">
-
-  <h2>Election Incident Reports</h2>
-
-  <div class="toolbar">
-    <input type="search" id="reportSearch"
-      placeholder="Search reports...">
-
-    <select id="reportFilter">
-      <option value="all">All Reports</option>
-      <option value="pending">Pending</option>
-      <option value="under_review">Under Review</option>
-      <option value="verified">Verified</option>
-      <option value="flagged">Flagged</option>
-    </select>
-  </div>
-
-  <div class="table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th>Reference</th>
-          <th>LGA</th>
-          <th>Ward</th>
-          <th>Category</th>
-          <th>Date</th>
-          <th>Status</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-
-      <tbody id="reportTable">
-        <tr>
-          <td colspan="7" class="empty">Loading reports...</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-</section>
-
-<section class="panel" id="settings">
-
-  <h2>Administration Settings</h2>
-
-  <div class="info-box">
-    <p><strong>Platform:</strong> Uche Ogbuagu 2027 Election Monitoring</p>
-    <p><strong>Constituency:</strong> Mbaitoli/Ikeduru Federal Constituency</p>
-    <p><strong>State:</strong> Imo State, Nigeria</p>
-    <p><strong>Database:</strong> Supabase</p>
-    <p><strong>Authentication:</strong> Supabase Auth</p>
-    <p><strong>Administrator permissions:</strong> Database verified</p>
-    <p><strong>Signed-in administrator:</strong> <span id="settingsEmail"></span></p>
-  </div>
-
-  <div class="connection" style="margin-top:20px">
-    Administrator permissions are enforced through the
-    Supabase database policies. Do not place secret or service-role
-    keys in this page.
-  </div>
-
-</section>
 
 </main>
 </div>
 
-<footer>
-  Uche Ogbuagu 2027 | Election Monitoring Administration
-</footer>
-
-</div>
-
 <script>
-/* SUPABASE CONNECTION */
-
 const SUPABASE_URL = "https://fepbrjynpzeidfwbsxwj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_sofjQRQaHBGuNzoiOcc18w_fomj3-6e";
 
-const supabaseClient = window.supabase.createClient(
+const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
-let currentAdmin = null;
-let observerRecords = [];
-let reportRecords = [];
+let currentUser = null;
 
-const loginScreen = document.getElementById("loginScreen");
-const adminApp = document.getElementById("adminApp");
-const loginMessage = document.getElementById("loginMessage");
-const connectionStatus = document.getElementById("connectionStatus");
-
-/* SAFE TEXT OUTPUT */
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, function(char) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    }[char];
+function showSection(sectionId,element){
+  document.querySelectorAll(".section").forEach(section=>{
+    section.classList.remove("active");
   });
+
+  document.getElementById(sectionId).classList.add("active");
+
+  document.querySelectorAll(".sidebar-link").forEach(link=>{
+    link.classList.remove("active");
+  });
+
+  if(element) element.classList.add("active");
+
+  document.getElementById("sidebar").classList.remove("open");
+
+  if(sectionId === "observersSection") loadObservers();
+  if(sectionId === "reportsSection") loadReports();
 }
 
-function setConnection(message, error = false) {
-  connectionStatus.textContent = message;
-  connectionStatus.classList.toggle("error", error);
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("open");
 }
 
-function showLogin(message = "") {
-  adminApp.classList.add("hidden");
-  loginScreen.classList.remove("hidden");
-  loginMessage.textContent = message;
-}
-
-function showDashboard() {
-  loginScreen.classList.add("hidden");
-  adminApp.classList.remove("hidden");
-}
-
-/* AUTHENTICATION AND ADMIN CHECK */
-
-async function verifyAdministrator(user) {
-
-  if (!user) {
-    currentAdmin = null;
-    showLogin();
-    return false;
-  }
-
-  const { data, error } = await supabaseClient
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (error) {
-    console.error("Administrator check:", error);
-    await supabaseClient.auth.signOut();
-    currentAdmin = null;
-    showLogin("Could not verify administrator permissions. Please try again.");
-    return false;
-  }
-
-  if (!data) {
-    await supabaseClient.auth.signOut();
-    currentAdmin = null;
-    showLogin("Access denied. This account is not an authorized administrator.");
-    return false;
-  }
-
-  currentAdmin = user;
-
-  document.getElementById("adminEmail").textContent = user.email || "";
-  document.getElementById("settingsEmail").textContent = user.email || "";
-  document.getElementById("adminAccessText").textContent = "Verified";
-
-  showDashboard();
-  setConnection("Connected to Supabase. Administrator permissions verified.");
-
-  await refreshDashboard();
-
-  return true;
-}
-
-/* LOGIN */
-
-document.getElementById("loginForm").addEventListener("submit", async function(event) {
-
-  event.preventDefault();
-
+async function login(){
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
-  const loginButton = document.getElementById("loginButton");
+  const message = document.getElementById("loginMessage");
+  const button = document.getElementById("loginButton");
 
-  loginButton.disabled = true;
-  loginButton.textContent = "Signing in...";
-  loginMessage.textContent = "";
-
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  loginButton.disabled = false;
-  loginButton.textContent = "Sign In";
-
-  if (error) {
-    loginMessage.textContent = error.message;
+  if(!email || !password){
+    message.textContent = "Enter your email and password.";
     return;
   }
 
-  await verifyAdministrator(data.user);
-});
+  button.disabled = true;
+  message.textContent = "Signing in...";
 
-/* LOGOUT */
+  const {error} = await db.auth.signInWithPassword({
+    email,password
+  });
 
-document.getElementById("logoutButton").addEventListener("click", async function() {
+  button.disabled = false;
 
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    alert("Logout failed: " + error.message);
+  if(error){
+    message.textContent = error.message;
     return;
   }
 
-  currentAdmin = null;
-  observerRecords = [];
-  reportRecords = [];
+  await checkAdmin();
+}
 
-  showLogin("You have signed out.");
-});
+async function checkAdmin(){
+  const {data:{user},error:userError} = await db.auth.getUser();
 
-/* NAVIGATION */
+  if(userError || !user){
+    showLogin();
+    return;
+  }
 
-const navigationButtons = document.querySelectorAll(".sidebar button");
-const panels = document.querySelectorAll("main .panel");
+  const {data,error} = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id",user.id)
+    .maybeSingle();
 
-navigationButtons.forEach(button => {
-  button.addEventListener("click", () => {
+  if(error || !data){
+    await db.auth.signOut();
+    document.getElementById("loginMessage").textContent =
+      "Access denied. This account is not authorised.";
+    showLogin();
+    return;
+  }
 
-    navigationButtons.forEach(item => item.classList.remove("active"));
-    panels.forEach(panel => panel.classList.remove("active"));
+  currentUser = user;
 
-    button.classList.add("active");
+  document.getElementById("loginPage").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("adminEmailDisplay").textContent = user.email || "Administrator";
 
-    const selectedPanel = document.getElementById(button.dataset.panel);
+  await refreshDashboard();
+}
 
-    if (selectedPanel) {
-      selectedPanel.classList.add("active");
-    }
-  });
-});
+function showLogin(){
+  document.getElementById("loginPage").classList.remove("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+}
 
-/* LOAD DASHBOARD */
+async function logout(){
+  await db.auth.signOut();
+  currentUser = null;
+  showLogin();
+}
 
-async function refreshDashboard() {
+async function refreshDashboard(){
+  await Promise.all([
+    loadStatistics(),
+    loadReports(),
+    loadObservers(),
+    loadRecentReports()
+  ]);
+}
 
-  if (!currentAdmin) return;
-
-  setConnection("Refreshing Supabase records...");
-
-  const [observersResult, reportsResult] = await Promise.all([
-
-    supabaseClient
-      .from("observer_profiles")
-      .select("*")
-      .order("created_at", { ascending: false }),
-
-    supabaseClient
-      .from("election_reports")
-      .select("*")
-      .order("created_at", { ascending: false })
-
+async function loadStatistics(){
+  const [observers,reports] = await Promise.all([
+    db.from("observer_profiles").select("application_status"),
+    db.from("election_reports").select("verification_status")
   ]);
 
-  if (observersResult.error || reportsResult.error) {
-
-    const errorMessage =
-      observersResult.error?.message ||
-      reportsResult.error?.message;
-
-    console.error(errorMessage);
-
-    setConnection("Database error: " + errorMessage, true);
+  if(observers.error || reports.error){
+    document.getElementById("connectionStatus").textContent =
+      "Database issue";
     return;
   }
 
-  observerRecords = observersResult.data || [];
-  reportRecords = reportsResult.data || [];
+  document.getElementById("connectionStatus").textContent = "Connected";
+
+  const observerRows = observers.data || [];
+  const reportRows = reports.data || [];
 
   document.getElementById("totalObservers").textContent =
-    observerRecords.length;
+    observerRows.length;
 
   document.getElementById("pendingObservers").textContent =
-    observerRecords.filter(item => item.application_status === "pending").length;
+    observerRows.filter(x=>x.application_status==="pending").length;
 
   document.getElementById("approvedObservers").textContent =
-    observerRecords.filter(item => item.application_status === "approved").length;
+    observerRows.filter(x=>x.application_status==="approved").length;
 
   document.getElementById("totalReports").textContent =
-    reportRecords.length;
+    reportRows.length;
 
-  renderObservers();
-  renderReports();
+  document.getElementById("pendingReports").textContent =
+    reportRows.filter(x=>x.verification_status==="pending").length;
 
-  document.getElementById("lastRefresh").textContent =
-    new Date().toLocaleString();
-
-  setConnection("Connected to Supabase. Records successfully refreshed.");
+  document.getElementById("verifiedReports").textContent =
+    reportRows.filter(x=>x.verification_status==="verified").length;
 }
 
-/* OBSERVER APPLICATIONS */
-
-function renderObservers() {
-
-  const search = document.getElementById("observerSearch")
-    .value.toLowerCase();
-
+async function loadObservers(){
+  const table = document.getElementById("observerTable");
+  const search = document.getElementById("observerSearch").value.trim().toLowerCase();
   const filter = document.getElementById("observerFilter").value;
 
-  const filtered = observerRecords.filter(item => {
+  table.innerHTML =
+    '<tr><td colspan="8" class="empty">Loading applications...</td></tr>';
 
-    const text = [
-      item.full_name,
-      item.email,
-      item.phone,
-      item.lga,
-      item.ward
-    ].join(" ").toLowerCase();
+  let query = db
+    .from("observer_profiles")
+    .select("*")
+    .order("created_at",{ascending:false});
 
-    return text.includes(search) &&
-      (filter === "all" || item.application_status === filter);
-  });
+  if(filter){
+    query = query.eq("application_status",filter);
+  }
 
-  const tbody = document.getElementById("observerTable");
+  const {data,error} = await query;
 
-  if (!filtered.length) {
-    tbody.innerHTML =
-      '<tr><td colspan="6" class="empty">No matching observer applications found.</td></tr>';
+  if(error){
+    table.innerHTML =
+      '<tr><td colspan="8" class="empty">Error: '+escapeHTML(error.message)+'</td></tr>';
     return;
   }
 
-  tbody.innerHTML = filtered.map(item => {
+  let rows = data || [];
 
-    const status = item.application_status || "pending";
+  if(search){
+    rows = rows.filter(item=>
+      [
+        item.full_name,
+        item.email,
+        item.phone,
+        item.lga,
+        item.ward,
+        item.preferred_polling_unit
+      ].join(" ").toLowerCase().includes(search)
+    );
+  }
 
-    return `
-      <tr>
-        <td>${escapeHTML(item.full_name)}</td>
-        <td>${escapeHTML(item.email)}</td>
-        <td>${escapeHTML(item.lga)}</td>
-        <td>${escapeHTML(item.ward || "Not provided")}</td>
-        <td>
-          <span class="status ${escapeHTML(status)}">
-            ${escapeHTML(status)}
-          </span>
-        </td>
-        <td>
-          <button class="btn btn-view"
-            onclick="viewObserver('${item.id}')">
-            View
-          </button>
+  if(!rows.length){
+    table.innerHTML =
+      '<tr><td colspan="8" class="empty">No observer applications found.</td></tr>';
+    return;
+  }
 
-          ${status !== "approved" ? `
-            <button class="btn btn-approve"
-              onclick="updateObserver('${item.id}','approved')">
-              Approve
-            </button>` : ""}
+  table.innerHTML = "";
 
-          ${status !== "rejected" ? `
-            <button class="btn btn-reject"
-              onclick="updateObserver('${item.id}','rejected')">
-              Reject
-            </button>` : ""}
-        </td>
-      </tr>
+  rows.forEach(item=>{
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+      <td>${escapeHTML(item.full_name)}</td>
+      <td>${escapeHTML(item.email)}</td>
+      <td>${escapeHTML(item.phone)}</td>
+      <td>${escapeHTML(item.lga)}</td>
+      <td>${escapeHTML(item.ward)}</td>
+      <td>${escapeHTML(item.preferred_polling_unit)}</td>
+      <td><span class="badge ${escapeHTML(item.application_status)}">${escapeHTML(item.application_status)}</span></td>
+      <td>
+        <button class="success" onclick="updateObserver('${item.id}','approved')">Approve</button>
+        <button class="danger" onclick="updateObserver('${item.id}','rejected')">Reject</button>
+      </td>
     `;
-  }).join("");
+
+    table.appendChild(tr);
+  });
 }
 
-function viewObserver(id) {
+async function updateObserver(id,status){
+  if(!confirm("Change this observer application to "+status+"?")) return;
 
-  const item = observerRecords.find(record => record.id === id);
-  if (!item) return;
-
-  alert(
-    "OBSERVER APPLICATION\n\n" +
-    "Name: " + (item.full_name || "") + "\n" +
-    "Email: " + (item.email || "") + "\n" +
-    "Phone: " + (item.phone || "") + "\n" +
-    "LGA: " + (item.lga || "") + "\n" +
-    "Ward: " + (item.ward || "") + "\n" +
-    "Community: " + (item.community || "") + "\n" +
-    "Polling Unit: " + (item.preferred_polling_unit || "") + "\n" +
-    "Experience: " + (item.previous_experience || "") + "\n" +
-    "Reason: " + (item.reason || "") + "\n" +
-    "Status: " + (item.application_status || "")
-  );
-}
-
-async function updateObserver(id, status) {
-
-  if (!currentAdmin) return;
-
-  const confirmation = confirm(
-    "Are you sure you want to mark this application as " + status + "?"
-  );
-
-  if (!confirmation) return;
-
-  const { error } = await supabaseClient
+  const {error} = await db
     .from("observer_profiles")
     .update({
-      application_status: status,
-      updated_at: new Date().toISOString()
+      application_status:status,
+      updated_at:new Date().toISOString()
     })
-    .eq("id", id);
+    .eq("id",id);
 
-  if (error) {
-    alert("Could not update application: " + error.message);
+  if(error){
+    alert("Update failed: "+error.message);
     return;
   }
 
-  alert("Observer application updated successfully.");
-  await refreshDashboard();
+  document.getElementById("observerMessage").textContent =
+    "Observer application updated successfully.";
+
+  await loadObservers();
+  await loadStatistics();
 }
 
-/* ELECTION REPORTS */
-
-function renderReports() {
-
-  const search = document.getElementById("reportSearch")
-    .value.toLowerCase();
-
+async function loadReports(){
+  const table = document.getElementById("reportTable");
+  const search = document.getElementById("reportSearch").value.trim().toLowerCase();
   const filter = document.getElementById("reportFilter").value;
 
-  const filtered = reportRecords.filter(item => {
+  table.innerHTML =
+    '<tr><td colspan="8" class="empty">Loading reports...</td></tr>';
 
-    const status = item.verification_status || "pending";
+  let query = db
+    .from("election_reports")
+    .select("*")
+    .order("created_at",{ascending:false});
 
-    const text = [
-      item.id,
-      item.lga,
-      item.ward,
-      item.polling_unit,
-      item.category,
-      item.details
-    ].join(" ").toLowerCase();
+  if(filter){
+    query = query.eq("verification_status",filter);
+  }
 
-    return text.includes(search) &&
-      (filter === "all" || status === filter);
-  });
+  const {data,error} = await query;
 
-  const tbody = document.getElementById("reportTable");
-
-  if (!filtered.length) {
-    tbody.innerHTML =
-      '<tr><td colspan="7" class="empty">No matching election reports found.</td></tr>';
+  if(error){
+    table.innerHTML =
+      '<tr><td colspan="8" class="empty">Error: '+escapeHTML(error.message)+'</td></tr>';
     return;
   }
 
-  tbody.innerHTML = filtered.map(item => {
+  let rows = data || [];
 
-    const status = item.verification_status || "pending";
+  if(search){
+    rows = rows.filter(item=>
+      [
+        item.lga,
+        item.ward,
+        item.polling_unit,
+        item.category,
+        item.details
+      ].join(" ").toLowerCase().includes(search)
+    );
+  }
 
-    return `
-      <tr>
-        <td>${escapeHTML(item.id.slice(0, 8))}</td>
-        <td>${escapeHTML(item.lga)}</td>
-        <td>${escapeHTML(item.ward || "Not provided")}</td>
-        <td>${escapeHTML(item.category)}</td>
-        <td>${escapeHTML(item.report_date || "")}</td>
-        <td>
-          <span class="status ${escapeHTML(status)}">
-            ${escapeHTML(status.replace("_", " "))}
-          </span>
-        </td>
-        <td>
-          <button class="btn btn-view"
-            onclick="viewReport('${item.id}')">
-            View
-          </button>
+  if(!rows.length){
+    table.innerHTML =
+      '<tr><td colspan="8" class="empty">No election reports found.</td></tr>';
+    return;
+  }
 
-          <button class="btn btn-review"
-            onclick="updateReport('${item.id}','under_review')">
-            Review
-          </button>
+  table.innerHTML = "";
 
-          <button class="btn btn-approve"
-            onclick="updateReport('${item.id}','verified')">
-            Verify
-          </button>
+  rows.forEach(item=>{
+    const tr = document.createElement("tr");
 
-          <button class="btn btn-reject"
-            onclick="updateReport('${item.id}','flagged')">
-            Flag
-          </button>
-        </td>
-      </tr>
+    tr.innerHTML = `
+      <td>${escapeHTML(item.report_date || "")}</td>
+      <td>${escapeHTML(item.lga)}</td>
+      <td>${escapeHTML(item.ward)}</td>
+      <td>${escapeHTML(item.polling_unit)}</td>
+      <td>${escapeHTML(item.category)}</td>
+      <td>${escapeHTML(item.details)}</td>
+      <td><span class="badge ${escapeHTML(item.verification_status)}">${escapeHTML(item.verification_status)}</span></td>
+      <td>
+        <button class="secondary" onclick="updateReport('${item.id}','under_review')">Review</button>
+        <button class="success" onclick="updateReport('${item.id}','verified')">Verify</button>
+        <button class="danger" onclick="updateReport('${item.id}','flagged')">Flag</button>
+      </td>
     `;
-  }).join("");
+
+    table.appendChild(tr);
+  });
 }
 
-function viewReport(id) {
-
-  const item = reportRecords.find(record => record.id === id);
-  if (!item) return;
-
-  alert(
-    "ELECTION REPORT\n\n" +
-    "Reference: " + item.id + "\n" +
-    "LGA: " + (item.lga || "") + "\n" +
-    "Ward: " + (item.ward || "") + "\n" +
-    "Polling Unit: " + (item.polling_unit || "") + "\n" +
-    "Category: " + (item.category || "") + "\n" +
-    "Date: " + (item.report_date || "") + "\n" +
-    "Time: " + (item.report_time || "") + "\n" +
-    "Source: " + (item.source || "") + "\n\n" +
-    "Details:\n" + (item.details || "") + "\n\n" +
-    "Evidence Reference: " + (item.evidence_reference || "None") + "\n" +
-    "Verification Status: " + (item.verification_status || "pending") + "\n" +
-    "Admin Notes: " + (item.verification_notes || "None")
-  );
-}
-
-async function updateReport(id, status) {
-
-  if (!currentAdmin) return;
-
+async function updateReport(id,status){
   let notes = "";
 
-  if (status === "flagged") {
-    notes = prompt("Enter the reason for flagging this report:");
+  if(status==="flagged"){
+    notes = prompt("Enter reason for flagging this report:") || "";
 
-    if (notes === null) return;
-
-    if (!notes.trim()) {
-      alert("Please provide a reason before flagging this report.");
-      return;
-    }
-  } else if (status === "verified") {
-    notes = prompt("Enter verification notes (optional):") || "";
-  } else if (status === "under_review") {
-    notes = prompt("Enter review notes (optional):") || "";
+    if(!notes.trim()) return;
   }
 
-  const { error } = await supabaseClient
+  if(status==="verified"){
+    if(!confirm("Have you reviewed the evidence and confirmed this report?")) return;
+  }
+
+  const {error} = await db
     .from("election_reports")
     .update({
-      verification_status: status,
-      verification_notes: notes
+      verification_status:status,
+      verification_notes:notes
     })
-    .eq("id", id);
+    .eq("id",id);
 
-  if (error) {
-    alert("Could not update report: " + error.message);
+  if(error){
+    alert("Update failed: "+error.message);
     return;
   }
 
-  alert("Election report status updated successfully.");
-  await refreshDashboard();
+  document.getElementById("reportMessage").textContent =
+    "Election report status updated.";
+
+  await loadReports();
+  await loadStatistics();
+  await loadRecentReports();
 }
 
-/* SEARCH AND FILTER */
+async function loadRecentReports(){
+  const table = document.getElementById("recentReports");
 
-document.getElementById("observerSearch")
-  .addEventListener("input", renderObservers);
+  const {data,error} = await db
+    .from("election_reports")
+    .select("report_date,lga,ward,category,verification_status")
+    .order("created_at",{ascending:false})
+    .limit(5);
 
-document.getElementById("observerFilter")
-  .addEventListener("change", renderObservers);
+  if(error){
+    table.innerHTML =
+      '<tr><td colspan="5" class="empty">Unable to load reports.</td></tr>';
+    return;
+  }
 
-document.getElementById("reportSearch")
-  .addEventListener("input", renderReports);
+  if(!data || !data.length){
+    table.innerHTML =
+      '<tr><td colspan="5" class="empty">No reports available.</td></tr>';
+    return;
+  }
 
-document.getElementById("reportFilter")
-  .addEventListener("change", renderReports);
+  table.innerHTML = "";
 
-/* AUTH SESSION */
+  data.forEach(item=>{
+    const tr = document.createElement("tr");
 
-supabaseClient.auth.onAuthStateChange((event, session) => {
+    tr.innerHTML = `
+      <td>${escapeHTML(item.report_date || "")}</td>
+      <td>${escapeHTML(item.lga)}</td>
+      <td>${escapeHTML(item.ward)}</td>
+      <td>${escapeHTML(item.category)}</td>
+      <td><span class="badge ${escapeHTML(item.verification_status)}">${escapeHTML(item.verification_status)}</span></td>
+    `;
 
-  if (event === "SIGNED_OUT" || !session) {
-    currentAdmin = null;
-    showLogin();
+    table.appendChild(tr);
+  });
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_IN" && session){
+    setTimeout(checkAdmin,0);
   }
 });
 
-/* INITIAL SESSION CHECK */
-
-async function initializeDashboard() {
-
-  const { data, error } = await supabaseClient.auth.getSession();
-
-  if (error) {
-    showLogin("Unable to check your login session. Please sign in again.");
-    return;
-  }
-
-  if (!data.session) {
-    showLogin();
-    return;
-  }
-
-  await verifyAdministrator(data.session.user);
-}
-
-initializeDashboard();
-
+checkAdmin();
 </script>
 
 </body>
