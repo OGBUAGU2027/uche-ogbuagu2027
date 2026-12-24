@@ -1,0 +1,761 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Observer Dashboard | Uche Ogbuagu 2027</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+    color: #17233c;
+    min-height: 100vh;
+}
+
+header {
+    background: #071b3b;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #f2c14e;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #f2c14e;
+}
+
+.logout-btn {
+    background: #c99a22;
+    color: #071b3b;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero {
+    background: #0b2853;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.hero h1 {
+    margin-bottom: 10px;
+    font-size: 29px;
+}
+
+.hero p {
+    color: #dce5f4;
+    line-height: 1.6;
+}
+
+.container {
+    width: 92%;
+    max-width: 1050px;
+    margin: 30px auto;
+}
+
+.welcome {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.welcome h2 {
+    color: #071b3b;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #687386;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+.section h2 {
+    color: #071b3b;
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 17px 0 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d4dbe5;
+    border-radius: 6px;
+    font-size: 15px;
+    background: white;
+    color: #17233c;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #c99a22;
+}
+
+.hint {
+    color: #687386;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 7px;
+}
+
+.upload-box {
+    border: 2px dashed #cbd4e2;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 12px;
+    background: #f9fafc;
+}
+
+.upload-box input {
+    border: none;
+    padding: 8px 0;
+}
+
+.submit-btn {
+    width: 100%;
+    background: #c99a22;
+    color: #071b3b;
+    border: none;
+    border-radius: 6px;
+    padding: 15px;
+    margin-top: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+#message {
+    display: none;
+    padding: 13px;
+    border-radius: 6px;
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.report {
+    border: 1px solid #e0e5ed;
+    padding: 17px;
+    border-radius: 8px;
+    margin-top: 15px;
+    background: #fff;
+}
+
+.report h3 {
+    color: #071b3b;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.report p {
+    font-size: 13px;
+    color: #596579;
+    margin: 7px 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #fff3cd;
+    color: #795b00;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.status.verified {
+    background: #dff5e6;
+    color: #176b36;
+}
+
+.status.flagged {
+    background: #fce8e6;
+    color: #a12622;
+}
+
+.status.under_review {
+    background: #e5efff;
+    color: #174b89;
+}
+
+.evidence-link {
+    color: #0b4a91;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.empty {
+    color: #687386;
+    font-size: 14px;
+    padding: 15px 0;
+}
+
+footer {
+    background: #071b3b;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .section {
+        padding: 19px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">UCHE OGBUAGU 2027</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="monitoring.html">Monitoring</a>
+        <button class="logout-btn" id="logoutBtn">Sign Out</button>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Observer Dashboard</h1>
+    <p>Election observation and evidence submission centre.</p>
+</section>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>Welcome, Observer</h2>
+        <p id="observerEmail">Checking your account...</p>
+        <p style="margin-top:8px;">
+            Submit accurate observations based on what you personally witnessed.
+            Do not include voters' private information.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>Submit Observation Report</h2>
+
+        <form id="reportForm">
+
+            <label for="lga">Local Government Area</label>
+            <select id="lga" required>
+                <option value="">Select LGA</option>
+                <option value="Mbaitoli">Mbaitoli</option>
+                <option value="Ikeduru">Ikeduru</option>
+            </select>
+
+            <label for="ward">Ward</label>
+            <input
+                type="text"
+                id="ward"
+                placeholder="Enter your ward"
+                required
+            >
+
+            <label for="pollingUnit">Polling Unit</label>
+            <input
+                type="text"
+                id="pollingUnit"
+                placeholder="Enter polling unit name or number"
+                required
+            >
+
+            <label for="reportDate">Observation Date</label>
+            <input type="date" id="reportDate" required>
+
+            <label for="reportTime">Observation Time</label>
+            <input type="time" id="reportTime" required>
+
+            <label for="category">Observation Category</label>
+            <select id="category" required>
+                <option value="">Select category</option>
+                <option value="Arrival and setup">Arrival and setup</option>
+                <option value="Accreditation">Accreditation</option>
+                <option value="Voting process">Voting process</option>
+                <option value="Vote counting">Vote counting</option>
+                <option value="Result announcement">Result announcement</option>
+                <option value="Security and safety">Security and safety</option>
+                <option value="Accessibility">Accessibility</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="source">Source of Information</label>
+            <select id="source" required>
+                <option value="">Select source</option>
+                <option value="Direct personal observation">Direct personal observation</option>
+                <option value="Official document">Official document</option>
+                <option value="Interview">Interview</option>
+                <option value="Other source">Other source</option>
+            </select>
+
+            <label for="details">Detailed Observation</label>
+            <textarea
+                id="details"
+                placeholder="Describe what you personally observed. Separate confirmed facts from information reported by others."
+                required
+            ></textarea>
+
+            <label>Upload Evidence (Optional)</label>
+
+            <div class="upload-box">
+                <strong>Take a picture with your camera</strong>
+                <p class="hint">Use your phone camera to capture relevant evidence.</p>
+
+                <input
+                    type="file"
+                    id="cameraEvidence"
+                    accept="image/*"
+                    capture="environment"
+                >
+            </div>
+
+            <div class="upload-box">
+                <strong>Select from phone gallery or PDF files</strong>
+                <p class="hint">Accepted formats: JPG, PNG, WEBP and PDF. Maximum size: 10MB.</p>
+
+                <input
+                    type="file"
+                    id="galleryEvidence"
+                    accept="image/jpeg,image/png,image/webp,application/pdf"
+                >
+            </div>
+
+            <p class="hint" id="fileName">No evidence selected.</p>
+
+            <button
+                type="submit"
+                class="submit-btn"
+                id="submitBtn"
+            >
+                Submit Observation Report
+            </button>
+
+            <div id="message" role="status" aria-live="polite"></div>
+
+        </form>
+    </section>
+
+    <section class="section">
+        <h2>My Submitted Reports</h2>
+        <div id="reportsList">
+            <p class="empty">Loading your reports...</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Uche Ogbuagu 2027 | Election Monitoring Platform</p>
+    <p>Mbaitoli/Ikeduru Federal Constituency, Imo State, Nigeria.</p>
+    <p>Independent monitoring platform — not an official INEC website.</p>
+</footer>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://fepbrjynpzeidfwbsxwj.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_sofjQRQaHBGuNzoiOcc18w_fomj3-6e';
+
+const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const reportForm = document.getElementById("reportForm");
+const submitBtn = document.getElementById("submitBtn");
+const message = document.getElementById("message");
+const reportsList = document.getElementById("reportsList");
+
+let currentUser = null;
+let selectedEvidence = null;
+
+function showMessage(text, type = "error") {
+    message.style.display = "block";
+    message.textContent = text;
+
+    if (type === "success") {
+        message.style.background = "#dff5e6";
+        message.style.color = "#176b36";
+    } else if (type === "warning") {
+        message.style.background = "#fff3cd";
+        message.style.color = "#664d03";
+    } else {
+        message.style.background = "#fce8e6";
+        message.style.color = "#a12622";
+    }
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function getSelectedFile() {
+    return document.getElementById("cameraEvidence").files[0]
+        || document.getElementById("galleryEvidence").files[0]
+        || null;
+}
+
+function updateFileName() {
+    selectedEvidence = getSelectedFile();
+
+    document.getElementById("fileName").textContent =
+        selectedEvidence
+        ? "Selected: " + selectedEvidence.name
+        : "No evidence selected.";
+}
+
+document.getElementById("cameraEvidence")
+.addEventListener("change", function() {
+    document.getElementById("galleryEvidence").value = "";
+    updateFileName();
+});
+
+document.getElementById("galleryEvidence")
+.addEventListener("change", function() {
+    document.getElementById("cameraEvidence").value = "";
+    updateFileName();
+});
+
+// CHECK LOGIN AND APPROVAL
+
+async function checkObserver() {
+    const { data, error } = await supabase.auth.getUser();
+
+    if (error || !data.user) {
+        window.location.replace("observer-login.html");
+        return false;
+    }
+
+    currentUser = data.user;
+
+    const { data: profile, error: profileError } = await supabase
+        .from("observer_profiles")
+        .select("full_name, application_status")
+        .eq("user_id", currentUser.id)
+        .maybeSingle();
+
+    if (profileError) {
+        throw profileError;
+    }
+
+    if (!profile || profile.application_status !== "approved") {
+        await supabase.auth.signOut();
+        window.location.replace("observer-login.html");
+        return false;
+    }
+
+    const name = profile.full_name || currentUser.email;
+
+    document.querySelector(".welcome h2").textContent =
+        "Welcome, " + name;
+
+    document.getElementById("observerEmail").textContent =
+        "Signed in as: " + currentUser.email;
+
+    await loadReports();
+
+    return true;
+}
+
+// UPLOAD EVIDENCE
+
+async function uploadEvidence(file) {
+    if (!file) return null;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "application/pdf"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        throw new Error("Please select a JPG, PNG, WEBP or PDF file.");
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+        throw new Error("File size must not exceed 10MB.");
+    }
+
+    const extension = file.name.split(".").pop().toLowerCase();
+
+    const safeExtension = extension.replace(/[^a-z0-9]/g, "");
+
+    if (!["jpg", "jpeg", "png", "webp", "pdf"].includes(safeExtension)) {
+        throw new Error("Unsupported file extension.");
+    }
+
+    const filePath =
+        "election-evidence/" +
+        currentUser.id + "/" +
+        Date.now() + "-" +
+        crypto.randomUUID() + "." +
+        safeExtension;
+
+    const { error } = await supabase.storage
+        .from("website-media")
+        .upload(filePath, file, {
+            cacheControl: "3600",
+            upsert: false,
+            contentType: file.type
+        });
+
+    if (error) throw error;
+
+    const { data } = supabase.storage
+        .from("website-media")
+        .getPublicUrl(filePath);
+
+    return data.publicUrl;
+}
+
+// SUBMIT REPORT
+
+reportForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!currentUser) {
+        showMessage("Your session has expired. Please sign in again.");
+        return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting report...";
+
+    message.style.display = "none";
+
+    let evidenceUrl = null;
+
+    try {
+        const file = getSelectedFile();
+
+        if (file) {
+            showMessage("Uploading your evidence...", "warning");
+            evidenceUrl = await uploadEvidence(file);
+        }
+
+        const report = {
+            user_id: currentUser.id,
+            lga: document.getElementById("lga").value,
+            ward: document.getElementById("ward").value.trim(),
+            polling_unit: document.getElementById("pollingUnit").value.trim(),
+            report_date: document.getElementById("reportDate").value,
+            report_time: document.getElementById("reportTime").value,
+            category: document.getElementById("category").value,
+            source: document.getElementById("source").value,
+            details: document.getElementById("details").value.trim(),
+            evidence_reference: evidenceUrl
+        };
+
+        const { error } = await supabase
+            .from("election_reports")
+            .insert([report]);
+
+        if (error) throw error;
+
+        showMessage(
+            "Your observation report has been submitted successfully.",
+            "success"
+        );
+
+        reportForm.reset();
+        selectedEvidence = null;
+        updateFileName();
+
+        await loadReports();
+
+    } catch (error) {
+        console.error("Report submission error:", error);
+
+        showMessage(
+            error.message || "Unable to submit your report. Please try again."
+        );
+
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Observation Report";
+    }
+});
+
+// LOAD OBSERVER REPORTS
+
+async function loadReports() {
+    reportsList.innerHTML =
+        '<p class="empty">Loading your reports...</p>';
+
+    const { data, error } = await supabase
+        .from("election_reports")
+        .select("*")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        reportsList.innerHTML =
+            '<p class="empty">Unable to load reports: ' +
+            escapeHTML(error.message) + '</p>';
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        reportsList.innerHTML =
+            '<p class="empty">You have not submitted any observation reports yet.</p>';
+        return;
+    }
+
+    reportsList.innerHTML = "";
+
+    data.forEach(report => {
+        const status = report.verification_status || "pending";
+
+        const card = document.createElement("div");
+        card.className = "report";
+
+        let evidenceHTML = "";
+
+        if (report.evidence_reference) {
+            const safeURL = escapeHTML(report.evidence_reference);
+
+            evidenceHTML =
+                '<p>Evidence: <a class="evidence-link" href="' +
+                safeURL +
+                '" target="_blank" rel="noopener noreferrer">Open Evidence</a></p>';
+        }
+
+        card.innerHTML = `
+            <h3>${escapeHTML(report.category)}</h3>
+            <p><strong>LGA:</strong> ${escapeHTML(report.lga)}</p>
+            <p><strong>Ward:</strong> ${escapeHTML(report.ward)}</p>
+            <p><strong>Polling Unit:</strong> ${escapeHTML(report.polling_unit)}</p>
+            <p><strong>Date:</strong> ${escapeHTML(report.report_date)}</p>
+            <p><strong>Time:</strong> ${escapeHTML(report.report_time)}</p>
+            <p><strong>Source:</strong> ${escapeHTML(report.source)}</p>
+            <p><strong>Details:</strong> ${escapeHTML(report.details)}</p>
+            ${evidenceHTML}
+            <span class="status ${escapeHTML(status)}">
+                ${escapeHTML(status.replaceAll("_", " ").toUpperCase())}
+            </span>
+        `;
+
+        reportsList.appendChild(card);
+    });
+}
+
+// SIGN OUT
+
+document.getElementById("logoutBtn")
+.addEventListener("click", async function() {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    window.location.replace("observer-login.html");
+});
+
+// INITIALIZE
+
+try {
+    await checkObserver();
+} catch (error) {
+    console.error(error);
+    showMessage(
+        "Unable to verify your observer account: " + error.message
+    );
+}
+</script>
+
+</body>
+</html>
