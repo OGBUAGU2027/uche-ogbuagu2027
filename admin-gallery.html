@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery Administration | Uche Ogbuagu 2027</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f2f4f8;color:#172033}
+header{background:#071a35;color:white;padding:18px}
+header h2{color:#e5b94c}
+header p{font-size:13px;margin-top:6px}
+.container{max-width:1000px;margin:25px auto;padding:15px}
+.panel{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #00000012}
+h3{margin-bottom:16px;color:#071a35}
+label{display:block;margin:13px 0 6px;font-weight:bold;font-size:14px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccd2dc;border-radius:7px;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+button{border:0;padding:12px 18px;border-radius:7px;font-weight:bold;cursor:pointer;margin-top:12px}
+.primary{background:#071a35;color:white}
+.gold{background:#d6a52e;color:#071a35}
+.danger{background:#b42318;color:white}
+.secondary{background:#e8edf4;color:#071a35}
+button:disabled{opacity:.5;cursor:not-allowed}
+#preview{max-width:100%;max-height:260px;display:none;margin-top:12px;border-radius:8px}
+#message{margin-top:12px;font-size:14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.item{border:1px solid #e0e4eb;border-radius:10px;overflow:hidden;background:white}
+.item img{width:100%;height:190px;object-fit:cover;background:#eee}
+.item-content{padding:12px}
+.item-content h4{margin-bottom:6px}
+.item-content p{font-size:13px;color:#606979;margin:5px 0}
+.status{font-size:12px;font-weight:bold;margin:8px 0}
+.published{color:green}
+.draft{color:#b7791f}
+.hidden{display:none}
+.nav a{color:white;text-decoration:none;margin-right:15px;font-size:13px}
+.small{font-size:12px;color:#687386;margin-top:6px}
+@media(max-width:600px){
+.container{padding:10px}
+.panel{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>UCHE OGBUAGU 2027</h2>
+<p>Gallery Administration Dashboard</p>
+<div class="nav" style="margin-top:13px">
+<a href="admin.html">Main Dashboard</a>
+<a href="gallery.html">Public Gallery</a>
+<a href="index.html">Website</a>
+</div>
+</header>
+
+<div class="container">
+
+<div class="panel" id="loginPanel">
+<h3>Administrator Login</h3>
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Admin email">
+
+<label>Password</label>
+<input type="password" id="password" placeholder="Password">
+
+<button class="primary" onclick="login()">Sign In</button>
+<p id="loginMessage"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+
+<div class="panel">
+<h3>Upload New Picture</h3>
+
+<label>Picture Title</label>
+<input id="title" type="text" placeholder="Enter picture title">
+
+<label>Description</label>
+<textarea id="description" placeholder="Write a short description"></textarea>
+
+<label>Category</label>
+<select id="category">
+<option>General</option>
+<option>Campaign</option>
+<option>Community Development</option>
+<option>Meetings</option>
+<option>Projects</option>
+<option>Events</option>
+<option>Constituency</option>
+</select>
+
+<label>Select Picture From Phone</label>
+<input type="file" id="picture" accept="image/*">
+
+<p class="small">You can select a picture from your phone gallery.</p>
+
+<label>Or Take a Picture With Camera</label>
+<input type="file" id="camera" accept="image/*" capture="environment">
+
+<img id="preview" alt="Picture preview">
+
+<label>Publication Status</label>
+<select id="status">
+<option value="published">Publish immediately</option>
+<option value="draft">Save as draft</option>
+</select>
+
+<button class="gold" id="uploadButton" onclick="uploadPicture()">Upload Picture</button>
+<p id="message"></p>
+</div>
+
+<div class="panel">
+<h3>Manage Gallery Pictures</h3>
+<button class="secondary" onclick="loadGallery()">Refresh Gallery</button>
+<div id="galleryList" class="grid" style="margin-top:18px"></div>
+</div>
+
+<button class="danger" onclick="logout()">Sign Out</button>
+</div>
+
+</div>
+
+<script>
+const SUPABASE_URL = "https://fepbrjynpzeidfwbsxwj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_sofjQRQaHBGuNzoiOcc18w_fomj3-6e";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let selectedFile = null;
+
+const pictureInput = document.getElementById("picture");
+const cameraInput = document.getElementById("camera");
+const preview = document.getElementById("preview");
+
+function showPreview(file){
+  if(!file) return;
+
+  if(!file.type.startsWith("image/")){
+    alert("Please select an image file.");
+    return;
+  }
+
+  selectedFile = file;
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+}
+
+pictureInput.addEventListener("change", function(){
+  if(this.files.length){
+    cameraInput.value = "";
+    showPreview(this.files[0]);
+  }
+});
+
+cameraInput.addEventListener("change", function(){
+  if(this.files.length){
+    pictureInput.value = "";
+    showPreview(this.files[0]);
+  }
+});
+
+async function login(){
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const output = document.getElementById("loginMessage");
+
+  if(!email || !password){
+    output.textContent = "Enter your email and password.";
+    return;
+  }
+
+  output.textContent = "Signing in...";
+
+  const {error} = await db.auth.signInWithPassword({email,password});
+
+  if(error){
+    output.textContent = error.message;
+    return;
+  }
+
+  await checkAdmin();
+}
+
+async function checkAdmin(){
+  const {data:{user}} = await db.auth.getUser();
+
+  if(!user){
+    document.getElementById("loginPanel").classList.remove("hidden");
+    document.getElementById("dashboard").classList.add("hidden");
+    return;
+  }
+
+  const {data,error} = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(error || !data){
+    await db.auth.signOut();
+    document.getElementById("loginMessage").textContent =
+      "Access denied. This account is not an authorised administrator.";
+    return;
+  }
+
+  document.getElementById("loginPanel").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  await loadGallery();
+}
+
+async function uploadPicture(){
+  const title = document.getElementById("title").value.trim();
+  const description = document.getElementById("description").value.trim();
+  const category = document.getElementById("category").value;
+  const status = document.getElementById("status").value;
+  const message = document.getElementById("message");
+  const button = document.getElementById("uploadButton");
+
+  if(!title){
+    message.textContent = "Please enter a picture title.";
+    return;
+  }
+
+  if(!selectedFile){
+    message.textContent = "Please select a picture first.";
+    return;
+  }
+
+  if(selectedFile.size > 5 * 1024 * 1024){
+    message.textContent = "Picture is too large. Maximum size is 5MB.";
+    return;
+  }
+
+  if(!["image/jpeg","image/png","image/webp","image/gif"].includes(selectedFile.type)){
+    message.textContent = "Use JPG, PNG, WebP or GIF pictures.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Uploading picture...";
+
+  try{
+    const extension = selectedFile.name.split(".").pop().toLowerCase();
+    const safeExtension = ["jpg","jpeg","png","webp","gif"].includes(extension)
+      ? extension : "jpg";
+
+    const fileName = "gallery/" + Date.now() + "-" +
+      Math.random().toString(36).slice(2) + "." + safeExtension;
+
+    const {error:uploadError} = await db.storage
+      .from("website-media")
+      .upload(fileName,selectedFile,{
+        cacheControl:"3600",
+        upsert:false,
+        contentType:selectedFile.type
+      });
+
+    if(uploadError) throw uploadError;
+
+    const {data:urlData} = db.storage
+      .from("website-media")
+      .getPublicUrl(fileName);
+
+    const {error:insertError} = await db
+      .from("gallery_images")
+      .insert({
+        title,
+        description,
+        category,
+        status,
+        image_url:urlData.publicUrl
+      });
+
+    if(insertError) throw insertError;
+
+    message.textContent = "Picture uploaded successfully!";
+
+    document.getElementById("title").value = "";
+    document.getElementById("description").value = "";
+    pictureInput.value = "";
+    cameraInput.value = "";
+    selectedFile = null;
+    preview.removeAttribute("src");
+    preview.style.display = "none";
+
+    await loadGallery();
+
+  }catch(error){
+    message.textContent = "Upload failed: " + error.message;
+  }finally{
+    button.disabled = false;
+  }
+}
+
+async function loadGallery(){
+  const list = document.getElementById("galleryList");
+  list.innerHTML = "Loading pictures...";
+
+  const {data,error} = await db
+    .from("gallery_images")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    list.textContent = "Could not load pictures: " + error.message;
+    return;
+  }
+
+  if(!data || data.length === 0){
+    list.textContent = "No pictures have been uploaded yet.";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  data.forEach(item=>{
+    const card = document.createElement("div");
+    card.className = "item";
+
+    const img = document.createElement("img");
+    img.src = item.image_url;
+    img.alt = item.title;
+    img.loading = "lazy";
+
+    const content = document.createElement("div");
+    content.className = "item-content";
+
+    const heading = document.createElement("h4");
+    heading.textContent = item.title;
+
+    const description = document.createElement("p");
+    description.textContent = item.description || "";
+
+    const categoryText = document.createElement("p");
+    categoryText.textContent = "Category: " + (item.category || "General");
+
+    const statusText = document.createElement("p");
+    statusText.className = "status " + item.status;
+    statusText.textContent = item.status.toUpperCase();
+
+    const toggle = document.createElement("button");
+    toggle.className = "secondary";
+    toggle.textContent = item.status === "published" ? "Move to Draft" : "Publish";
+    toggle.onclick = ()=>changeStatus(item.id,item.status);
+
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "Delete Picture";
+    remove.onclick = ()=>deletePicture(item.id);
+
+    content.append(heading,description,categoryText,statusText,toggle,remove);
+    card.append(img,content);
+    list.appendChild(card);
+  });
+}
+
+async function changeStatus(id,currentStatus){
+  const newStatus = currentStatus === "published" ? "draft" : "published";
+
+  const {error} = await db
+    .from("gallery_images")
+    .update({status:newStatus,updated_at:new Date().toISOString()})
+    .eq("id",id);
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  await loadGallery();
+}
+
+async function deletePicture(id){
+  if(!confirm("Are you sure you want to delete this picture record?")) return;
+
+  const {error} = await db
+    .from("gallery_images")
+    .delete()
+    .eq("id",id);
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  await loadGallery();
+}
+
+async function logout(){
+  await db.auth.signOut();
+  location.reload();
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event === "SIGNED_IN" && session){
+    setTimeout(checkAdmin,0);
+  }
+});
+
+checkAdmin();
+</script>
+
+</body>
+</html>
