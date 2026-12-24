@@ -6,251 +6,141 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Observer Registration | Uche Ogbuagu 2027</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root {
-  --navy: #071b35;
-  --gold: #d5a638;
-  --light: #f4f6f9;
-  --white: #fff;
-  --text: #263548;
-  --muted: #687789;
-  --green: #168c50;
+  --navy:#071b35;
+  --gold:#d6aa43;
+  --white:#ffffff;
+  --light:#f3f5f8;
+  --text:#263449;
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
+* {box-sizing:border-box}
 body {
-  font-family: Arial, sans-serif;
-  background: var(--light);
-  color: var(--text);
-  line-height: 1.6;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:var(--text);
 }
-
 header {
-  background: var(--navy);
-  color: white;
-  padding: 15px 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
+  background:var(--navy);
+  color:white;
+  padding:18px 5%;
+  border-bottom:4px solid var(--gold);
 }
-
-.brand {
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.brand span {
-  color: var(--gold);
-}
-
+header h2 {margin:0;color:var(--gold)}
+header p {margin:7px 0 0;font-size:13px}
 nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
+  background:#102b4b;
+  padding:12px 5%;
 }
-
 nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
+  color:white;
+  text-decoration:none;
+  margin-right:17px;
+  font-size:14px;
 }
-
-nav a:hover {
-  color: var(--gold);
+.ticker {
+  background:var(--gold);
+  color:var(--navy);
+  overflow:hidden;
+  white-space:nowrap;
+  padding:10px 0;
+  font-weight:bold;
 }
-
-.hero {
-  background: linear-gradient(rgba(7,27,53,.93),rgba(7,27,53,.93));
-  color: white;
-  text-align: center;
-  padding: 65px 20px;
+.ticker span {
+  display:inline-block;
+  padding-left:100%;
+  animation:move 25s linear infinite;
 }
-
-.hero h1 {
-  font-size: 35px;
+@keyframes move {
+  from {transform:translateX(0)}
+  to {transform:translateX(-100%)}
 }
-
-.hero p {
-  max-width: 700px;
-  margin: 12px auto;
-  color: #dce5ef;
-}
-
-.gold-line {
-  width: 75px;
-  height: 4px;
-  background: var(--gold);
-  margin: 18px auto;
-}
-
 .container {
-  width: 90%;
-  max-width: 900px;
-  margin: auto;
+  max-width:800px;
+  margin:35px auto;
+  padding:0 16px;
 }
-
-section {
-  padding: 50px 0;
+.card {
+  background:white;
+  padding:28px;
+  border-radius:12px;
+  box-shadow:0 4px 18px #00000012;
 }
-
-.registration-box {
-  background: white;
-  padding: 35px;
-  border-radius: 10px;
-  box-shadow: 0 4px 20px rgba(0,0,0,.06);
-}
-
-.registration-box h2 {
-  color: var(--navy);
-  margin-bottom: 8px;
-}
-
-.subtitle {
-  color: var(--muted);
-  margin-bottom: 25px;
-  font-size: 14px;
-}
-
+h1 {color:var(--navy);margin-top:0}
+.intro {line-height:1.7;color:#526174}
 .form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
 }
-
-.full-width {
-  grid-column: 1 / -1;
-}
-
+.field {margin-bottom:17px}
+.field.full {grid-column:1/-1}
 label {
-  display: block;
-  margin: 13px 0 6px;
-  color: var(--navy);
-  font-weight: bold;
-  font-size: 14px;
+  display:block;
+  font-weight:bold;
+  margin-bottom:7px;
+  font-size:14px;
 }
-
-input,
-select,
-textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #d6dde6;
-  border-radius: 5px;
-  font-size: 15px;
-  font-family: Arial, sans-serif;
+input,select,textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid #ccd3dc;
+  border-radius:6px;
+  font-size:15px;
+  background:white;
 }
-
-textarea {
-  min-height: 100px;
-  resize: vertical;
+textarea {min-height:100px;resize:vertical}
+button {
+  width:100%;
+  background:var(--navy);
+  color:white;
+  border:0;
+  padding:15px;
+  border-radius:6px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
 }
-
-input:focus,
-select:focus,
-textarea:focus {
-  outline: 2px solid var(--gold);
-  border-color: var(--gold);
+button:hover {background:#123c67}
+button:disabled {opacity:.6;cursor:not-allowed}
+.notice {
+  background:#fff8e8;
+  border-left:4px solid var(--gold);
+  padding:14px;
+  line-height:1.6;
+  font-size:13px;
+  margin:20px 0;
 }
-
-.consent {
-  margin-top: 22px;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.consent input {
-  width: auto;
-  margin-top: 5px;
-}
-
-.submit-btn {
-  width: 100%;
-  background: var(--navy);
-  color: white;
-  border: none;
-  padding: 15px;
-  border-radius: 5px;
-  margin-top: 22px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.submit-btn:hover {
-  background: #12365e;
-}
-
 #message {
-  margin-top: 18px;
-  font-size: 14px;
+  display:none;
+  padding:13px;
+  border-radius:6px;
+  margin-bottom:18px;
+  line-height:1.5;
 }
-
-.info {
-  background: #fff7e5;
-  border-left: 4px solid var(--gold);
-  padding: 18px;
-  margin-top: 25px;
-  font-size: 13px;
-  color: #57451d;
-}
-
+.success {display:block!important;background:#e7f7ed;color:#176534}
+.error {display:block!important;background:#fdeaea;color:#a22222}
 .login-link {
-  text-align: center;
-  margin-top: 22px;
+  text-align:center;
+  margin-top:20px;
 }
-
-.login-link a {
-  color: #9a7018;
-  font-weight: bold;
-  text-decoration: none;
-}
-
+.login-link a {color:#123c67;font-weight:bold}
 footer {
-  background: #041326;
-  color: white;
-  text-align: center;
-  padding: 28px 15px;
-  font-size: 14px;
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:22px;
+  margin-top:40px;
+  font-size:13px;
 }
-
-footer span {
-  color: var(--gold);
-}
-
-@media(max-width:650px) {
-  header {
-    justify-content: center;
-  }
-
-  nav {
-    justify-content: center;
-  }
-
-  .hero h1 {
-    font-size: 28px;
-  }
-
-  .registration-box {
-    padding: 22px;
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .full-width {
-    grid-column: auto;
-  }
+@media(max-width:600px) {
+  .form-grid {grid-template-columns:1fr}
+  .field.full {grid-column:auto}
+  .card {padding:20px}
+  nav a {display:inline-block;margin:5px 10px 5px 0}
 }
 </style>
 </head>
@@ -258,197 +148,233 @@ footer span {
 <body>
 
 <header>
-  <div class="brand">UCHE <span>OGBUAGU 2027</span></div>
-
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="monitoring.html">Monitoring</a>
-    <a href="observer-register.html">Register</a>
-    <a href="observer-login.html">Login</a>
-  </nav>
+  <h2>UCHE OGBUAGU 2027</h2>
+  <p>Election Monitoring and Observer Registration Platform</p>
 </header>
 
-<div class="hero">
-  <h1>Observer Registration</h1>
-  <div class="gold-line"></div>
-  <p>
-    Register your interest in participating in the election
-    observation programme for Mbaitoli/Ikeduru Federal Constituency.
-  </p>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="monitoring.html">Monitoring Centre</a>
+  <a href="observer-login.html">Observer Login</a>
+</nav>
+
+<div class="ticker">
+  <span>WELCOME TO THE UCHE OGBUAGU 2027 INFORMATION PLATFORM — MBAITOLI/IKEDURU FEDERAL CONSTITUENCY, IMO STATE.</span>
 </div>
 
-<section>
-  <div class="container">
+<div class="container">
+  <div class="card">
 
-    <div class="registration-box">
+    <h1>Observer Registration</h1>
 
-      <h2>Observer Application Form</h2>
+    <p class="intro">
+      Complete the form below to apply to participate in the election
+      observation programme for Mbaitoli and Ikeduru.
+      Your application will be reviewed before access is approved.
+    </p>
 
-      <p class="subtitle">
-        Complete the information below. Your application will require
-        review before access is granted.
-      </p>
+    <div id="message" role="status" aria-live="polite"></div>
 
-      <form id="registrationForm">
+    <form id="registrationForm">
 
-        <div class="form-grid">
+      <div class="form-grid">
 
-          <div>
-            <label for="fullname">Full Name *</label>
-            <input
-              type="text"
-              id="fullname"
-              name="fullname"
-              placeholder="Enter your full name"
-              autocomplete="name"
-              required>
-          </div>
-
-          <div>
-            <label for="email">Email Address *</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="Enter your email"
-              autocomplete="email"
-              required>
-          </div>
-
-          <div>
-            <label for="phone">Phone Number *</label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              placeholder="Enter your phone number"
-              autocomplete="tel"
-              required>
-          </div>
-
-          <div>
-            <label for="dob">Date of Birth</label>
-            <input
-              type="date"
-              id="dob"
-              name="dob">
-          </div>
-
-          <div>
-            <label for="lga">Local Government Area *</label>
-            <select id="lga" name="lga" required>
-              <option value="">Select LGA</option>
-              <option value="Mbaitoli">Mbaitoli</option>
-              <option value="Ikeduru">Ikeduru</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="ward">Ward *</label>
-            <input
-              type="text"
-              id="ward"
-              name="ward"
-              placeholder="Enter your ward"
-              required>
-          </div>
-
-          <div>
-            <label for="pollingUnit">Preferred Polling Unit</label>
-            <input
-              type="text"
-              id="pollingUnit"
-              name="pollingUnit"
-              placeholder="Enter polling unit if known">
-          </div>
-
-          <div>
-            <label for="experience">Previous Monitoring Experience</label>
-            <select id="experience" name="experience">
-              <option value="">Select experience</option>
-              <option value="Yes">Yes</option>
-              <option value="No">No</option>
-            </select>
-          </div>
-
-          <div class="full-width">
-            <label for="address">Residential Area / Community *</label>
-            <input
-              type="text"
-              id="address"
-              name="address"
-              placeholder="Enter your community or area"
-              required>
-          </div>
-
-          <div class="full-width">
-            <label for="reason">Why are you interested in observing elections?</label>
-            <textarea
-              id="reason"
-              name="reason"
-              placeholder="Briefly explain your interest"></textarea>
-          </div>
-
+        <div class="field full">
+          <label for="full_name">Full Name *</label>
+          <input id="full_name" type="text" required maxlength="120">
         </div>
 
-        <div class="consent">
-          <input type="checkbox" id="consent" required>
-          <label for="consent" style="margin:0;font-weight:normal;">
-            I confirm that the information provided is accurate and
-            consent to its use for observer registration and programme
-            administration. I understand that registration does not
-            constitute official INEC accreditation or authorisation.
-          </label>
+        <div class="field">
+          <label for="email">Email Address *</label>
+          <input id="email" type="email" required>
         </div>
 
-        <button type="submit" class="submit-btn">
-          Submit Registration
-        </button>
+        <div class="field">
+          <label for="phone">Phone Number *</label>
+          <input id="phone" type="tel" required maxlength="25">
+        </div>
 
-        <p id="message" role="status"></p>
+        <div class="field">
+          <label for="password">Create Password *</label>
+          <input id="password" type="password" minlength="8" required>
+        </div>
 
-      </form>
+        <div class="field">
+          <label for="confirm_password">Confirm Password *</label>
+          <input id="confirm_password" type="password" minlength="8" required>
+        </div>
 
-      <div class="info">
-        <strong>Important information:</strong>
-        This is a registration application for a private monitoring
-        programme. It does not make an applicant an official INEC
-        election observer or confer access to restricted polling areas.
-        Official observer accreditation must come from the appropriate
-        authorised body.
+        <div class="field">
+          <label for="date_of_birth">Date of Birth</label>
+          <input id="date_of_birth" type="date">
+        </div>
+
+        <div class="field">
+          <label for="lga">Local Government Area *</label>
+          <select id="lga" required>
+            <option value="">Select LGA</option>
+            <option value="Mbaitoli">Mbaitoli</option>
+            <option value="Ikeduru">Ikeduru</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="ward">Ward</label>
+          <input id="ward" type="text" maxlength="100">
+        </div>
+
+        <div class="field">
+          <label for="community">Community</label>
+          <input id="community" type="text" maxlength="120">
+        </div>
+
+        <div class="field">
+          <label for="polling_unit">Preferred Polling Unit</label>
+          <input id="polling_unit" type="text" maxlength="150">
+        </div>
+
+        <div class="field full">
+          <label for="experience">Previous Election Observation Experience</label>
+          <textarea id="experience" maxlength="1500"
+          placeholder="Briefly describe any relevant experience"></textarea>
+        </div>
+
+        <div class="field full">
+          <label for="reason">Why do you want to participate?</label>
+          <textarea id="reason" maxlength="1500"
+          placeholder="Tell us briefly why you are interested"></textarea>
+        </div>
+
       </div>
 
-      <div class="info">
-        <strong>Database status:</strong>
-        This page is currently a frontend prototype. Registration
-        details are not yet being stored. Supabase authentication,
-        database storage and administrator approval must be connected.
+      <div class="notice">
+        By submitting this application, you agree that your information
+        may be used for registration and programme administration.
+        Submission does not constitute official INEC accreditation or
+        guarantee approval. This platform is not an official INEC website.
       </div>
 
-      <div class="login-link">
-        Already registered?
-        <a href="observer-login.html">Observer Login</a>
-      </div>
+      <button type="submit" id="submitBtn">
+        SUBMIT REGISTRATION
+      </button>
 
+    </form>
+
+    <div class="login-link">
+      Already registered?
+      <a href="observer-login.html">Login here</a>
     </div>
 
   </div>
-</section>
+</div>
 
 <footer>
-  <p>© 2026 <span>Uche Ogbuagu 2027</span>. All Rights Reserved.</p>
-  <p>Mbaitoli/Ikeduru Federal Constituency, Imo State, Nigeria.</p>
+  &copy; 2027 Uche Ogbuagu Information Platform.
+  All Rights Reserved.
 </footer>
 
 <script>
-document.getElementById("registrationForm").addEventListener("submit", function(event) {
+const SUPABASE_URL = "https://fepbrjynpzeidfwbsxwj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_sofjQRQaHBGuNzoiOcc18w_fomj3-6e";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const form = document.getElementById("registrationForm");
+const message = document.getElementById("message");
+const submitBtn = document.getElementById("submitBtn");
+
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = type;
+}
+
+form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  const message = document.getElementById("message");
+  message.style.display = "none";
 
-  message.style.color = "#c0392b";
-  message.textContent =
-    "Registration is not active yet. The secure database and administrator approval system must be connected first.";
+  const fullName = document.getElementById("full_name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirm_password").value;
+  const dob = document.getElementById("date_of_birth").value;
+  const lga = document.getElementById("lga").value;
+  const ward = document.getElementById("ward").value.trim();
+  const community = document.getElementById("community").value.trim();
+  const pollingUnit = document.getElementById("polling_unit").value.trim();
+  const experience = document.getElementById("experience").value.trim();
+  const reason = document.getElementById("reason").value.trim();
+
+  if (password.length < 8) {
+    showMessage("Your password must contain at least 8 characters.", "error");
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    showMessage("Your passwords do not match.", "error");
+    return;
+  }
+
+  if (!["Mbaitoli", "Ikeduru"].includes(lga)) {
+    showMessage("Please select a valid Local Government Area.", "error");
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "SUBMITTING...";
+
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: {
+          full_name: fullName,
+          phone: phone,
+          date_of_birth: dob,
+          lga: lga,
+          ward: ward,
+          community: community,
+          preferred_polling_unit: pollingUnit,
+          previous_experience: experience,
+          reason: reason
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (!data.user) {
+      throw new Error("Registration could not be completed. Please try again.");
+    }
+
+    if (data.session) {
+      showMessage(
+        "Registration submitted successfully. Your application is pending administrator review. You can log in after approval.",
+        "success"
+      );
+    } else {
+      showMessage(
+        "Your account has been created. Please check your email and confirm your email address. Your observer application is pending review.",
+        "success"
+      );
+    }
+
+    form.reset();
+
+  } catch (error) {
+    showMessage(
+      error.message || "Registration failed. Please try again.",
+      "error"
+    );
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "SUBMIT REGISTRATION";
+  }
 });
 </script>
 
