@@ -15,247 +15,116 @@
 }
 
 body {
-    background: #f4f6fa;
-    color: #17233c;
+    background: #f3f5f8;
     min-height: 100vh;
-}
-
-header {
-    background: #071b3b;
-    color: white;
-    padding: 18px 7%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.logo {
-    font-size: 20px;
-    font-weight: bold;
-    color: #f2c14e;
-}
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 17px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-nav a:hover {
-    color: #f2c14e;
-}
-
-.hero {
-    background: #0b2853;
-    color: white;
-    text-align: center;
-    padding: 55px 20px;
-}
-
-.hero h1 {
-    font-size: 32px;
-    margin-bottom: 12px;
-}
-
-.hero p {
-    color: #dce5f4;
-    line-height: 1.6;
+    justify-content: center;
+    padding: 20px;
 }
 
 .login-container {
-    width: 92%;
-    max-width: 460px;
-    margin: 45px auto;
+    width: 100%;
+    max-width: 430px;
     background: white;
-    padding: 35px;
+    padding: 30px 25px;
     border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(0,0,0,.08);
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
 }
 
-.login-container h2 {
+.header {
     text-align: center;
+    margin-bottom: 25px;
+}
+
+.header h2 {
+    color: #071b35;
     margin-bottom: 10px;
-    color: #071b3b;
 }
 
-.intro {
-    text-align: center;
-    color: #687386;
+.header p {
+    color: #666;
     font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 28px;
+    line-height: 1.5;
 }
 
 label {
     display: block;
-    margin: 17px 0 8px;
+    margin: 16px 0 7px;
     font-weight: bold;
-    font-size: 14px;
+    color: #071b35;
 }
 
 input {
     width: 100%;
     padding: 14px;
-    border: 1px solid #d4dbe5;
+    border: 1px solid #ddd;
     border-radius: 7px;
-    font-size: 15px;
-    outline: none;
+    font-size: 16px;
 }
 
-input:focus {
-    border-color: #c99a22;
-}
-
-.password-box {
-    position: relative;
-}
-
-.password-box input {
-    padding-right: 65px;
-}
-
-.show-password {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    border: none;
-    background: transparent;
-    color: #0b2853;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.forgot {
-    text-align: right;
-    margin-top: 12px;
-}
-
-.forgot a {
-    color: #0b4a91;
-    font-size: 13px;
-    text-decoration: none;
-}
-
-.login-btn {
+button {
     width: 100%;
     padding: 15px;
-    margin-top: 25px;
-    background: #c99a22;
+    margin-top: 22px;
+    background: #071b35;
+    color: white;
     border: none;
     border-radius: 7px;
-    color: #071b3b;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
 }
 
-.login-btn:hover {
-    background: #e4b83f;
-}
-
-.login-btn:disabled {
-    opacity: .6;
+button:disabled {
+    opacity: 0.6;
     cursor: not-allowed;
 }
 
-.register {
+.links {
     text-align: center;
-    margin-top: 25px;
-    font-size: 14px;
-    line-height: 1.7;
+    margin-top: 20px;
+    line-height: 2;
 }
 
-.register a {
-    color: #0b4a91;
-    font-weight: bold;
+.links a {
+    color: #b58b28;
     text-decoration: none;
+    font-weight: bold;
 }
 
-.notice {
-    background: #fff8e5;
-    border-left: 4px solid #c99a22;
-    padding: 13px;
-    margin-top: 25px;
-    font-size: 13px;
-    line-height: 1.6;
-    color: #5e4a16;
-}
-
-#message {
+.message {
     display: none;
     margin-top: 18px;
     padding: 12px;
     border-radius: 6px;
     font-size: 14px;
     line-height: 1.5;
-    overflow-wrap: anywhere;
 }
 
-footer {
-    background: #071b3b;
-    color: white;
-    text-align: center;
-    padding: 25px 15px;
-    margin-top: 60px;
-    font-size: 13px;
-    line-height: 1.8;
+.error {
+    display: block;
+    background: #ffe9e9;
+    color: #a00000;
 }
 
-@media(max-width:600px) {
-    header {
-        justify-content: center;
-        text-align: center;
-    }
-
-    nav {
-        justify-content: center;
-    }
-
-    .hero h1 {
-        font-size: 25px;
-    }
-
-    .login-container {
-        padding: 25px 20px;
-    }
+.success {
+    display: block;
+    background: #e7f8ec;
+    color: #12632b;
 }
+
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">UCHE OGBUAGU 2027</div>
+<div class="login-container">
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="monitoring.html">Monitoring</a>
-        <a href="observer-register.html">Register</a>
-        <a href="observer-login.html">Login</a>
-    </nav>
-</header>
-
-<section class="hero">
-    <h1>Observer Login</h1>
-    <p>Access the election monitoring platform for Mbaitoli/Ikeduru Federal Constituency.</p>
-</section>
-
-<main class="login-container">
-
-    <h2>Welcome Back</h2>
-
-    <p class="intro">
-        Sign in with the email address and password associated with your observer account.
-    </p>
+    <div class="header">
+        <h2>Election Observer Login</h2>
+        <p>Uche Ogbuagu 2027 Election Monitoring Platform</p>
+    </div>
 
     <form id="loginForm">
 
@@ -264,261 +133,159 @@ footer {
             type="email"
             id="email"
             placeholder="Enter your registered email"
-            autocomplete="username"
             required
         >
 
         <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            required
+        >
 
-        <div class="password-box">
-            <input
-                type="password"
-                id="password"
-                placeholder="Enter your password"
-                autocomplete="current-password"
-                required
-            >
-
-            <button
-                type="button"
-                class="show-password"
-                id="togglePassword"
-            >Show</button>
-        </div>
-
-        <div class="forgot">
-            <a href="#" id="forgotPassword">Forgot password?</a>
-        </div>
-
-        <button type="submit" class="login-btn" id="loginButton">
-            Sign In
+        <button type="submit" id="loginButton">
+            Login to Dashboard
         </button>
-
-        <div id="message" role="status" aria-live="polite"></div>
 
     </form>
 
-    <div class="register">
-        Don't have an observer account?<br>
+    <div id="message" class="message"></div>
+
+    <div class="links">
+        <a href="reset-password.html">Forgot Password?</a>
+        <br>
         <a href="observer-register.html">Register as an Observer</a>
-        <br><br>
-        <a href="monitoring.html">Return to Monitoring Centre</a>
+        <br>
+        <a href="index.html">Back to Homepage</a>
     </div>
 
-    <div class="notice">
-        <strong>Important:</strong> This is a private election-monitoring platform.
-        Creating an account does not automatically grant official INEC accreditation.
-        Observer access is subject to the programme's registration and approval process.
-    </div>
-
-</main>
-
-<footer>
-    <p>Uche Ogbuagu 2027 | Election Monitoring Platform</p>
-    <p>Mbaitoli/Ikeduru Federal Constituency, Imo State, Nigeria.</p>
-    <p>Independent monitoring platform — not an official INEC website.</p>
-</footer>
+</div>
 
 <script type="module">
-import { createClient } from
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-// SUPABASE CONFIGURATION
-const SUPABASE_URL = 'https://fepbrjynpzeidfwbsxwj.supabase.co';
+import { createClient }
+from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL =
+"https://fepbrjynpzeidfwbsxwj.supabase.co";
 
 const SUPABASE_KEY =
-'sb_publishable_sofjQRQaHBGuNzoiOcc18w_fomj3-6e';
+"sb_publishable_sofjQRQaHBGuNzoiOcc18w_fomj3-6e";
 
 const supabase = createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
 
-const passwordInput = document.getElementById("password");
-const togglePassword = document.getElementById("togglePassword");
-const loginForm = document.getElementById("loginForm");
+const form = document.getElementById("loginForm");
 const message = document.getElementById("message");
 const loginButton = document.getElementById("loginButton");
 
 function showMessage(text, type = "error") {
-    message.style.display = "block";
     message.textContent = text;
-
-    if (type === "success") {
-        message.style.background = "#dff5e6";
-        message.style.color = "#176b36";
-    } else if (type === "warning") {
-        message.style.background = "#fff3cd";
-        message.style.color = "#664d03";
-    } else {
-        message.style.background = "#fce8e6";
-        message.style.color = "#a12622";
-    }
+    message.className = "message " + type;
 }
 
-togglePassword.addEventListener("click", function () {
-    const isHidden = passwordInput.type === "password";
+async function checkObserver() {
 
-    passwordInput.type = isHidden ? "text" : "password";
-    togglePassword.textContent = isHidden ? "Hide" : "Show";
-});
+    const { data: { session }, error } =
+        await supabase.auth.getSession();
 
-loginForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
+    if (error || !session) return;
 
-    const email = document.getElementById("email").value.trim();
-    const password = passwordInput.value;
+    await verifyObserver(session.user.id);
+}
 
-    loginButton.disabled = true;
-    loginButton.textContent = "Signing in...";
+async function verifyObserver(userId) {
 
-    message.style.display = "none";
+    const { data: profile, error } = await supabase
+        .from("observer_profiles")
+        .select("application_status")
+        .eq("user_id", userId)
+        .maybeSingle();
 
-    try {
-        // SIGN IN WITH SUPABASE
-        const { data, error } = await supabase.auth.signInWithPassword({
-            email,
-            password
-        });
-
-        if (error) throw error;
-
-        const user = data.user;
-
-        if (!user) {
-            throw new Error("Unable to identify your account.");
-        }
-
-        // CHECK OBSERVER APPLICATION
-        const { data: profile, error: profileError } = await supabase
-            .from("observer_profiles")
-            .select("application_status")
-            .eq("user_id", user.id)
-            .maybeSingle();
-
-        if (profileError) throw profileError;
-
-        if (!profile) {
-            await supabase.auth.signOut();
-
-            showMessage(
-                "Your account does not have an observer application. Please register as an observer first."
-            );
-
-            return;
-        }
-
-        if (profile.application_status === "pending") {
-            await supabase.auth.signOut();
-
-            showMessage(
-                "Your application is awaiting administrator approval. Please check again later.",
-                "warning"
-            );
-
-            return;
-        }
-
-        if (profile.application_status === "rejected") {
-            await supabase.auth.signOut();
-
-            showMessage(
-                "Your observer application was not approved. Please contact the platform administrator."
-            );
-
-            return;
-        }
-
-        if (profile.application_status !== "approved") {
-            await supabase.auth.signOut();
-
-            showMessage(
-                "Your account status could not be verified. Please contact the administrator."
-            );
-
-            return;
-        }
-
+    if (error) {
         showMessage(
-            "Login successful. Redirecting to the monitoring centre...",
-            "success"
+            "Unable to verify your observer account. Please try again."
         );
-
-        setTimeout(() => {
-            window.location.href = "monitoring.html";
-        }, 1200);
-
-    } catch (error) {
-        console.error("Login error:", error);
-
-        showMessage(
-            error.message || "Unable to sign in. Please try again."
-        );
-
-    } finally {
-        loginButton.disabled = false;
-        loginButton.textContent = "Sign In";
-    }
-});
-
-// PASSWORD RESET
-document.getElementById("forgotPassword")
-.addEventListener("click", async function(event) {
-    event.preventDefault();
-
-    const email = document.getElementById("email").value.trim();
-
-    if (!email) {
-        showMessage(
-            "Please enter your registered email address first.",
-            "warning"
-        );
-        document.getElementById("email").focus();
         return;
     }
 
-    try {
-        const { error } = await supabase.auth.resetPasswordForEmail(
-            email,
-            {
-                redirectTo: window.location.origin +
-                    window.location.pathname.replace(
-                        /[^/]*$/,
-                        "reset-password.html"
-                    )
-            }
-        );
-
-        if (error) throw error;
-
+    if (!profile) {
         showMessage(
-            "If an account exists for this email, a password reset link will be sent. Check your inbox.",
-            "success"
+            "Observer profile not found. Please contact the administrator."
         );
-
-    } catch (error) {
-        console.error("Password reset error:", error);
-
-        showMessage(
-            error.message || "Unable to request password reset."
-        );
+        return;
     }
-});
 
-// CHECK EXISTING SESSION
-const { data: sessionData } = await supabase.auth.getSession();
+    if (profile.application_status === "approved") {
 
-if (sessionData.session) {
-    const { data: profile } = await supabase
-        .from("observer_profiles")
-        .select("application_status")
-        .eq("user_id", sessionData.session.user.id)
-        .maybeSingle();
+        showMessage("Login successful. Opening your dashboard...", "success");
 
-    if (profile?.application_status === "approved") {
-        window.location.replace("monitoring.html");
+        window.location.replace("observer-dashboard.html");
+
+    } else if (profile.application_status === "pending") {
+
+        showMessage(
+            "Your application is still pending approval. Please wait for the administrator."
+        );
+
+    } else if (profile.application_status === "rejected") {
+
+        showMessage(
+            "Your observer application was not approved. Please contact the administrator."
+        );
+
+    } else {
+
+        showMessage(
+            "Your account status is not valid. Please contact the administrator."
+        );
     }
 }
+
+form.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    loginButton.disabled = true;
+    loginButton.textContent = "Please wait...";
+
+    message.className = "message";
+    message.style.display = "none";
+
+    try {
+
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        await verifyObserver(data.user.id);
+
+    } catch (error) {
+
+        showMessage(error.message || "Login failed. Please try again.");
+
+    } finally {
+
+        loginButton.disabled = false;
+        loginButton.textContent = "Login to Dashboard";
+
+    }
+
+});
+
+checkObserver();
+
 </script>
 
 </body>
